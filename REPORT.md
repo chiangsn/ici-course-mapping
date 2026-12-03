@@ -107,6 +107,8 @@
 2. 雙擊 `index.html`，會用瀏覽器打開。不用裝任何東西，也不用網路。
 3. 在左邊勾課，右邊看結果；上面三個分頁切換。
 
+**推上 GitHub 前**：先執行 `python -I -X utf8 S2_site/tools/stamp_version.py`，給 js、css 網址加版本號。GitHub Pages 會讓瀏覽器暫存檔案 10 分鐘，不加版本號的話，使用者會看到舊畫面（2026-12-03 發生過一次）。
+
 **表格改了以後更新網站**：在 PowerShell 執行
 ```
 python -I -X utf8 C:\research\ICI_course_mapping\S2_site\tools\build_data.py
