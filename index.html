@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ICI 學士班課程地圖（原型）</title>
-<link rel="stylesheet" href="style.css?v=20261203211007">
+<link rel="stylesheet" href="style.css?v=20261203230638">
 </head>
 <body>
 <header class="top">
@@ -16,71 +16,40 @@
 </header>
 
 <main class="layout">
-  <aside class="checklist">
-    <div class="side-tabs">
+  <aside class="side">
+    <div class="side-tabs" role="tablist">
       <button type="button" id="sideTakenBtn" class="side-tab active"></button>
       <button type="button" id="sideGoalBtn" class="side-tab"></button>
     </div>
-    <div id="sideTaken">
-      <div class="checklist-head">
-        <span></span>
+    <div id="sideTaken" class="side-body">
+      <div class="side-head">
+        <input type="search" id="search" class="search">
         <button type="button" id="clearAll" class="link-btn"></button>
       </div>
-      <input type="search" id="search" class="search">
       <div id="groups"></div>
     </div>
-    <div id="sideGoal" hidden>
+    <div id="sideGoal" class="side-body" hidden>
       <p class="note" id="goalIntro"></p>
-      <div class="checklist-head"><span></span><button type="button" id="goalClear" class="link-btn"></button></div>
+      <div class="side-head"><span></span><button type="button" id="goalClear" class="link-btn"></button></div>
       <div id="goalList"></div>
     </div>
   </aside>
 
   <section class="panel">
-    <nav class="tabs" role="tablist">
-      <button type="button" role="tab" data-tab="tree" class="tab active" id="tabTree"></button>
-      <button type="button" role="tab" data-tab="map" class="tab" id="tabMap"></button>
-      <button type="button" role="tab" data-tab="ability" class="tab" id="tabAbility"></button>
-      <button type="button" role="tab" data-tab="next" class="tab" id="tabNext"></button>
-    </nav>
-
-    <div class="tab-body" data-body="tree">
-      <p class="help" id="treeHelp"></p>
-      <div class="graph-tools">
-        <div class="legend" id="treeLegend"></div>
-        <label class="toggle"><input type="checkbox" id="treeShowE"> 顯示學院選修課</label>
-      </div>
-      <p id="treeEmpty" class="tree-empty" hidden></p>
-      <div class="tree-wrap">
-        <svg id="tree" role="img" aria-label="課程樹狀圖"></svg>
-        <div id="treeTip" class="tip" hidden></div>
-      </div>
-    </div>
-
-    <div class="tab-body" data-body="map" hidden>
-      <p class="help" id="graphHelp"></p>
-      <div class="mode-switch"><button type="button" id="modeL12" class="mode active"></button><button type="button" id="modeL3" class="mode"></button></div>
-      <div class="graph-tools">
-        <div class="legend" id="legend"></div>
-        <label class="toggle"><input type="checkbox" id="showE"> 顯示學院選修課</label>
-      </div>
-      <div class="graph-wrap">
-        <svg id="graph" role="img" aria-label="課程浮動地圖"></svg>
-        <div id="tip" class="tip" hidden></div>
-      </div>
-    </div>
-
-    <div class="tab-body" data-body="ability" hidden>
-      <div id="ability"></div>
-    </div>
-
-    <div class="tab-body" data-body="next" hidden>
-      <div id="next"></div>
-    </div>
-
+    <p class="intro" id="intro"></p>
+    <div id="goalBox"></div>
+    <h2><span id="recipeTitle"></span> <span class="badge draft-badge" id="recipeBadge"></span></h2>
+    <p class="note" id="recipeNote"></p>
+    <div class="cards" id="recipeCards"></div>
+    <h2 id="officialTitle"></h2>
+    <p class="note" id="officialNote"></p>
+    <div class="cards" id="officialCards"></div>
     <div id="reminders" class="reminders"></div>
   </section>
 </main>
+
+<div id="detailBack" class="detail-back" hidden></div>
+<aside id="detail" class="detail" hidden aria-live="polite"></aside>
 
 <footer class="foot">
   <p id="footDisclaimer"></p>
@@ -88,11 +57,9 @@
   <p id="builtAt"></p>
 </footer>
 
-<script src="data/courses.js?v=20261203211007"></script>
-<script src="js/text.js?v=20261203211007"></script>
-<script src="js/logic.js?v=20261203211007"></script>
-<script src="js/graph.js?v=20261203211007"></script>
-<script src="js/tree.js?v=20261203211007"></script>
-<script src="js/app.js?v=20261203211007"></script>
+<script src="data/courses.js?v=20261203230638"></script>
+<script src="js/text.js?v=20261203230638"></script>
+<script src="js/logic.js?v=20261203230638"></script>
+<script src="js/app.js?v=20261203230638"></script>
 </body>
 </html>

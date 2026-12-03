@@ -1,38 +1,32 @@
-// 畫面：左邊側欄（我修過的課／Skillset），右邊四個分頁（樹狀圖、浮動地圖、能力地圖、接下來可以修什麼）。
+// 畫面：左邊側欄（我修了這些課／我想培養…），右邊是能力配方卡和學院正式規定卡；點課開詳細面板。
 (function () {
   var data = window.COURSE_DATA, T = window.TEXT, Logic = window.Logic;
   var byCode = Logic.byCode(data);
-  var KEY = "ici-course-map-taken-v1", GOAL_KEY = "ici-course-map-goals-v1";
-  var progShort = { AI: "AI 微學程", SUS: "永續微學程" };
-  var GOALS = Logic.goalList(data);
+  var KEY = "ici-course-map-taken-v1", GOAL_KEY = "ici-course-map-goals-v2";
+  var COLOR = { SS: "#2f855a", GG: "#2b6cb0", DA: "#805ad5", AI: "#dd6b20", SUS: "#0f8a8a" };
+  var SHOW = 3; // 收合時每類先列幾門可以補的課（Claude 預設）
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]; }); }
   function $(id) { return document.getElementById(id); }
   function each(list, fn) { Array.prototype.forEach.call(list, fn); }
-  function goalName(id) {
-    var key = id.slice(2);
-    if (id.charAt(0) === "T") return T.trackName[key];
-    if (id.charAt(0) === "P") return progShort[key];
-    return key;
-  }
+  function shorten(s, n) { s = String(s || ""); return s.length > n ? s.slice(0, n) + "…" : s; }
 
-  // ---- 勾選和 Skillset 只存在這台瀏覽器 ----
-  function load(k, valid) {
-    try { return JSON.parse(localStorage.getItem(k) || "[]").filter(valid); } catch (e) { return []; }
-  }
-  function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(taken)); localStorage.setItem(GOAL_KEY, JSON.stringify(goals)); } catch (e) { }
-  }
+  // 目標代號：K:K01（配方）、T:SS（三軌）、P:AI（微學程）
+  var GOALS = (data.recipes || []).map(function (r) { return { id: "K:" + r.id, group: "recipe", label: r.id + " " + r.name }; })
+    .concat(data.tracks.map(function (t) { return { id: "T:" + t, group: "official", label: T.trackName[t] }; }))
+    .concat(data.programs.map(function (p) { return { id: "P:" + p.id, group: "official", label: p.name }; }));
   function validGoal(g) { return GOALS.some(function (x) { return x.id === g; }); }
+
+  // ---- 勾選和目標只存在這台瀏覽器 ----
+  function load(k, valid) { try { return JSON.parse(localStorage.getItem(k) || "[]").filter(valid); } catch (e) { return []; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(taken)); localStorage.setItem(GOAL_KEY, JSON.stringify(goals)); } catch (e) { } }
   var taken = load(KEY, function (k) { return byCode[k]; });
   var goals = load(GOAL_KEY, validGoal);
-  // 示範用網址：#taken=A01,A03&goal=T:SS,C:預測&tab=tree（# 後面的內容不會送到伺服器）
+  var hash = decodeURIComponent(location.hash);
+  // 示範用網址：#taken=A06,S01&goal=K:K01,K:K02&side=goal&course=A06（# 後面的內容不會送到伺服器）
   (function () {
-    var h = decodeURIComponent(location.hash);
-    var m = /taken=([^&]*)/.exec(h);
-    if (m) taken = m[1].split(",").filter(function (k) { return byCode[k]; });
-    var g = /goal=([^&]*)/.exec(h);
-    if (g) goals = g[1].split(",").filter(validGoal);
+    var m = /taken=([^&]*)/.exec(hash); if (m) taken = m[1].split(",").filter(function (k) { return byCode[k]; });
+    var g = /goal=([^&]*)/.exec(hash); if (g) goals = g[1].split(",").filter(validGoal);
   })();
   function isTaken(k) { return taken.indexOf(k) >= 0; }
   function toggle(k) {
@@ -42,53 +36,22 @@
   function toggleGoal(g) {
     if (goals.indexOf(g) >= 0) goals = goals.filter(function (x) { return x !== g; }); else goals.push(g);
     save(); render();
-    // 選了第三層的能力，浮動地圖自動切到第三層；選第一、二層就切回來
-    if (goals.indexOf(g) >= 0) setMapMode(g.charAt(0) === "C" ? "L3" : "L12");
   }
 
   // ---- 固定文字 ----
-  $("title").textContent = T.title;
-  $("disclaimer").textContent = T.disclaimer;
-  $("footDisclaimer").textContent = T.disclaimer;
-  $("privacy").textContent = T.privacy;
+  [["title", "title"], ["disclaimer", "disclaimer"], ["footDisclaimer", "disclaimer"], ["privacy", "privacy"],
+   ["sideTakenBtn", "sideTaken"], ["sideGoalBtn", "sideGoal"], ["clearAll", "clearAll"], ["goalClear", "goalClear"],
+   ["goalIntro", "goalIntro"], ["intro", "intro"], ["recipeTitle", "recipeTitle"], ["recipeBadge", "recipeBadge"],
+   ["recipeNote", "recipeNote"], ["officialTitle", "officialTitle"], ["officialNote", "officialNote"]
+  ].forEach(function (x) { $(x[0]).textContent = T[x[1]]; });
   $("builtAt").textContent = T.builtAt(data.builtAt, data.sourceFile);
-  if (data.unconfirmedCount > 0) { $("draft").hidden = false; $("draft").textContent = T.draftBanner(data.unconfirmedCount); }
-  $("sideTakenBtn").textContent = T.sideTaken;
-  $("sideGoalBtn").textContent = T.sideGoal;
-  $("clearAll").textContent = T.clearAll;
-  $("goalClear").textContent = T.goalClear;
-  $("goalIntro").textContent = T.goalIntro;
   $("search").placeholder = T.search;
-  $("tabTree").textContent = T.tabTree;
-  $("tabMap").textContent = T.tabMap;
-  $("treeHelp").textContent = T.treeHelp;
-  $("tabAbility").textContent = T.tabAbility;
-  $("tabNext").textContent = T.tabNext;
-  $("graphHelp").textContent = T.graphHelp;
-  $("modeL12").textContent = T.mapLayer12;
-  $("modeL3").textContent = T.mapLayer3;
-  $("legend").innerHTML = [["taken", T.legendTaken], ["can", T.legendCan], ["locked", T.legendLocked], ["other", T.legendOther]].map(function (x) {
-    var st = x[0] === "locked" ? "background:#fff;border:1.5px dashed #9aa0a6" : "background:" + Graph.STATE_FILL[x[0]] + ";border-color:#9aa0a6";
-    return "<span><i class='dot' style='" + st + "'></i>" + x[1] + "</span>";
-  }).join("") + "<span>- - → 擋修</span>";
-  $("treeLegend").innerHTML = [
-    ["background:#1f2328;border-color:#1f2328", T.legendTaken],
-    ["background:#e3f4ec;border:2px solid #1a7f5a", T.treeLegendSuggest],
-    ["background:#fff;border-color:#c9ccc6", T.treeLegendCan],
-    ["background:#f6f6f4;border:1.5px dashed #b4b8bf", T.legendLocked],
-    ["background:#f0f0ed;border-color:#d9dbd6", T.legendOther]
-  ].map(function (x) { return "<span><i class='box' style='" + x[0] + "'></i>" + x[1] + "</span>"; }).join("") +
-    "<span>" + T.treeLegendLines + "</span>";
+  if (data.unconfirmedCount > 0) { $("draft").hidden = false; $("draft").textContent = T.draftBanner(data.unconfirmedCount); }
+  $("reminders").innerHTML = "<strong>" + T.reminders + "</strong><ul>" + data.reminders.map(function (r) {
+    return "<li>" + esc(r.text) + "（" + esc(r.source) + "）</li>";
+  }).join("") + "</ul>";
 
-  // ---- 右邊分頁 ----
-  each(document.querySelectorAll(".tab"), function (b) {
-    b.addEventListener("click", function () {
-      each(document.querySelectorAll(".tab"), function (x) { x.classList.toggle("active", x === b); });
-      each(document.querySelectorAll(".tab-body"), function (x) { x.hidden = x.getAttribute("data-body") !== b.getAttribute("data-tab"); });
-    });
-  });
-
-  // ---- 左邊側欄切換 ----
+  // ---- 左邊側欄 ----
   function setSide(which) {
     $("sideTakenBtn").classList.toggle("active", which === "taken");
     $("sideGoalBtn").classList.toggle("active", which === "goal");
@@ -98,7 +61,6 @@
   $("sideTakenBtn").addEventListener("click", function () { setSide("taken"); });
   $("sideGoalBtn").addEventListener("click", function () { setSide("goal"); });
 
-  // ---- 勾選清單 ----
   function groupOf(c) {
     if (c.category === "必修" || c.category === "群A" || c.category === "群B") return c.category;
     if (c.programs.AI) return "AI";
@@ -109,229 +71,181 @@
     var t = "";
     if (c.category === "群A" || c.category === "群B") c.tracks.forEach(function (k) { t += "<span class='tag " + k + "'>" + k + "</span>"; });
     Object.keys(c.programs).forEach(function (pid) {
-      var label = (group === pid ? "" : progShort[pid] + " ") + c.programs[pid];
-      t += "<span class='tag " + pid + "' title='" + T.alsoIn + esc(progShort[pid]) + "'>" + esc(label) + "</span>";
+      t += "<span class='tag " + pid + "'>" + esc((group === pid ? "" : T.progShort[pid] + " ") + c.programs[pid]) + "</span>";
     });
     return t;
   }
   function buildChecklist() {
-    var order = ["必修", "群A", "群B", "AI", "SUS", "E"];
-    var buckets = {};
+    var order = ["必修", "群A", "群B", "AI", "SUS", "E"], buckets = {};
     order.forEach(function (g) { buckets[g] = []; });
     data.courses.forEach(function (c) { buckets[groupOf(c)].push(c); });
     $("groups").innerHTML = order.map(function (g) {
-      return "<div class='group' data-group='" + g + "'><h4>" + esc(T.groups[g]) + "（" + buckets[g].length + "）</h4>" +
+      return "<div class='group'><h4>" + esc(T.groups[g]) + "（" + buckets[g].length + "）</h4>" +
         buckets[g].map(function (c) {
-          return "<label class='course-row' data-code='" + c.code + "' data-search='" + esc((c.code + " " + c.name + " " + (c.nameEn || "")).toLowerCase()) + "'>" +
+          return "<label class='row' data-search='" + esc((c.code + " " + c.name + " " + (c.nameEn || "")).toLowerCase()) + "'>" +
             "<input type='checkbox' value='" + c.code + "'>" +
-            "<span>" + esc(c.name) + tagsFor(c, g) +
-            "<br><span class='meta'>" + c.code + "・" + c.credits + " " + T.credit + (c.prereqText ? "・" + esc(c.prereqText) : "") + "</span></span></label>";
+            "<span>" + esc(c.name) + tagsFor(c, g) + "<br><span class='meta'>" + c.code + "・" + c.credits + " " + T.credit +
+            (c.prereqText ? "・" + esc(c.prereqText) : "") + "</span></span>" +
+            "<button type='button' class='info-btn' data-code='" + c.code + "' aria-label='看這門課'>i</button></label>";
         }).join("") + "</div>";
     }).join("");
-    each($("groups").querySelectorAll("input"), function (i) {
-      i.addEventListener("change", function () { toggle(i.value); });
-    });
+    each($("groups").querySelectorAll("input"), function (i) { i.addEventListener("change", function () { toggle(i.value); }); });
   }
   $("search").addEventListener("input", function () {
     var q = this.value.trim().toLowerCase();
-    each($("groups").querySelectorAll(".course-row"), function (r) {
-      r.style.display = !q || r.getAttribute("data-search").indexOf(q) >= 0 ? "" : "none";
-    });
+    each($("groups").querySelectorAll(".row"), function (r) { r.style.display = !q || r.getAttribute("data-search").indexOf(q) >= 0 ? "" : "none"; });
   });
   $("clearAll").addEventListener("click", function () { taken = []; save(); render(); });
   $("goalClear").addEventListener("click", function () { goals = []; save(); render(); });
 
-  // ---- Skillset 清單 ----
   function buildGoals() {
-    var html = "";
-    [[1, T.goalLayer1], [2, T.goalLayer2], [3, T.goalLayer3]].forEach(function (L) {
-      var list = GOALS.filter(function (g) { return g.layer === L[0]; });
-      if (!list.length) return;
-      html += "<div class='group'><h4>" + esc(L[1]) + "</h4>" + list.map(function (g) {
-        var color = Graph.COLOR[g.key] || "#555";
-        var label = g.layer === 1 ? T.trackName[g.key] : (g.name || g.key);
-        return "<label class='course-row goal-row'><input type='checkbox' value='" + esc(g.id) + "'>" +
-          "<span><span class='goal-dot' style='background:" + color + "'></span>" + esc(label) +
-          "<br><span class='meta' data-goal-status='" + esc(g.id) + "'></span></span></label>";
+    $("goalList").innerHTML = [["recipe", T.goalGroupRecipe], ["official", T.goalGroupOfficial]].map(function (grp) {
+      return "<div class='group'><h4>" + esc(grp[1]) + "</h4>" + GOALS.filter(function (g) { return g.group === grp[0]; }).map(function (g) {
+        return "<label class='row'><input type='checkbox' value='" + esc(g.id) + "'><span>" + esc(g.label) +
+          "<br><span class='meta' data-goal='" + esc(g.id) + "'></span></span></label>";
       }).join("") + "</div>";
-    });
-    $("goalList").innerHTML = html;
-    each($("goalList").querySelectorAll("input"), function (i) {
-      i.addEventListener("change", function () { toggleGoal(i.value); });
-    });
-  }
-  function goalStatusText(ab, g) {
-    var kind = g.id.charAt(0), key = g.key;
-    if (kind === "T") {
-      var tr = ab.tracks[key];
-      if (tr.reached) return T.goalDone;
-      var parts = [];
-      ["群A", "群B"].forEach(function (k) { if (tr[k].got < tr[k].need) parts.push(k + " " + (tr[k].need - tr[k].got) + " 學分"); });
-      return T.goalShort(parts);
-    }
-    if (kind === "P") {
-      var p = ab.programs[key];
-      if (p.done) return T.goalDone;
-      return T.goalShort(p.order.filter(function (k) { return p.parts[k].got < p.parts[k].need; })
-        .map(function (k) { return k + " " + (p.parts[k].need - p.parts[k].got) + " 學分"; }));
-    }
-    return T.goalMain(ab.comps[key].main.length);
+    }).join("");
+    each($("goalList").querySelectorAll("input"), function (i) { i.addEventListener("change", function () { toggleGoal(i.value); }); });
   }
 
-  // ---- 能力地圖 ----
-  function bar(label, g, color) {
-    var pct = Math.min(100, g.need ? g.got / g.need * 100 : 0);
-    var status = g.got >= g.need ? T.partDone : T.shortBy(g.need - g.got);
-    var names = g.courses.map(function (k) { return byCode[k].name; }).join("、");
-    return "<div class='bar-row'><div class='lbl'><span>" + esc(label) + "：" + T.credits(g.got, g.need) + "</span><span>" + status + "</span></div>" +
-      "<div class='bar'><i style='width:" + pct + "%;background:" + color + "'></i></div>" +
-      (names ? "<div class='list'>" + esc(names) + "</div>" : "") + "</div>";
+  // ---- 卡片 ----
+  function chip(code, state, extra) {
+    return "<button type='button' class='chip " + state + "' data-code='" + code + "'>" + esc(byCode[code].name) + (extra || "") + "</button>";
   }
-  function cardClass(id) { return "card" + (goals.indexOf(id) >= 0 ? " goal" : ""); }
-  function renderAbility(ab) {
-    var html = "<h3>" + T.layer1 + "</h3><p class='note'>" + T.layer1Note + "</p><div class='cards'>";
-    data.tracks.forEach(function (t) {
-      var tr = ab.tracks[t];
-      html += "<div class='" + cardClass("T:" + t) + "'><div class='head'><span class='name' style='color:" + Graph.COLOR[t] + "'>" + T.trackName[t] + "</span>" +
-        "<span class='badge" + (tr.reached ? " ok" : "") + "'>" + (tr.reached ? T.reached : T.notReached) + "</span></div>" +
-        bar("群A", tr["群A"], Graph.COLOR[t]) + bar("群B", tr["群B"], Graph.COLOR[t]) +
-        (tr.foundation.total ? "<div class='bar-row note'>" + esc(T.foundationLine(tr.foundation.taken.length, tr.foundation.total)) + "</div>" : "") +
-        "</div>";
-    });
-    html += "</div><h3>" + T.layer2 + "</h3><div class='cards'>";
-    data.programs.forEach(function (p) {
-      var pr = ab.programs[p.id];
-      html += "<div class='" + cardClass("P:" + p.id) + "'><div class='head'><span class='name' style='color:" + Graph.COLOR[p.id] + "'>" + esc(p.name) + "</span>" +
-        "<span class='badge" + (pr.done ? " ok" : "") + "'>" + (pr.done ? T.programDone : T.notReached) + "</span></div>" +
-        pr.order.map(function (k) { return bar(k, pr.parts[k], Graph.COLOR[p.id]); }).join("") + "</div>";
-    });
-    html += "</div>";
-    if (data.competencies && data.competencies.length) {
-      html += "<h3>" + T.layer3 + " <span class='badge'>" + T.draftLabel + "</span></h3><p class='note'>" + T.layer3Note + "</p><div class='cards'>";
-      data.competencies.forEach(function (cp) {
-        var g = ab.comps[cp.name];
-        var has = g.main.length > 0;
-        var names = function (list) { return list.map(function (k) { return esc(byCode[k].name); }).join("、"); };
-        html += "<div class='" + cardClass("C:" + cp.name) + "'><div class='head'><span class='name' style='color:" + Graph.COLOR[cp.name] + "'>" + esc(cp.full) + "</span>" +
-          "<span class='badge" + (has ? " ok" : "") + "'>" + (has ? T.compHas : T.compNone) + "</span></div>" +
-          "<div class='bar-row'>" + T.compMain + "：" + g.main.length + " 門" + (g.main.length ? "<div class='list'>" + names(g.main) + "</div>" : "") + "</div>" +
-          "<div class='bar-row'>" + T.compPart + "：" + g.part.length + " 門" + (g.part.length ? "<div class='list'>" + names(g.part) + "</div>" : "") + "</div>" +
+  function why(text, conf) {
+    if (!text) return "";
+    var shortT = shorten(text, 34);
+    var c = conf ? " <span class='conf'>（" + T.confidence + "：" + esc(conf) + "）</span>" : "";
+    if (shortT === text) return "<div class='why'>" + esc(text) + c + "</div>";
+    return "<details class='why'><summary>" + esc(shortT) + "</summary>" + esc(text) + c + "</details>";
+  }
+  function candRow(x) {
+    return "<div class='cand'>" + chip(x.code, x.state) +
+      (x.state === "locked" ? "<span class='need'>" + esc(T.prereqNeed(x.missingNames)) + "</span>" : "") +
+      why(x.reason, x.confidence) + "</div>";
+  }
+  function statusText(card) {
+    if (card.done) return card.kind === "recipe" ? T.done : T.officialDone;
+    return card.kind === "recipe" ? T.shortCourses(card.short) : T.shortCredits(card.short);
+  }
+  function renderCard(card, expanded) {
+    var unit = card.kind === "recipe" ? "門" : "學分";
+    var color = COLOR[card.code];
+    var h = "<div class='rcard" + (card.done ? " done" : "") + (expanded ? " goal" : "") + "'>" +
+      "<div class='head'><div class='name'" + (color ? " style='color:" + color + "'" : "") + ">" +
+      (card.kind === "recipe" ? "<span class='code'>" + card.code + "</span>" : "") + esc(card.name) + "</div>" +
+      "<span class='badge" + (card.done ? " ok" : "") + "'>" + statusText(card) + "</span></div>" +
+      (card.desc ? "<div class='desc'>" + esc(card.desc) + "</div>" : "") +
+      "<div class='dots'>" + card.classes.map(function (cl) { return "<i class='" + (cl.done ? "on" : "") + "'></i>"; }).join("") + "</div>";
+    card.classes.forEach(function (cl) {
+      var need = card.kind === "recipe" ? T.needCourses(cl.need) : T.needCredits(cl.need);
+      h += "<div class='rclass" + (cl.done ? " done" : "") + "'><div class='ctitle'><span>" + esc(cl.name) + "（" + need + "）</span>" +
+        "<span class='st'>" + (cl.done ? "✓ " : "") + T.progress(cl.got, cl.need, unit) + "</span></div>" +
+        (cl.desc ? "<div class='cdesc'>" + esc(cl.desc) + "</div>" : "");
+      if (cl.taken.length) h += "<div class='chips'>" + cl.taken.map(function (k) { return chip(k, "taken", " ✓"); }).join("") + "</div>";
+      if (expanded) {
+        h += "<div class='slot'><div class='lbl'>" + T.allCandidates + "</div>" +
+          (cl.candidates.length ? cl.candidates.map(candRow).join("") : "<div class='lbl'>" + T.noCandidate + "</div>") + "</div>";
+      } else if (!cl.done) {
+        var first = cl.candidates.slice(0, SHOW), rest = cl.candidates.slice(SHOW);
+        h += "<div class='slot'><div class='lbl'>" + T.emptySlot + "</div>" +
+          (first.length ? first.map(candRow).join("") : "<div class='lbl'>" + T.noCandidate + "</div>") +
+          (rest.length ? "<details class='more'><summary>" + T.more(rest.length) + "</summary>" + rest.map(candRow).join("") + "</details>" : "") +
           "</div>";
-      });
-      html += "</div>";
-    }
-    if (ab.uncounted.length) {
-      html += "<h3>" + T.uncountedTitle + "</h3><p class='plain-list'>" +
-        ab.uncounted.map(function (k) { return esc(byCode[k].name); }).join("、") + "</p>";
-    }
-    $("ability").innerHTML = html;
-  }
-
-  // ---- 接下來可以修什麼 ----
-  function recCard(code, reasons, locked) {
-    var c = byCode[code];
-    return "<div class='rec" + (locked ? " locked" : "") + "'><div class='name'>" + esc(c.name) + " <span class='meta note'>" + c.code + "・" + c.credits + " " + T.credit + "</span></div>" +
-      "<ul>" + reasons.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>" +
-      (locked ? "" : "<div class='src'>" + T.source + "：" + esc(c.source) + "</div>") + "</div>";
-  }
-  function renderNext(rec, plan) {
-    var html = "";
-    if (plan.goals.length) {
-      html += "<div class='goal-box'><h3>" + esc(T.goalTitle(plan.goals.map(goalName))) + "</h3>";
-      if (!plan.can.length && !plan.locked.length) html += "<p class='note'>" + T.goalAllDone + "</p>";
-      else {
-        html += "<h4>" + T.goalCan + "（" + plan.can.length + "）</h4>" +
-          (plan.can.length ? plan.can.map(function (x) { return recCard(x.code, x.reasons); }).join("") : "<p class='note'>" + T.none + "</p>");
-        if (plan.locked.length) html += "<h4>" + T.goalLocked + "（" + plan.locked.length + "）</h4>" +
-          plan.locked.map(function (x) { return recCard(x.code, [T.missingPrereq(x.missingNames)].concat(x.reasons), true); }).join("");
       }
-      html += "</div><details><summary>" + T.generalTitle + "</summary>";
-    } else {
-      html += "<p class='note goal-hint'>" + T.goalNone + "</p>";
+      h += "</div>";
+    });
+    if (card.foundation && card.foundation.total) h += "<div class='foundation'>" + esc(T.foundationLine(card.foundation.taken.length, card.foundation.total)) + "</div>";
+    return h + "</div>";
+  }
+  function goalLabel(id) { var g = GOALS.filter(function (x) { return x.id === id; })[0]; return g ? g.label : id; }
+
+  // ---- 點課：詳細面板 ----
+  var openCode = null;
+  function openDetail(code) {
+    openCode = code;
+    var d = Logic.courseDetail(data, code), c = d.course;
+    var tags = [];
+    if (c.category === "群A" || c.category === "群B") tags.push(c.tracks.join("、") + " " + c.category); else tags.push(c.category);
+    Object.keys(c.programs).forEach(function (pid) { tags.push(T.progShort[pid] + " " + c.programs[pid]); });
+    if ((c.foundation || []).length) tags.push(T.reasonFoundation);
+    var url = (String(d.syllabus || "").match(/https?:\/\/\S+/) || [])[0];
+    var h = "<button type='button' class='close' id='detailClose'>" + T.detailClose + "</button>" +
+      "<h3>" + esc(c.name) + "</h3><div class='meta'>" + c.code + "・" + c.credits + " " + T.credit + "・" + esc(tags.join("｜")) +
+      (c.prereqText ? "<br>" + esc(c.prereqText) : "") + "</div>" +
+      "<label class='toggle'><input type='checkbox' id='detailTaken'" + (isTaken(code) ? " checked" : "") + "> " + T.detailTaken + "</label>" +
+      "<h4>" + T.detailInRecipes + "</h4>" +
+      (d.recipes.length ? d.recipes.map(function (r) {
+        return "<div class='rec'><div class='rn'>" + r.id + " " + esc(r.name) + "</div>" + r.hits.map(function (hh) {
+          return "<div class='rc'>【" + esc(hh.className) + "】" + esc(hh.reason) + "<span class='meta'>（" + T.confidence + "：" + esc(hh.confidence) + "）</span></div>";
+        }).join("") + "</div>";
+      }).join("") : "<p class='meta'>" + T.detailNoRecipe + "</p>");
+    if (d.peers.length) {
+      h += "<h4>" + T.detailPeers + "</h4><p class='meta'>" + T.detailPeersNote + "</p><div class='chips'>" +
+        d.peers.map(function (p) { return chip(p.code, isTaken(p.code) ? "taken" : "", "<span class='n'>" + p.recipes.length + "</span>"); }).join("") + "</div>";
     }
-    html += "<h3>" + T.canTake + "（" + rec.can.length + "）</h3>";
-    html += rec.can.length ? rec.can.map(function (x) { return recCard(x.code, x.reasons); }).join("") : "<p class='note'>" + T.none + "</p>";
-    html += "<h3>" + T.cannotTake + "（" + rec.locked.length + "）</h3>";
-    html += rec.locked.length ? rec.locked.map(function (x) { return recCard(x.code, [T.missingPrereq(x.missingNames)], true); }).join("") : "<p class='note'>" + T.none + "</p>";
-    html += "<details><summary>" + T.otherCourses + "（" + rec.other.length + "）</summary><p class='plain-list'>" +
-      rec.other.map(function (x) { return esc(byCode[x.code].name); }).join("、") + "</p></details>";
-    if (plan.goals.length) html += "</details>";
-    $("next").innerHTML = html;
+    var comps = Object.keys(d.comp);
+    h += "<h4>" + T.detailComp + "</h4><p class='meta'>" +
+      (comps.length ? comps.map(function (k) { return esc(k) + "：" + esc(d.comp[k]); }).join("、") : T.detailCompNone) + "</p>";
+    if (url) h += "<h4>" + T.detailSyllabus + "</h4><p class='meta'><a href='" + esc(url) + "' target='_blank' rel='noopener'>" + esc(url) + "</a></p>";
+    h += "<p class='meta'>" + T.source + "：" + esc(c.source) + "｜" + T.status + "：" + esc(c.status) + "</p>";
+    $("detail").innerHTML = h;
+    $("detail").hidden = false; $("detailBack").hidden = false;
+    $("detail").scrollTop = 0;
+    $("detailClose").addEventListener("click", closeDetail);
+    $("detailTaken").addEventListener("change", function () { toggle(code); });
   }
+  function closeDetail() { openCode = null; $("detail").hidden = true; $("detailBack").hidden = true; }
+  $("detailBack").addEventListener("click", closeDetail);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDetail(); });
+  // 任何地方點課（卡片上的課、側欄的 i、面板裡同配方的課）都打開詳細面板
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".chip[data-code], .info-btn[data-code]");
+    if (!b) return;
+    e.preventDefault();
+    openDetail(b.getAttribute("data-code"));
+  });
 
-  // ---- 提醒 ----
-  $("reminders").innerHTML = "<strong>" + T.reminders + "</strong><ul>" + data.reminders.map(function (r) {
-    return "<li>" + esc(r.text) + "<span class='note'>（" + esc(r.source) + "）</span></li>";
-  }).join("") + "</ul>";
-
-  // ---- 提示框內容（兩種圖共用）----
-  var lastRec = null, lastPlan = null;
-  function describe(code, st) {
-    var c = byCode[code], tags = [];
-    if (c.category === "群A" || c.category === "群B") tags.push(c.tracks.join("、") + " " + c.category);
-    else tags.push(c.category);
-    Object.keys(c.programs).forEach(function (pid) { tags.push(progShort[pid] + " " + c.programs[pid]); });
-    var counted = c.category === "群A" || c.category === "群B" || Object.keys(c.programs).length;
-    if ((c.foundation || []).length) tags.push("三軌共同基礎（不計學分）");
-    else if (!counted) tags.push(T.notCounted);
-    var compTxt = Object.keys(c.comp || {}).map(function (k) { return k + " " + c.comp[k]; });
-    var lines = [];
-    if (isTaken(code)) lines.push(T.legendTaken);
-    else if (lastPlan && lastPlan.goals.length) {
-      lastPlan.can.forEach(function (x) { if (x.code === code) lines = lines.concat(x.reasons); });
-      lastPlan.locked.forEach(function (x) { if (x.code === code) lines = [T.missingPrereq(x.missingNames)].concat(x.reasons); });
-    } else if (lastRec) {
-      lastRec.can.forEach(function (x) { if (x.code === code) lines = lines.concat(x.reasons); });
-      lastRec.locked.forEach(function (x) { if (x.code === code) lines.push(T.missingPrereq(x.missingNames)); });
-      if (st === "suggest") lines.unshift(T.suggestReason);
-    }
-    return "<div class='t-name'>" + esc(c.code + " " + c.name) + "（" + c.credits + " " + T.credit + "）</div>" +
-      "<div>" + esc(tags.join("｜")) + "</div>" +
-      (compTxt.length ? "<div>第三層（" + T.draftLabel + "）：" + esc(compTxt.join("、")) + "</div>" : "") +
-      lines.map(function (s) { return "<div>• " + esc(s) + "</div>"; }).join("") +
-      "<div class='t-src'>" + T.source + "：" + esc(c.source) + "｜" + T.status + "：" + esc(c.status) + "</div>";
-  }
-
-  $("treeEmpty").textContent = T.treeEmpty;
-  var tree = Tree.create($("tree"), $("treeTip"), data, T, Logic, toggle, describe, $("treeEmpty"));
-  $("treeShowE").addEventListener("change", function () { tree.setShowE(this.checked); });
-  var graph = Graph.create($("graph"), $("tip"), data, T, toggle, describe);
-  $("showE").addEventListener("change", function () { graph.setShowE(this.checked); });
-  function setMapMode(m) {
-    graph.setMode(m);
-    $("modeL12").classList.toggle("active", m === "L12");
-    $("modeL3").classList.toggle("active", m === "L3");
-  }
-  $("modeL12").addEventListener("click", function () { setMapMode("L12"); });
-  $("modeL3").addEventListener("click", function () { setMapMode("L3"); });
-
+  // ---- 重畫 ----
   function render() {
     each($("groups").querySelectorAll("input"), function (i) { i.checked = isTaken(i.value); });
     each($("goalList").querySelectorAll("input"), function (i) { i.checked = goals.indexOf(i.value) >= 0; });
-    var rec = Logic.recommend(data, taken, T);
-    var plan = Logic.goalPlan(data, taken, goals, T);
-    lastRec = rec; lastPlan = plan;
-    each($("goalList").querySelectorAll("[data-goal-status]"), function (s) {
-      var g = GOALS.filter(function (x) { return x.id === s.getAttribute("data-goal-status"); })[0];
-      s.textContent = goalStatusText(rec.abilities, g);
-    });
-    $("sideGoalBtn").textContent = T.sideGoal + (goals.length ? "（" + goals.length + "）" : "");
     $("sideTakenBtn").textContent = T.sideTaken + (taken.length ? "（" + taken.length + "）" : "");
-    renderAbility(rec.abilities);
-    renderNext(rec, plan);
-    graph.update(taken, rec, plan);
-    tree.update(taken, rec, plan);
+    $("sideGoalBtn").textContent = T.sideGoal + (goals.length ? "（" + goals.length + "）" : "");
+    var recipes = Logic.recipeCards(data, taken);
+    var official = Logic.officialCards(data, taken, T);
+    var all = recipes.concat(official);
+    each($("goalList").querySelectorAll("[data-goal]"), function (s) {
+      var cd = all.filter(function (x) { return x.id === s.getAttribute("data-goal"); })[0];
+      s.textContent = cd ? statusText(cd) : "";
+    });
+    // 選的目標：放在最上面展開；其他照常
+    var chosen = goals.map(function (g) { return all.filter(function (x) { return x.id === g; })[0]; }).filter(Boolean);
+    var gb = "";
+    if (chosen.length) {
+      gb = "<div class='goal-box'><h2>" + T.goalBoxTitle + "</h2>";
+      if (chosen.length >= 2) {
+        var ov = Logic.goalOverlap(all, goals);
+        gb += "<div class='overlap'><strong>" + T.overlapTitle + "（" + ov.length + "）</strong><p class='note'>" + T.overlapNote + "</p>" +
+          (ov.length ? ov.map(function (x) {
+            return "<div class='item'>" + chip(x.code, x.state) + "<span class='goals'>" + T.overlapGoals(x.goals.length) + "：" +
+              esc(x.goals.map(goalLabel).join("、")) + "</span>" +
+              (x.state === "locked" ? "<span class='need'>" + esc(T.prereqNeed(x.missingNames)) + "</span>" : "") + "</div>";
+          }).join("") : "<p class='note'>（沒有）</p>") + "</div>";
+      }
+      gb += "<div class='cards'>" + chosen.map(function (cd) { return renderCard(cd, true); }).join("") + "</div></div>";
+    }
+    $("goalBox").innerHTML = gb;
+    function notChosen(cd) { return goals.indexOf(cd.id) < 0; }
+    $("recipeCards").innerHTML = recipes.filter(notChosen).map(function (cd) { return renderCard(cd, false); }).join("");
+    $("officialCards").innerHTML = official.filter(notChosen).map(function (cd) { return renderCard(cd, false); }).join("");
+    if (openCode) openDetail(openCode);
   }
+
   buildChecklist();
   buildGoals();
   render();
-  // 網址加 &tab=ability（或 tree、map、next）直接打開那個分頁；&side=goal 打開 Skillset 側欄；&layer=3 浮動地圖看第三層
-  (function () {
-    var h = decodeURIComponent(location.hash);
-    var m = /tab=(\w+)/.exec(h);
-    var b = m && document.querySelector(".tab[data-tab='" + m[1] + "']");
-    if (b) b.click();
-    if (/side=goal/.test(h)) setSide("goal");
-    if (/layer=3/.test(h)) setMapMode("L3");
-  })();
+  if (/side=goal/.test(hash)) setSide("goal");
+  var oc = /course=(\w+)/.exec(hash);
+  if (oc && byCode[oc[1]]) openDetail(oc[1]);
 })();

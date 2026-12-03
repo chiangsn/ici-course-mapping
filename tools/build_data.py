@@ -159,6 +159,50 @@ def read_competencies(wb, courses):
     return [{"name": c["name"], "full": c["full"]} for c in comps]
 
 
+def read_recipes(wb, courses):
+    """能力配方（Claude 起草）：「能力配方」一列一項，「配方材料」一列一門候選課。"""
+    if "能力配方" not in wb.sheetnames:
+        return []
+    codes = {c["code"] for c in courses}
+    recipes, by_id = [], {}
+    for r in read_sheet(wb, "能力配方"):
+        rid = r.get("編號")
+        if not rid:
+            continue
+        rec = {"id": rid, "name": r.get("能力名稱"), "desc": r.get("一句話說明（修完能做什麼）"),
+               "tracks": r.get("跨哪幾軌"), "rule": r.get("怎麼算修完"),
+               "source": r.get("來源"), "status": r.get("狀態"), "classes": []}
+        recipes.append(rec); by_id[rid] = rec
+    for r in read_sheet(wb, "配方材料"):
+        rid = r.get("配方編號")
+        if not rid:
+            continue
+        if rid not in by_id:
+            fail(f"配方材料的配方編號 {rid} 在能力配方分頁找不到")
+        code = r.get("課程編號")
+        if code not in codes:
+            fail(f"配方材料 {rid} 的課程編號 {code} 在課程分頁找不到")
+        need = r.get("這類要修幾門")
+        if not isinstance(need, int) or isinstance(need, bool) or need < 1:
+            fail(f"配方材料 {rid}「{r.get('材料類')}」的要修幾門不是正整數：{need!r}")
+        rec = by_id[rid]
+        cls = next((c for c in rec["classes"] if c["name"] == r.get("材料類")), None)
+        if cls is None:
+            cls = {"name": r.get("材料類"), "desc": r.get("這類提供什麼"), "need": need, "items": []}
+            rec["classes"].append(cls)
+        elif cls["need"] != need:
+            fail(f"配方 {rid}「{cls['name']}」每列寫的要修幾門不一樣：{cls['need']} 和 {need}")
+        cls["items"].append({"code": code, "reason": r.get("理由"), "confidence": r.get("信心"),
+                             "syllabus": r.get("依據（教學大綱）"), "source": r.get("來源")})
+    for rec in recipes:
+        if len(rec["classes"]) < 2:
+            fail(f"配方 {rec['id']} 只有 {len(rec['classes'])} 類，至少要 2 類")
+        for cls in rec["classes"]:
+            if len(cls["items"]) < cls["need"]:
+                fail(f"配方 {rec['id']}「{cls['name']}」候選課 {len(cls['items'])} 門，比要修的 {cls['need']} 門少")
+    return recipes
+
+
 def check_rules(rules):
     by_id = {r.get("編號"): r for r in rules}
     r06 = str((by_id.get("R06") or {}).get("數字") or "")
@@ -191,6 +235,7 @@ def main():
     wb = openpyxl.load_workbook(xlsx, read_only=True, data_only=True)
     courses = build_courses(read_sheet(wb, "課程"))
     competencies = read_competencies(wb, courses)
+    recipes = read_recipes(wb, courses)
     rules = read_sheet(wb, "規則")
     check_rules(rules)
 
@@ -203,6 +248,7 @@ def main():
         "programs": [{"id": p["id"], "name": p["name"], "parts": p["parts"], "rule": p["rule"]} for p in PROGRAMS],
         "unconfirmedCount": unconfirmed,
         "competencies": competencies,
+        "recipes": recipes,
         "courses": courses,
         "reminders": build_reminders(rules),
     }
@@ -211,7 +257,7 @@ def main():
     text = ("// 這個檔案由 tools/build_data.py 從課程資料表.xlsx 自動產生，請不要手改。\n"
             "window.COURSE_DATA = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n")
     out.write_text(text, encoding="utf-8")
-    print(f"完成：{len(courses)} 門課、{len(data['reminders'])} 條提醒，"
+    print(f"完成：{len(courses)} 門課、{len(recipes)} 項配方、{len(data['reminders'])} 條提醒，"
           f"尚未確認 {unconfirmed} 門 → {out}")
 
 
