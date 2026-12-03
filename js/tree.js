@@ -124,16 +124,19 @@
       suggest: { fill: "#e3f4ec", stroke: "#1a7f5a", text: "#123d2c", dash: "", w: 2 },
       can: { fill: "#ffffff", stroke: "#c9ccc6", text: "#1f2328", dash: "" },
       locked: { fill: "#f6f6f4", stroke: "#b4b8bf", text: "#8a8f96", dash: "3 2" },
-      other: { fill: "#f0f0ed", stroke: "#d9dbd6", text: "#6b7078", dash: "" }
+      other: { fill: "#f0f0ed", stroke: "#d9dbd6", text: "#6b7078", dash: "" },
+      dim: { fill: "#f4f4f1", stroke: "#e2e3df", text: "#8a8f96", dash: "", op: 0.45 }
     };
     var EDGE_STYLE = {
       walked: { stroke: "#1f2328", w: 2.4, op: 0.9, marker: "tarrow-k" },
       suggest: { stroke: "#1a7f5a", w: 2.4, op: 0.95, marker: "tarrow-g" },
       locked: { stroke: "#8a8f96", w: 1.3, op: 0.8, dash: "4 3", marker: "tarrow" },
-      idle: { stroke: "#c4c7c1", w: 1, op: 0.45 }
+      idle: { stroke: "#8a8f96", w: 1.3, op: 0.8 }
     };
-    function update(taken, rec) {
-      state = Logic.treeState(data, taken, rec, edges);
+    var last = null;
+    function update(taken, rec, plan) {
+      last = { taken: taken, rec: rec, plan: plan };
+      state = Logic.treeState(data, taken, rec, edges, plan);
       data.courses.forEach(function (c) {
         var st = NODE_STYLE[state.node[c.code]], n = nodes[c.code];
         n.rect.setAttribute("fill", st.fill);
@@ -141,32 +144,33 @@
         n.rect.setAttribute("stroke-width", st.w || 1.2);
         n.rect.setAttribute("stroke-dasharray", st.dash);
         n.text.setAttribute("fill", st.text);
+        n.g.style.opacity = st.op || 1;
       });
       edges.forEach(function (e, i) { styleEdge(e, state.edge[i], 1); });
-      // 亮的線放到最上面
-      edges.forEach(function (e, i) { if (state.edge[i] !== "idle") gEdges.appendChild(e.el); });
+      edges.forEach(function (e, i) { if (state.edge[i] !== "hidden") gEdges.appendChild(e.el); });
     }
     function styleEdge(e, kind, dim) {
+      var vis = (nodes[e.from].col !== 5 && nodes[e.to].col !== 5) || showE;
+      if (kind === "hidden" || !vis) { e.el.style.display = "none"; return; }
+      e.el.style.display = "";
       var s = EDGE_STYLE[kind];
       var prereq = e.kind === "prereq";
       e.el.setAttribute("stroke", s.stroke);
       e.el.setAttribute("stroke-width", s.w);
       e.el.setAttribute("stroke-opacity", s.op * dim);
       e.el.setAttribute("stroke-dasharray", prereq ? "4 3" : (s.dash || ""));
-      e.el.setAttribute("marker-end", prereq || kind !== "idle" ? "url(#" + (s.marker || "tarrow") + ")" : "");
-      var vis = (nodes[e.from].col !== 5 && nodes[e.to].col !== 5) || showE;
-      e.el.style.display = vis ? "" : "none";
+      e.el.setAttribute("marker-end", "url(#" + (s.marker || "tarrow") + ")");
     }
+    // 滑鼠移到一門課上：顯示它的全部連線（平常沒畫的用灰色）
     function focus(code) {
       if (!state) return;
       edges.forEach(function (e, i) {
         var mine = code && (e.from === code || e.to === code);
         if (!code) { styleEdge(e, state.edge[i], 1); return; }
         if (mine) {
-          styleEdge(e, state.edge[i] === "idle" ? "locked" : state.edge[i], 1);
-          if (state.edge[i] === "idle" && e.kind !== "prereq") e.el.setAttribute("stroke-dasharray", "");
+          styleEdge(e, state.edge[i] === "hidden" ? "idle" : state.edge[i], 1);
           gEdges.appendChild(e.el);
-        } else styleEdge(e, state.edge[i], 0.25);
+        } else styleEdge(e, state.edge[i], 0.2);
       });
     }
     function showTip(code, ev) {
@@ -180,7 +184,7 @@
 
     return {
       update: update,
-      setShowE: function (v, taken, rec) { showE = v; layout(); place(); update(taken, rec); }
+      setShowE: function (v) { showE = v; layout(); place(); if (last) update(last.taken, last.rec, last.plan); }
     };
   }
 

@@ -165,5 +165,39 @@ console.log("情境 7：必修共同基礎＋第三層能力");
   check("勾 S02 後：E11 不再因為「預測」被推薦", !e11 || e11.gaps.every((g) => g.comp !== "預測"));
 }
 
+// 情境 8：樹狀圖只畫有關的線、Skillset
+console.log("情境 8：只畫有關的線＋Skillset");
+{
+  const edges = Logic.treeEdges(data);
+  const st0 = Logic.treeState(data, [], Logic.recommend(data, [], T), edges, Logic.goalPlan(data, [], [], T));
+  check("什麼都沒勾、沒選 Skillset：樹狀圖一條線都不畫", st0.edge.every((x) => x === "hidden"));
+  const t1 = [find("人類學")];
+  const st1 = Logic.treeState(data, t1, Logic.recommend(data, t1, T), edges, Logic.goalPlan(data, t1, [], T));
+  const shown = edges.filter((e, i) => st1.edge[i] !== "hidden");
+  check("勾人類學：畫出來的線每條都碰到人類學", shown.length > 0 && shown.every((e) => e.from === find("人類學") || e.to === find("人類學")),
+    shown.length + " 條");
+
+  const p1 = Logic.goalPlan(data, [], ["T:SS"], T);
+  const ssCourses = data.courses.filter((c) => (c.category === "群A" || c.category === "群B") && c.tracks.includes("SS")).map((c) => c.code);
+  check("選 SS、什麼都沒勾：建議 = 全部 SS 群A＋群B（" + ssCourses.length + " 門）", p1.can.length + p1.locked.length === ssCourses.length
+    && [...p1.can, ...p1.locked].every((x) => ssCourses.includes(x.code)));
+  check("選 SS：每門都有理由", p1.can.every((x) => x.reasons.length > 0));
+  const picksA = [find("人類學"), find("社會學")];
+  const p2 = Logic.goalPlan(data, picksA, ["T:SS"], T);
+  check("選 SS、SS 群A 已 6 學分：只剩 SS 群B 的課", p2.can.every((x) => byCode[x.code].category === "群B"));
+  const p3 = Logic.goalPlan(data, [], ["C:預測"], T);
+  check("選「預測」：建議 = 預測是「主要」的課（S1 表格 2 門）", p3.can.length + p3.locked.length === 2
+    && [...p3.can, ...p3.locked].every((x) => byCode[x.code].comp["預測"] === "主要"));
+  const p4 = Logic.goalPlan(data, [], ["T:DA", "P:AI"], T);
+  check("選 DA＋AI 微學程：同時補兩個目標的 AI導論、資料科學排最前面",
+    p4.can.slice(0, 2).map((x) => x.code).sort().join() === [find("AI導論"), find("資料科學")].sort().join() && p4.can[0].goals.length === 2,
+    p4.can.slice(0, 3).map((x) => x.code).join());
+  const p5 = Logic.goalPlan(data, [], ["T:DA"], T);
+  check("選 DA：大數據與社會分析在「還不能修」，寫缺統計學", p5.locked.some((x) => x.code === find("大數據與社會分析") && x.missingNames.includes("統計學（一）")));
+  const st5 = Logic.treeState(data, [], Logic.recommend(data, [], T), edges, p5);
+  check("選 DA：樹狀圖 DA 的課變綠、SS 的課變淡", st5.node[find("資料科學")] === "suggest" && st5.node[find("人類學")] === "dim");
+  check("選 DA：畫出 DA 群A → DA 群B 的線", edges.some((e, i) => e.from === find("資料科學") && e.to === find("國際創新管理") && st5.edge[i] === "suggest"));
+}
+
 console.log(`\n結果：${pass} 項通過，${failN} 項失敗`);
 process.exit(failN ? 1 : 0);

@@ -167,36 +167,133 @@
     return edges;
   }
 
+  // ---- Skillset（學生選的目標能力）----
+  // 目標代號：T:SS／T:GG／T:DA（三軌）、P:AI／P:SUS（微學程）、C:系統思考…（第三層）
+  function goalList(data) {
+    var out = [];
+    data.tracks.forEach(function (t) { out.push({ id: "T:" + t, layer: 1, key: t }); });
+    data.programs.forEach(function (p) { out.push({ id: "P:" + p.id, layer: 2, key: p.id, name: p.name }); });
+    (data.competencies || []).forEach(function (c) { out.push({ id: "C:" + c.name, layer: 3, key: c.name, name: c.full }); });
+    return out;
+  }
+
+  // 朝選的目標，還沒修的課裡哪些能補上（每門附理由）；擋修沒滿足的另外列
+  //   三軌：該軌群A／群B 還沒滿的那一類的課
+  //   微學程：還沒滿的那一類的課
+  //   第三層（Claude 預設）：這項能力是「主要」的課，不管已經修過幾門
+  function goalPlan(data, taken, goals, T) {
+    var map = byCode(data), set = {};
+    taken.forEach(function (k) { set[k] = true; });
+    var ab = abilities(data, taken);
+    var progName = {};
+    data.programs.forEach(function (p) { progName[p.id] = p.name; });
+    var found = {}, order = [];
+    function hit(c, goalId, reason) {
+      if (set[c.code]) return;
+      if (!found[c.code]) { found[c.code] = { code: c.code, goals: [], reasons: [] }; order.push(c.code); }
+      if (found[c.code].goals.indexOf(goalId) < 0) found[c.code].goals.push(goalId);
+      found[c.code].reasons.push(reason);
+    }
+    var status = goals.map(function (g) {
+      var kind = g.charAt(0), key = g.slice(2);
+      if (kind === "T" && ab.tracks[key]) {
+        var tr = ab.tracks[key];
+        ["群A", "群B"].forEach(function (grp) {
+          var x = tr[grp];
+          if (x.got >= x.need) return;
+          data.courses.forEach(function (c) {
+            if (c.category === grp && c.tracks.indexOf(key) >= 0) hit(c, g, T.reasonTrack(key, grp, x.need - x.got));
+          });
+        });
+        return { id: g, done: tr.reached };
+      }
+      if (kind === "P" && ab.programs[key]) {
+        var pr = ab.programs[key];
+        pr.order.forEach(function (part) {
+          var x = pr.parts[part];
+          if (x.got >= x.need) return;
+          data.courses.forEach(function (c) {
+            if (c.programs[key] === part) hit(c, g, T.reasonProgram(progName[key], part, x.need - x.got));
+          });
+        });
+        return { id: g, done: pr.done };
+      }
+      if (kind === "C" && ab.comps[key]) {
+        data.courses.forEach(function (c) {
+          if ((c.comp || {})[key] === "主要") hit(c, g, T.reasonGoalComp(key));
+        });
+        return { id: g, done: false, main: ab.comps[key].main.length };
+      }
+      return { id: g, done: false };
+    });
+    var can = [], locked = [];
+    order.forEach(function (code, idx) {
+      var item = found[code], c = map[code];
+      var missing = c.prereqs.filter(function (p) { return !set[p]; });
+      if (missing.length) {
+        item.missingNames = missing.map(function (p) { return map[p].name; });
+        locked.push(item);
+      } else {
+        if (c.prereqs.length) item.reasons.push(T.reasonPrereq(c.prereqs.map(function (p) { return map[p].name; })));
+        item.idx = data.courses.indexOf(c);
+        can.push(item);
+      }
+    });
+    // 排序（Claude 預設）：同時補越多個目標的越前面，再照課程表順序
+    can.sort(function (a, b) { return b.goals.length - a.goals.length || a.idx - b.idx; });
+    return { goals: goals, status: status, can: can, locked: locked };
+  }
+
   // 每門課在樹狀圖上的狀態，以及每條線的狀態
-  //   課：taken 已修／suggest 建議（可以修、補缺口、而且和已修的課有線連著）／can 可以修／locked 還不能修／other
-  //   線：walked 兩端都修過／suggest 一端已修、另一端是建議的課／locked 擋修還沒滿足／idle
-  function treeState(data, taken, rec, edges) {
+  //   沒選 skillset：課＝taken 已修／suggest 建議（可以修、補缺口、和已修的課有線連著）／can／locked／other
+  //   有選 skillset：課＝taken／suggest（朝目標、可以修）／locked（朝目標、擋修沒滿足）／dim（和目標無關）
+  //   線：walked 兩端都修過／suggest 兩端都是已修或建議的課／locked 通往還不能修的課的擋修線／hidden 不畫
+  //   （使用者要求：只畫和已勾的課、或選的 skillset 有關的線；滑鼠移上去才看到一門課的全部線）
+  function treeState(data, taken, rec, edges, plan) {
     var set = {}, can = {}, locked = {};
     taken.forEach(function (k) { set[k] = true; });
-    rec.can.forEach(function (x) { can[x.code] = true; });
-    rec.locked.forEach(function (x) { locked[x.code] = true; });
-    var suggest = {};
-    edges.forEach(function (e) {
-      if (set[e.from] && can[e.to]) suggest[e.to] = true;
-      if (set[e.to] && can[e.from] && e.kind !== "prereq") suggest[e.from] = true; // 中間缺的課
-    });
     var node = {};
-    data.courses.forEach(function (c) {
-      var k = c.code;
-      node[k] = set[k] ? "taken" : suggest[k] ? "suggest" : can[k] ? "can" : locked[k] ? "locked" : "other";
-    });
+    var goalMode = plan && plan.goals.length;
+    if (goalMode) {
+      var gCan = {}, gLocked = {};
+      plan.can.forEach(function (x) { gCan[x.code] = true; });
+      plan.locked.forEach(function (x) { gLocked[x.code] = true; });
+      data.courses.forEach(function (c) {
+        var k = c.code;
+        node[k] = set[k] ? "taken" : gCan[k] ? "suggest" : gLocked[k] ? "locked" : "dim";
+      });
+    } else {
+      rec.can.forEach(function (x) { can[x.code] = true; });
+      rec.locked.forEach(function (x) { locked[x.code] = true; });
+      var suggest = {};
+      edges.forEach(function (e) {
+        if (set[e.from] && can[e.to]) suggest[e.to] = true;
+        if (set[e.to] && can[e.from] && e.kind !== "prereq") suggest[e.from] = true; // 中間缺的課
+      });
+      data.courses.forEach(function (c) {
+        var k = c.code;
+        node[k] = set[k] ? "taken" : suggest[k] ? "suggest" : can[k] ? "can" : locked[k] ? "locked" : "other";
+      });
+    }
+    function on(st) { return st === "taken" || st === "suggest"; }
     var edge = edges.map(function (e) {
       var a = node[e.from], b = node[e.to];
       if (a === "taken" && b === "taken") return "walked";
-      if ((a === "taken" && b === "suggest") || (b === "taken" && a === "suggest" && e.kind !== "prereq")) return "suggest";
-      if (e.kind === "prereq" && b === "locked") return "locked";
-      return "idle";
+      if (e.kind === "prereq") {
+        if (on(a) && b === "suggest") return "suggest";
+        if (b === "locked" && (a === "taken" || goalMode)) return "locked";
+        return "hidden";
+      }
+      // 沒選 Skillset：只畫碰到已修的課的線；有選：建議的課之間的線也畫（看得出路徑）
+      if (on(a) && on(b) && (goalMode || a === "taken" || b === "taken")) return "suggest";
+      return "hidden";
     });
     return { node: node, edge: edge };
   }
 
   var api = { abilities: abilities, recommend: recommend, gapsFilled: gapsFilled, byCode: byCode,
-              COLUMNS: COLUMNS, columnOf: columnOf, treeEdges: treeEdges, treeState: treeState };
+              COLUMNS: COLUMNS, columnOf: columnOf, treeEdges: treeEdges, treeState: treeState,
+              goalList: goalList, goalPlan: goalPlan };
   root.Logic = api;
   if (typeof module !== "undefined") module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

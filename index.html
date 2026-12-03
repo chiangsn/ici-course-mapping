@@ -17,12 +17,23 @@
 
 <main class="layout">
   <aside class="checklist">
-    <div class="checklist-head">
-      <h2 id="checklistTitle"></h2>
-      <button type="button" id="clearAll" class="link-btn"></button>
+    <div class="side-tabs">
+      <button type="button" id="sideTakenBtn" class="side-tab active"></button>
+      <button type="button" id="sideGoalBtn" class="side-tab"></button>
     </div>
-    <input type="search" id="search" class="search">
-    <div id="groups"></div>
+    <div id="sideTaken">
+      <div class="checklist-head">
+        <span></span>
+        <button type="button" id="clearAll" class="link-btn"></button>
+      </div>
+      <input type="search" id="search" class="search">
+      <div id="groups"></div>
+    </div>
+    <div id="sideGoal" hidden>
+      <p class="note" id="goalIntro"></p>
+      <div class="checklist-head"><span></span><button type="button" id="goalClear" class="link-btn"></button></div>
+      <div id="goalList"></div>
+    </div>
   </aside>
 
   <section class="panel">
@@ -47,6 +58,7 @@
 
     <div class="tab-body" data-body="map" hidden>
       <p class="help" id="graphHelp"></p>
+      <div class="mode-switch"><button type="button" id="modeL12" class="mode active"></button><button type="button" id="modeL3" class="mode"></button></div>
       <div class="graph-tools">
         <div class="legend" id="legend"></div>
         <label class="toggle"><input type="checkbox" id="showE"> 顯示學院選修課</label>
