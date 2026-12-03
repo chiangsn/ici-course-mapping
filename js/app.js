@@ -34,8 +34,17 @@
     save(); render();
   }
   function toggleGoal(g) {
-    if (goals.indexOf(g) >= 0) goals = goals.filter(function (x) { return x !== g; }); else goals.push(g);
+    var adding = goals.indexOf(g) < 0;
+    if (adding) goals.push(g); else goals = goals.filter(function (x) { return x !== g; });
     save(); render();
+    // 手機（上下排）：選了目標就自動捲到展開的卡片（使用者決定，2026-12-03）
+    if (adding && window.matchMedia && window.matchMedia("(max-width: 860px)").matches) {
+      var card = $("goalBox").querySelector("[data-card='" + g + "']") || $("goalBox");
+      var y0 = window.scrollY;
+      card.scrollIntoView({ behavior: "smooth", block: "start" });
+      // 有些瀏覽器不做平滑捲動：0.6 秒後還沒動，就直接跳過去
+      setTimeout(function () { if (window.scrollY === y0) card.scrollIntoView({ block: "start" }); }, 600);
+    }
   }
 
   // ---- 固定文字 ----
@@ -131,7 +140,7 @@
   function renderCard(card, expanded) {
     var unit = card.kind === "recipe" ? "門" : "學分";
     var color = COLOR[card.code];
-    var h = "<div class='rcard" + (card.done ? " done" : "") + (expanded ? " goal" : "") + "'>" +
+    var h = "<div class='rcard" + (card.done ? " done" : "") + (expanded ? " goal" : "") + "' data-card='" + card.id + "'>" +
       "<div class='head'><div class='name'" + (color ? " style='color:" + color + "'" : "") + ">" +
       (card.kind === "recipe" ? "<span class='code'>" + card.code + "</span>" : "") + esc(card.name) + "</div>" +
       "<span class='badge" + (card.done ? " ok" : "") + "'>" + statusText(card) + "</span></div>" +
