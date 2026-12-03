@@ -292,7 +292,8 @@
       "<div class='t-src'>" + T.source + "：" + esc(c.source) + "｜" + T.status + "：" + esc(c.status) + "</div>";
   }
 
-  var tree = Tree.create($("tree"), $("treeTip"), data, T, Logic, toggle, describe);
+  $("treeEmpty").textContent = T.treeEmpty;
+  var tree = Tree.create($("tree"), $("treeTip"), data, T, Logic, toggle, describe, $("treeEmpty"));
   $("treeShowE").addEventListener("change", function () { tree.setShowE(this.checked); });
   var graph = Graph.create($("graph"), $("tip"), data, T, toggle, describe);
   $("showE").addEventListener("change", function () { graph.setShowE(this.checked); });

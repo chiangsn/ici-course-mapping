@@ -288,7 +288,11 @@
       if (on(a) && on(b) && (goalMode || a === "taken" || b === "taken")) return "suggest";
       return "hidden";
     });
-    return { node: node, edge: edge };
+    // 要畫出來的課（使用者要求：一開始什麼都不畫）：已修、建議的課，以及有畫出來的線兩端的課
+    var show = {};
+    data.courses.forEach(function (c) { if (on(node[c.code])) show[c.code] = true; });
+    edges.forEach(function (e, i) { if (edge[i] !== "hidden") { show[e.from] = true; show[e.to] = true; } });
+    return { node: node, edge: edge, show: show };
   }
 
   var api = { abilities: abilities, recommend: recommend, gapsFilled: gapsFilled, byCode: byCode,

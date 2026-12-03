@@ -13,7 +13,7 @@
     return e;
   }
 
-  function create(svg, tip, data, T, Logic, onToggle, describe) {
+  function create(svg, tip, data, T, Logic, onToggle, describe, emptyEl) {
     var edges = Logic.treeEdges(data);
     var showE = false;
     var nodes = {}, cols = Logic.COLUMNS.map(function () { return []; });
@@ -35,37 +35,39 @@
       el("path", { d: "M0,0 L10,5 L0,10 z", fill: m[1] }, mk);
     });
 
-    // ---- 位置 ----
+    // ---- 位置：只排要畫出來的課，每欄從上往下排 ----
+    var shown = {};
+    function isShown(code) { return shown[code] && (nodes[code].col !== 5 || showE); }
     function layout() {
-      var nCols = showE ? 6 : 5;
-      var maxN = 0;
-      for (var i = 0; i < 5; i++) maxN = Math.max(maxN, cols[i].length);
-      var span = maxN * ROW;
-      var height = TOP + Math.max(span, showE ? cols[5].length * ROW : 0) + 20;
+      var nCols = showE ? 6 : 5, maxN = 0;
       cols.forEach(function (list, ci) {
-        list.forEach(function (c, i) {
-          var y = ci === 5 ? TOP + i * ROW + (ROW - NODE_H) / 2 : TOP + (i + 0.5) * span / list.length - NODE_H / 2;
+        var k = 0;
+        list.forEach(function (c) {
           nodes[c.code] = nodes[c.code] || {};
           nodes[c.code].x = LEFT + ci * COL_W;
-          nodes[c.code].y = y;
           nodes[c.code].col = ci;
+          if (isShown(c.code)) { nodes[c.code].y = TOP + k * ROW + (ROW - NODE_H) / 2; k++; }
         });
+        if (ci < nCols) maxN = Math.max(maxN, k);
+        if (heads[ci]) heads[ci].sub.textContent = k ? k + " 門" : "";
       });
       var width = LEFT * 2 + (nCols - 1) * COL_W + NODE_W;
+      var height = TOP + maxN * ROW + 20;
       svg.setAttribute("viewBox", "0 0 " + width + " " + height);
       svg.style.width = width + "px";
       svg.style.height = height + "px";
     }
 
     // ---- 畫 ----
-    layout();
+    var heads = [];
     Logic.COLUMNS.forEach(function (name, ci) {
       var t = el("text", { x: LEFT + ci * COL_W + NODE_W / 2, y: 22, "class": "tree-head" }, gHead);
       t.textContent = name;
       var s = el("text", { x: LEFT + ci * COL_W + NODE_W / 2, y: 38, "class": "tree-sub" }, gHead);
-      s.textContent = ci === 5 ? "目前不計入能力・" + cols[ci].length + " 門" : cols[ci].length + " 門";
       if (ci === 5) { t.setAttribute("data-e", "1"); s.setAttribute("data-e", "1"); }
+      heads.push({ t: t, sub: s });
     });
+    layout();
 
     edges.forEach(function (e) {
       e.el = el("path", { fill: "none" }, gEdges);
@@ -94,12 +96,12 @@
     function place() {
       data.courses.forEach(function (c) {
         var n = nodes[c.code];
-        var vis = n.col !== 5 || showE;
-        n.g.style.display = vis ? "" : "none";
-        n.g.setAttribute("transform", "translate(" + n.x + "," + n.y + ")");
+        n.g.style.display = isShown(c.code) ? "" : "none";
+        if (isShown(c.code)) n.g.setAttribute("transform", "translate(" + n.x + "," + n.y + ")");
       });
       Array.prototype.forEach.call(gHead.querySelectorAll("[data-e]"), function (t) { t.style.display = showE ? "" : "none"; });
       edges.forEach(function (e) {
+        if (!isShown(e.from) || !isShown(e.to)) return;
         var a = nodes[e.from], b = nodes[e.to];
         var y1 = a.y + NODE_H / 2, y2 = b.y + NODE_H / 2, d;
         if (a.col === b.col) {
@@ -137,6 +139,11 @@
     function update(taken, rec, plan) {
       last = { taken: taken, rec: rec, plan: plan };
       state = Logic.treeState(data, taken, rec, edges, plan);
+      shown = state.show;
+      layout(); place();
+      var empty = !Object.keys(shown).some(isShown);
+      svg.style.display = empty ? "none" : "";
+      if (emptyEl) emptyEl.hidden = !empty;
       data.courses.forEach(function (c) {
         var st = NODE_STYLE[state.node[c.code]], n = nodes[c.code];
         n.rect.setAttribute("fill", st.fill);
@@ -150,7 +157,7 @@
       edges.forEach(function (e, i) { if (state.edge[i] !== "hidden") gEdges.appendChild(e.el); });
     }
     function styleEdge(e, kind, dim) {
-      var vis = (nodes[e.from].col !== 5 && nodes[e.to].col !== 5) || showE;
+      var vis = isShown(e.from) && isShown(e.to);
       if (kind === "hidden" || !vis) { e.el.style.display = "none"; return; }
       e.el.style.display = "";
       var s = EDGE_STYLE[kind];
@@ -184,7 +191,7 @@
 
     return {
       update: update,
-      setShowE: function (v) { showE = v; layout(); place(); if (last) update(last.taken, last.rec, last.plan); }
+      setShowE: function (v) { showE = v; if (last) update(last.taken, last.rec, last.plan); }
     };
   }
 

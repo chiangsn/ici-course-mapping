@@ -171,11 +171,14 @@ console.log("情境 8：只畫有關的線＋Skillset");
   const edges = Logic.treeEdges(data);
   const st0 = Logic.treeState(data, [], Logic.recommend(data, [], T), edges, Logic.goalPlan(data, [], [], T));
   check("什麼都沒勾、沒選 Skillset：樹狀圖一條線都不畫", st0.edge.every((x) => x === "hidden"));
+  check("什麼都沒勾、沒選 Skillset：樹狀圖一個課程方塊都不畫", Object.keys(st0.show).length === 0);
   const t1 = [find("人類學")];
   const st1 = Logic.treeState(data, t1, Logic.recommend(data, t1, T), edges, Logic.goalPlan(data, t1, [], T));
   const shown = edges.filter((e, i) => st1.edge[i] !== "hidden");
   check("勾人類學：畫出來的線每條都碰到人類學", shown.length > 0 && shown.every((e) => e.from === find("人類學") || e.to === find("人類學")),
     shown.length + " 條");
+  check("勾人類學：畫出人類學和 SS 群B 的永續發展與都市政治，不畫 GG 的全球衛生治理",
+    st1.show[find("人類學")] && st1.show[find("永續發展與都市政治")] && !st1.show[find("全球衛生治理")]);
 
   const p1 = Logic.goalPlan(data, [], ["T:SS"], T);
   const ssCourses = data.courses.filter((c) => (c.category === "群A" || c.category === "群B") && c.tracks.includes("SS")).map((c) => c.code);
@@ -196,6 +199,8 @@ console.log("情境 8：只畫有關的線＋Skillset");
   check("選 DA：大數據與社會分析在「還不能修」，寫缺統計學", p5.locked.some((x) => x.code === find("大數據與社會分析") && x.missingNames.includes("統計學（一）")));
   const st5 = Logic.treeState(data, [], Logic.recommend(data, [], T), edges, p5);
   check("選 DA：樹狀圖 DA 的課變綠、SS 的課變淡", st5.node[find("資料科學")] === "suggest" && st5.node[find("人類學")] === "dim");
+  check("選 DA：畫出大數據與社會分析（還不能修）和它缺的統計學（一）", st5.show[find("大數據與社會分析")] && st5.show[find("統計學（一）")]);
+  check("選 DA：不畫 SS 的人類學", !st5.show[find("人類學")]);
   check("選 DA：畫出 DA 群A → DA 群B 的線", edges.some((e, i) => e.from === find("資料科學") && e.to === find("國際創新管理") && st5.edge[i] === "suggest"));
 }
 
