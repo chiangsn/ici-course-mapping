@@ -94,7 +94,82 @@
     return { abilities: ab, can: can, locked: locked, other: other };
   }
 
-  var api = { abilities: abilities, recommend: recommend, gapsFilled: gapsFilled, byCode: byCode };
+  // ---- 樹狀圖 ----
+  // 欄位：通識 → 必修 → 群A → 群B → 微學程 → 學院選修
+  var COLUMNS = ["通識", "必修", "群A", "群B", "微學程", "學院選修"];
+  function columnOf(c) {
+    if (c.level === "通識課程") return 0;
+    if (c.category === "必修") return 1;
+    if (c.category === "群A") return 2;
+    if (c.category === "群B") return 3;
+    if (c.code.charAt(0) === "E") return 5;
+    return 4;
+  }
+
+  // 線條只畫資料裡找得到根據的關係（Claude 預設，待使用者確認）：
+  //   prereq：擋修（先修課 → 這門課）
+  //   track ：同一軌的群A → 群B（專業認定要同一軌，D-11）
+  //   program：同一個微學程，前一類 → 後一類（AI：基礎→進階→應用；永續：基礎→核心→進階）
+  function treeEdges(data) {
+    var edges = [], seen = {};
+    function add(from, to, kind, label) {
+      var k = from + ">" + to;
+      if (from === to || seen[k]) return;
+      seen[k] = true;
+      edges.push({ from: from, to: to, kind: kind, label: label });
+    }
+    data.courses.forEach(function (c) {
+      c.prereqs.forEach(function (p) { add(p, c.code, "prereq", "擋修"); });
+    });
+    var A = data.courses.filter(function (c) { return c.category === "群A"; });
+    var B = data.courses.filter(function (c) { return c.category === "群B"; });
+    A.forEach(function (a) {
+      B.forEach(function (b) {
+        var shared = a.tracks.filter(function (t) { return b.tracks.indexOf(t) >= 0; });
+        if (shared.length) add(a.code, b.code, "track", shared.join("、"));
+      });
+    });
+    data.programs.forEach(function (p) {
+      var order = p.parts.map(function (x) { return x[0]; });
+      for (var i = 0; i + 1 < order.length; i++) {
+        var lo = data.courses.filter(function (c) { return c.programs[p.id] === order[i]; });
+        var hi = data.courses.filter(function (c) { return c.programs[p.id] === order[i + 1]; });
+        lo.forEach(function (a) { hi.forEach(function (b) { add(a.code, b.code, "program", p.id); }); });
+      }
+    });
+    return edges;
+  }
+
+  // 每門課在樹狀圖上的狀態，以及每條線的狀態
+  //   課：taken 已修／suggest 建議（可以修、補缺口、而且和已修的課有線連著）／can 可以修／locked 還不能修／other
+  //   線：walked 兩端都修過／suggest 一端已修、另一端是建議的課／locked 擋修還沒滿足／idle
+  function treeState(data, taken, rec, edges) {
+    var set = {}, can = {}, locked = {};
+    taken.forEach(function (k) { set[k] = true; });
+    rec.can.forEach(function (x) { can[x.code] = true; });
+    rec.locked.forEach(function (x) { locked[x.code] = true; });
+    var suggest = {};
+    edges.forEach(function (e) {
+      if (set[e.from] && can[e.to]) suggest[e.to] = true;
+      if (set[e.to] && can[e.from] && e.kind !== "prereq") suggest[e.from] = true; // 中間缺的課
+    });
+    var node = {};
+    data.courses.forEach(function (c) {
+      var k = c.code;
+      node[k] = set[k] ? "taken" : suggest[k] ? "suggest" : can[k] ? "can" : locked[k] ? "locked" : "other";
+    });
+    var edge = edges.map(function (e) {
+      var a = node[e.from], b = node[e.to];
+      if (a === "taken" && b === "taken") return "walked";
+      if ((a === "taken" && b === "suggest") || (b === "taken" && a === "suggest" && e.kind !== "prereq")) return "suggest";
+      if (e.kind === "prereq" && b === "locked") return "locked";
+      return "idle";
+    });
+    return { node: node, edge: edge };
+  }
+
+  var api = { abilities: abilities, recommend: recommend, gapsFilled: gapsFilled, byCode: byCode,
+              COLUMNS: COLUMNS, columnOf: columnOf, treeEdges: treeEdges, treeState: treeState };
   root.Logic = api;
   if (typeof module !== "undefined") module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

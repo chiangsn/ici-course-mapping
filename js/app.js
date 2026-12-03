@@ -36,7 +36,9 @@
   $("checklistTitle").textContent = T.checklistTitle;
   $("clearAll").textContent = T.clearAll;
   $("search").placeholder = T.search;
+  $("tabTree").textContent = T.tabTree;
   $("tabMap").textContent = T.tabMap;
+  $("treeHelp").textContent = T.treeHelp;
   $("tabAbility").textContent = T.tabAbility;
   $("tabNext").textContent = T.tabNext;
   $("graphHelp").textContent = T.graphHelp;
@@ -154,6 +156,39 @@
     return "<li>" + esc(r.text) + "<span class='note'>（" + esc(r.source) + "）</span></li>";
   }).join("") + "</ul>";
 
+  $("treeLegend").innerHTML = [
+    ["background:#1f2328;border-color:#1f2328", T.legendTaken],
+    ["background:#e3f4ec;border:2px solid #1a7f5a", T.treeLegendSuggest],
+    ["background:#fff;border-color:#c9ccc6", T.treeLegendCan],
+    ["background:#f6f6f4;border:1.5px dashed #b4b8bf", T.legendLocked],
+    ["background:#f0f0ed;border-color:#d9dbd6", T.legendOther]
+  ].map(function (x) { return "<span><i class='box' style='" + x[0] + "'></i>" + x[1] + "</span>"; }).join("") +
+    "<span>" + T.treeLegendLines + "</span>";
+
+  // 提示框內容（樹狀圖用）
+  var lastRec = null;
+  function describe(code, st) {
+    var c = byCode[code], tags = [];
+    if (c.category === "群A" || c.category === "群B") tags.push(c.tracks.join("、") + " " + c.category);
+    else tags.push(c.category);
+    Object.keys(c.programs).forEach(function (pid) { tags.push(progShort[pid] + " " + c.programs[pid]); });
+    var counted = c.category === "群A" || c.category === "群B" || Object.keys(c.programs).length;
+    if (!counted) tags.push(T.notCounted);
+    var lines = [];
+    if (st === "taken") lines.push(T.legendTaken);
+    if (lastRec) {
+      lastRec.can.forEach(function (x) { if (x.code === code) lines = lines.concat(x.reasons); });
+      lastRec.locked.forEach(function (x) { if (x.code === code) lines.push(T.missingPrereq(x.missingNames)); });
+    }
+    if (st === "suggest") lines.unshift(T.suggestReason);
+    return "<div class='t-name'>" + esc(c.code + " " + c.name) + "（" + c.credits + " " + T.credit + "）</div>" +
+      "<div>" + esc(tags.join("｜")) + "</div>" +
+      lines.map(function (s) { return "<div>• " + esc(s) + "</div>"; }).join("") +
+      "<div class='t-src'>" + T.source + "：" + esc(c.source) + "｜" + T.status + "：" + esc(c.status) + "</div>";
+  }
+  var tree = Tree.create($("tree"), $("treeTip"), data, T, Logic, toggle, describe);
+  $("treeShowE").addEventListener("change", function () { tree.setShowE(this.checked, taken, lastRec); });
+
   var graph = Graph.create($("graph"), $("tip"), data, T, toggle);
   $("showE").addEventListener("change", function () { graph.setShowE(this.checked); });
 
@@ -162,7 +197,9 @@
     var rec = Logic.recommend(data, taken, T);
     renderAbility(rec.abilities);
     renderNext(rec);
+    lastRec = rec;
     graph.update(taken, rec);
+    tree.update(taken, rec);
   }
   buildChecklist();
   render();

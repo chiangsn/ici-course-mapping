@@ -99,5 +99,38 @@ console.log("情境 5：勾資料科學");
   check("假訊息治理與民主政治變成可以修", codes(r.can).includes(find("假訊息治理與民主政治")));
 }
 
+// 情境 6：樹狀圖的線
+console.log("情境 6：樹狀圖");
+{
+  const edges = Logic.treeEdges(data);
+  const has = (f, t, k) => edges.some((e) => e.from === f && e.to === t && e.kind === k);
+  check("擋修線：統計學（二）→ 大數據與社會分析", has(find("統計學（二）"), find("大數據與社會分析"), "prereq"));
+  check("同軌線：人類學（SS 群A）→ 台灣近代史（SS、GG 群B）", has(find("人類學"), find("台灣近代史"), "track"));
+  check("不同軌不連：人類學（SS）→ 全球衛生治理（GG）沒有線", !has(find("人類學"), find("全球衛生治理"), "track"));
+  check("微學程線：資料科學（AI 基礎）→ 人工智慧方法與工具（AI 進階）", has(find("資料科學"), find("人工智慧方法與工具"), "program"));
+  check("學院選修課沒有任何線", edges.every((e) => !e.from.startsWith("E") && !e.to.startsWith("E")));
+  check("通識欄是 S01–S03", data.courses.filter((c) => Logic.columnOf(c) === 0).map((c) => c.code).join(",") === "S01,S02,S03");
+
+  const st0 = Logic.treeState(data, [], Logic.recommend(data, [], T), edges);
+  check("什麼都沒勾：沒有綠色建議", Object.values(st0.node).every((v) => v !== "suggest"));
+
+  const t1 = [find("人類學")];
+  const st1 = Logic.treeState(data, t1, Logic.recommend(data, t1, T), edges);
+  check("勾人類學：SS 群B 的永續發展與都市政治變成建議", st1.node[find("永續發展與都市政治")] === "suggest");
+  check("勾人類學：GG 群B 的全球衛生治理不是建議", st1.node[find("全球衛生治理")] !== "suggest");
+  const i1 = edges.findIndex((e) => e.from === find("人類學") && e.to === find("永續發展與都市政治"));
+  check("勾人類學：那條線是綠色（suggest）", st1.edge[i1] === "suggest");
+
+  const t2 = [find("永續發展與都市政治")];
+  const st2 = Logic.treeState(data, t2, Logic.recommend(data, t2, T), edges);
+  check("只勾 SS 群B 的課：中間的 SS 群A（人類學）變成建議", st2.node[find("人類學")] === "suggest");
+
+  const t3 = [find("統計學（一）"), find("統計學（二）")];
+  const st3 = Logic.treeState(data, t3, Logic.recommend(data, t3, T), edges);
+  check("勾統計學（一）（二）：大數據與社會分析變成建議", st3.node[find("大數據與社會分析")] === "suggest");
+  const i3 = edges.findIndex((e) => e.from === find("統計學（一）") && e.to === find("統計學（二）"));
+  check("勾統計學（一）（二）：兩門之間的線是深色（walked）", st3.edge[i3] === "walked");
+}
+
 console.log(`\n結果：${pass} 項通過，${failN} 項失敗`);
 process.exit(failN ? 1 : 0);

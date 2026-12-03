@@ -98,3 +98,12 @@ details summary { cursor: pointer; font-weight: 600; margin: 16px 0 8px; }
 .foot { padding: 4px 20px 30px; color: var(--muted); font-size: 13px; }
 .foot p { margin: 2px 0; }
 .foot p:first-child { color: #9b2c2c; font-weight: 600; }
+
+.box { width: 14px; height: 11px; border-radius: 3px; display: inline-block; border: 1.2px solid transparent; }
+.tree-wrap { position: relative; margin-top: 6px; border: 1px solid var(--line); border-radius: 8px; background: #fcfcfa; overflow: auto; max-height: 82vh; }
+#tree { display: block; user-select: none; }
+#tree .tnode { cursor: pointer; }
+#tree .tnode:hover rect:first-child { filter: brightness(0.96); }
+#tree .tnode-text { font-size: 12px; pointer-events: none; }
+#tree .tree-head { font-size: 14px; font-weight: 700; text-anchor: middle; fill: var(--ink); }
+#tree .tree-sub { font-size: 11px; text-anchor: middle; fill: var(--muted); }

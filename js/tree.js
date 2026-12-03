@@ -1,0 +1,188 @@
+// 樹狀圖：由左到右 通識 → 必修 → 群A → 群B → 微學程 → 學院選修。
+// 勾了課以後，已修的課之間的線變深色，從已修的課連到建議的課的線變綠色。
+(function (root) {
+  var NS = "http://www.w3.org/2000/svg";
+  var COL_W = 205, NODE_W = 165, NODE_H = 26, ROW = 36, TOP = 54, LEFT = 16;
+  var STRIP = { SS: "#2f855a", GG: "#2b6cb0", DA: "#805ad5", AI: "#dd6b20", SUS: "#0f8a8a" };
+  var BAND = { "SS": 0, "SS、GG": 1, "GG": 2, "GG、DA": 3, "DA": 4, "SS、DA": 5 };
+
+  function el(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+
+  function create(svg, tip, data, T, Logic, onToggle, describe) {
+    var edges = Logic.treeEdges(data);
+    var showE = false;
+    var nodes = {}, cols = Logic.COLUMNS.map(function () { return []; });
+    data.courses.forEach(function (c) { cols[Logic.columnOf(c)].push(c); });
+
+    function progKey(c) {
+      if (c.programs.SUS) return data.programs[1].parts.map(function (p) { return p[0]; }).indexOf(c.programs.SUS);
+      if (c.programs.AI) return 10 + data.programs[0].parts.map(function (p) { return p[0]; }).indexOf(c.programs.AI);
+      return 20;
+    }
+    cols[2].sort(function (a, b) { return BAND[a.tracks.join("、")] - BAND[b.tracks.join("、")]; });
+    cols[3].sort(function (a, b) { return BAND[a.tracks.join("、")] - BAND[b.tracks.join("、")]; });
+    cols[4].sort(function (a, b) { return progKey(a) - progKey(b); });
+
+    var gHead = el("g", {}, svg), gEdges = el("g", {}, svg), gNodes = el("g", {}, svg);
+    var defs = el("defs", {}, svg);
+    [["tarrow", "#8a8f96"], ["tarrow-g", "#1a7f5a"], ["tarrow-k", "#1f2328"]].forEach(function (m) {
+      var mk = el("marker", { id: m[0], viewBox: "0 0 10 10", refX: "9", refY: "5", markerWidth: "6", markerHeight: "6", orient: "auto" }, defs);
+      el("path", { d: "M0,0 L10,5 L0,10 z", fill: m[1] }, mk);
+    });
+
+    // ---- 位置 ----
+    function layout() {
+      var nCols = showE ? 6 : 5;
+      var maxN = 0;
+      for (var i = 0; i < 5; i++) maxN = Math.max(maxN, cols[i].length);
+      var span = maxN * ROW;
+      var height = TOP + Math.max(span, showE ? cols[5].length * ROW : 0) + 20;
+      cols.forEach(function (list, ci) {
+        list.forEach(function (c, i) {
+          var y = ci === 5 ? TOP + i * ROW + (ROW - NODE_H) / 2 : TOP + (i + 0.5) * span / list.length - NODE_H / 2;
+          nodes[c.code] = nodes[c.code] || {};
+          nodes[c.code].x = LEFT + ci * COL_W;
+          nodes[c.code].y = y;
+          nodes[c.code].col = ci;
+        });
+      });
+      var width = LEFT * 2 + (nCols - 1) * COL_W + NODE_W;
+      svg.setAttribute("viewBox", "0 0 " + width + " " + height);
+      svg.style.width = width + "px";
+      svg.style.height = height + "px";
+    }
+
+    // ---- 畫 ----
+    layout();
+    Logic.COLUMNS.forEach(function (name, ci) {
+      var t = el("text", { x: LEFT + ci * COL_W + NODE_W / 2, y: 22, "class": "tree-head" }, gHead);
+      t.textContent = name;
+      var s = el("text", { x: LEFT + ci * COL_W + NODE_W / 2, y: 38, "class": "tree-sub" }, gHead);
+      s.textContent = ci === 5 ? "目前不計入能力・" + cols[ci].length + " 門" : cols[ci].length + " 門";
+      if (ci === 5) { t.setAttribute("data-e", "1"); s.setAttribute("data-e", "1"); }
+    });
+
+    edges.forEach(function (e) {
+      e.el = el("path", { fill: "none" }, gEdges);
+    });
+
+    data.courses.forEach(function (c) {
+      var n = nodes[c.code];
+      var g = el("g", { "class": "tnode" }, gNodes);
+      n.g = g;
+      n.rect = el("rect", { width: NODE_W, height: NODE_H, rx: 6 }, g);
+      var keys = [];
+      if (c.category === "群A" || c.category === "群B") keys = keys.concat(c.tracks);
+      Object.keys(c.programs).forEach(function (p) { keys.push(p); });
+      keys.forEach(function (k, i) {
+        el("rect", { x: 0, y: i * NODE_H / keys.length, width: 5, height: NODE_H / keys.length, fill: STRIP[k] }, g);
+      });
+      n.text = el("text", { x: 10, y: 17, "class": "tnode-text" }, g);
+      var name = c.name.length > 11 ? c.name.slice(0, 10) + "…" : c.name;
+      n.text.textContent = name;
+      g.addEventListener("click", function () { onToggle(c.code); });
+      g.addEventListener("pointerenter", function (ev) { focus(c.code); showTip(c.code, ev); });
+      g.addEventListener("pointermove", function (ev) { showTip(c.code, ev); });
+      g.addEventListener("pointerleave", function () { focus(null); tip.hidden = true; });
+    });
+
+    function place() {
+      data.courses.forEach(function (c) {
+        var n = nodes[c.code];
+        var vis = n.col !== 5 || showE;
+        n.g.style.display = vis ? "" : "none";
+        n.g.setAttribute("transform", "translate(" + n.x + "," + n.y + ")");
+      });
+      Array.prototype.forEach.call(gHead.querySelectorAll("[data-e]"), function (t) { t.style.display = showE ? "" : "none"; });
+      edges.forEach(function (e) {
+        var a = nodes[e.from], b = nodes[e.to];
+        var y1 = a.y + NODE_H / 2, y2 = b.y + NODE_H / 2, d;
+        if (a.col === b.col) {
+          var x = a.x;
+          d = "M" + x + "," + y1 + " C" + (x - 34) + "," + y1 + " " + (x - 34) + "," + y2 + " " + x + "," + y2;
+        } else if (b.col > a.col) {
+          var x1 = a.x + NODE_W, x2 = b.x, m = (x2 - x1) / 2;
+          d = "M" + x1 + "," + y1 + " C" + (x1 + m) + "," + y1 + " " + (x2 - m) + "," + y2 + " " + x2 + "," + y2;
+        } else {
+          var sx = a.x, tx = b.x + NODE_W, mm = (sx - tx) / 2;
+          d = "M" + sx + "," + y1 + " C" + (sx - mm) + "," + y1 + " " + (tx + mm) + "," + y2 + " " + tx + "," + y2;
+        }
+        e.el.setAttribute("d", d);
+      });
+    }
+    place();
+
+    // ---- 狀態 ----
+    var state = null;
+    var NODE_STYLE = {
+      taken: { fill: "#1f2328", stroke: "#1f2328", text: "#ffffff", dash: "" },
+      suggest: { fill: "#e3f4ec", stroke: "#1a7f5a", text: "#123d2c", dash: "", w: 2 },
+      can: { fill: "#ffffff", stroke: "#c9ccc6", text: "#1f2328", dash: "" },
+      locked: { fill: "#f6f6f4", stroke: "#b4b8bf", text: "#8a8f96", dash: "3 2" },
+      other: { fill: "#f0f0ed", stroke: "#d9dbd6", text: "#6b7078", dash: "" }
+    };
+    var EDGE_STYLE = {
+      walked: { stroke: "#1f2328", w: 2.4, op: 0.9, marker: "tarrow-k" },
+      suggest: { stroke: "#1a7f5a", w: 2.4, op: 0.95, marker: "tarrow-g" },
+      locked: { stroke: "#8a8f96", w: 1.3, op: 0.8, dash: "4 3", marker: "tarrow" },
+      idle: { stroke: "#c4c7c1", w: 1, op: 0.45 }
+    };
+    function update(taken, rec) {
+      state = Logic.treeState(data, taken, rec, edges);
+      data.courses.forEach(function (c) {
+        var st = NODE_STYLE[state.node[c.code]], n = nodes[c.code];
+        n.rect.setAttribute("fill", st.fill);
+        n.rect.setAttribute("stroke", st.stroke);
+        n.rect.setAttribute("stroke-width", st.w || 1.2);
+        n.rect.setAttribute("stroke-dasharray", st.dash);
+        n.text.setAttribute("fill", st.text);
+      });
+      edges.forEach(function (e, i) { styleEdge(e, state.edge[i], 1); });
+      // 亮的線放到最上面
+      edges.forEach(function (e, i) { if (state.edge[i] !== "idle") gEdges.appendChild(e.el); });
+    }
+    function styleEdge(e, kind, dim) {
+      var s = EDGE_STYLE[kind];
+      var prereq = e.kind === "prereq";
+      e.el.setAttribute("stroke", s.stroke);
+      e.el.setAttribute("stroke-width", s.w);
+      e.el.setAttribute("stroke-opacity", s.op * dim);
+      e.el.setAttribute("stroke-dasharray", prereq ? "4 3" : (s.dash || ""));
+      e.el.setAttribute("marker-end", prereq || kind !== "idle" ? "url(#" + (s.marker || "tarrow") + ")" : "");
+      var vis = (nodes[e.from].col !== 5 && nodes[e.to].col !== 5) || showE;
+      e.el.style.display = vis ? "" : "none";
+    }
+    function focus(code) {
+      if (!state) return;
+      edges.forEach(function (e, i) {
+        var mine = code && (e.from === code || e.to === code);
+        if (!code) { styleEdge(e, state.edge[i], 1); return; }
+        if (mine) {
+          styleEdge(e, state.edge[i] === "idle" ? "locked" : state.edge[i], 1);
+          if (state.edge[i] === "idle" && e.kind !== "prereq") e.el.setAttribute("stroke-dasharray", "");
+          gEdges.appendChild(e.el);
+        } else styleEdge(e, state.edge[i], 0.25);
+      });
+    }
+    function showTip(code, ev) {
+      tip.innerHTML = describe(code, state ? state.node[code] : null);
+      tip.hidden = false;
+      var box = tip.parentNode.getBoundingClientRect();
+      var x = ev.clientX - box.left + tip.parentNode.scrollLeft + 14, y = ev.clientY - box.top + tip.parentNode.scrollTop + 14;
+      if (ev.clientX - box.left + 320 > box.width) x -= 330;
+      tip.style.left = x + "px"; tip.style.top = y + "px";
+    }
+
+    return {
+      update: update,
+      setShowE: function (v, taken, rec) { showE = v; layout(); place(); update(taken, rec); }
+    };
+  }
+
+  root.Tree = { create: create };
+})(window);
