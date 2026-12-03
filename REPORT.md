@@ -61,6 +61,9 @@ python -I -X utf8 C:\research\ICI_course_mapping\S2_site\tools\build_data.py
 
 ## 公開到 GitHub
 使用者在對話中同意（2026-12-03）：資料都是公開的，直接放公開 repo `chiangsn/ici-course-mapping`，用 GitHub Pages 掛網站。repo 只放 `S2_site/` 的內容（網站、轉換程式、測試、這份 REPORT），不放 `_raw/` 和 xlsx。
+- 網址：https://chiangsn.github.io/ici-course-mapping/ （2026-12-03 上線，確認首頁和所有資料檔都打得開，91 門課都在）。
+- 第一次開 Pages 後 GitHub 沒有自動部署，多推一個空的 commit 才觸發。之後每次 push 都會自動更新網站（約 1 分鐘）。
+- 使用者說「做好就直接推到 github」：之後改好、測試通過就直接推。
 - 注意：CLAUDE.md 規則 6 和 D-4 原本寫「原型先只給使用者和院辦看」，這次使用者明確同意公開，請 S0 記進 decisions。
 
 ## 未解問題
