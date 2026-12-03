@@ -10,6 +10,7 @@ button { font: inherit; }
 .top-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; }
 h1 { font-size: 19px; margin: 0; }
 h2 { font-size: 17px; margin: 26px 0 4px; }
+.page-link { margin-left: auto; font-size: 14px; color: var(--accent); }
 .disclaimer { margin: 0; color: #9b2c2c; font-weight: 600; font-size: 14px; }
 .draft { margin: 8px 0 0; padding: 6px 10px; background: var(--warn-bg); color: var(--warn-ink); border-radius: 6px; font-size: 14px; }
 .note { color: var(--muted); font-size: 13px; margin: 2px 0 10px; }

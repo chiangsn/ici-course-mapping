@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICI 課程地圖：樹狀圖與浮動地圖（參考版）</title>
+<link rel="stylesheet" href="style.css?v=20261203231515">
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+    <h1 id="title"></h1>
+    <p class="disclaimer" id="disclaimer"></p>
+    <a class="page-link" href="../index.html">← 回到能力配方卡（主頁）</a>
+  </div>
+  <p class="ref-note">這一頁是改版前的兩種圖（樹狀圖、浮動地圖），保留給院辦參考。勾的課和主頁共用。</p>
+  <p class="draft" id="draft" hidden></p>
+</header>
+
+<main class="layout">
+  <aside class="checklist">
+    <div class="side-tabs">
+      <button type="button" id="sideTakenBtn" class="side-tab active"></button>
+      <button type="button" id="sideGoalBtn" class="side-tab"></button>
+    </div>
+    <div id="sideTaken">
+      <div class="checklist-head">
+        <span></span>
+        <button type="button" id="clearAll" class="link-btn"></button>
+      </div>
+      <input type="search" id="search" class="search">
+      <div id="groups"></div>
+    </div>
+    <div id="sideGoal" hidden>
+      <p class="note" id="goalIntro"></p>
+      <div class="checklist-head"><span></span><button type="button" id="goalClear" class="link-btn"></button></div>
+      <div id="goalList"></div>
+    </div>
+  </aside>
+
+  <section class="panel">
+    <nav class="tabs" role="tablist">
+      <button type="button" role="tab" data-tab="tree" class="tab active" id="tabTree"></button>
+      <button type="button" role="tab" data-tab="map" class="tab" id="tabMap"></button>
+      <button type="button" role="tab" data-tab="ability" class="tab" id="tabAbility"></button>
+      <button type="button" role="tab" data-tab="next" class="tab" id="tabNext"></button>
+    </nav>
+
+    <div class="tab-body" data-body="tree">
+      <p class="help" id="treeHelp"></p>
+      <div class="graph-tools">
+        <div class="legend" id="treeLegend"></div>
+        <label class="toggle"><input type="checkbox" id="treeShowE"> 顯示學院選修課</label>
+      </div>
+      <p id="treeEmpty" class="tree-empty" hidden></p>
+      <div class="tree-wrap">
+        <svg id="tree" role="img" aria-label="課程樹狀圖"></svg>
+        <div id="treeTip" class="tip" hidden></div>
+      </div>
+    </div>
+
+    <div class="tab-body" data-body="map" hidden>
+      <p class="help" id="graphHelp"></p>
+      <div class="mode-switch"><button type="button" id="modeL12" class="mode active"></button><button type="button" id="modeL3" class="mode"></button></div>
+      <div class="graph-tools">
+        <div class="legend" id="legend"></div>
+        <label class="toggle"><input type="checkbox" id="showE"> 顯示學院選修課</label>
+      </div>
+      <div class="graph-wrap">
+        <svg id="graph" role="img" aria-label="課程浮動地圖"></svg>
+        <div id="tip" class="tip" hidden></div>
+      </div>
+    </div>
+
+    <div class="tab-body" data-body="ability" hidden>
+      <div id="ability"></div>
+    </div>
+
+    <div class="tab-body" data-body="next" hidden>
+      <div id="next"></div>
+    </div>
+
+    <div id="reminders" class="reminders"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p id="footDisclaimer"></p>
+  <p id="privacy"></p>
+  <p id="builtAt"></p>
+</footer>
+
+<script src="../data/courses.js?v=20261203231515"></script>
+<script src="js/text.js?v=20261203231515"></script>
+<script src="js/logic.js?v=20261203231515"></script>
+<script src="js/graph.js?v=20261203231515"></script>
+<script src="js/tree.js?v=20261203231515"></script>
+<script src="js/app.js?v=20261203231515"></script>
+</body>
+</html>
