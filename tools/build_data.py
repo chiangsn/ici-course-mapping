@@ -80,7 +80,8 @@ def build_courses(rows):
         if not isinstance(credits, (int, float)):
             fail(f"{code} 的學分不是數字：{credits!r}")
         tracks = split_list(r.get("軌別"))
-        for t in tracks:
+        foundation = split_list(r.get("第一層連結（共同基礎）"))  # R20：只顯示連結，不算學分
+        for t in tracks + foundation:
             if t not in TRACKS:
                 fail(f"{code} 的軌別看不懂：{t}")
         cat = r.get("學士班類別") or ""
@@ -99,6 +100,7 @@ def build_courses(rows):
             "credits": credits,
             "category": cat,
             "tracks": tracks,
+            "foundation": foundation,
             "prereqs": split_list(r.get("先修課編號")),
             "prereqText": r.get("擋修（先修）條件"),
             "programs": programs,
@@ -116,6 +118,45 @@ def build_courses(rows):
         if c["category"] in ("群A", "群B") and not c["tracks"]:
             fail(f"{c['code']} 是{c['category']}但沒有軌別")
     return courses
+
+
+def read_competencies(wb, courses):
+    """第三層能力：每門課五種永續能力的等級（主要／部分／空白），來源欄照抄（目前是「Claude 起草」）。"""
+    name = "第三層能力"
+    if name not in wb.sheetnames:
+        return []
+    rows = read_sheet(wb, name)
+    header = list(rows[0].keys()) if rows else []
+    comps = []
+    for h in header:
+        short = str(h).split(" ")[0]
+        if short + "理由" in header:
+            comps.append({"column": h, "name": short, "full": h})
+    by_code = {c["code"]: c for c in courses}
+    seen = set()
+    for r in rows:
+        code = r.get("編號")
+        if code not in by_code:
+            fail(f"第三層能力分頁的編號 {code} 在課程分頁找不到")
+        seen.add(code)
+        levels, reasons = {}, {}
+        for cp in comps:
+            v = r.get(cp["column"])
+            if v in (None, ""):
+                continue
+            if v not in ("主要", "部分"):
+                fail(f"{code} 的{cp['name']}等級看不懂：{v}")
+            levels[cp["name"]] = v
+            reasons[cp["name"]] = r.get(cp["name"] + "理由")
+        by_code[code]["comp"] = levels
+        by_code[code]["compReason"] = reasons
+        by_code[code]["compSource"] = r.get("來源")
+        by_code[code]["compConfidence"] = r.get("信心")
+        by_code[code]["syllabus"] = r.get("依據（教學大綱）")
+    missing = [c["code"] for c in courses if c["code"] not in seen]
+    if missing:
+        fail("這些課在第三層能力分頁沒有資料：" + "、".join(missing))
+    return [{"name": c["name"], "full": c["full"]} for c in comps]
 
 
 def check_rules(rules):
@@ -149,6 +190,7 @@ def main():
     xlsx = Path(args.xlsx)
     wb = openpyxl.load_workbook(xlsx, read_only=True, data_only=True)
     courses = build_courses(read_sheet(wb, "課程"))
+    competencies = read_competencies(wb, courses)
     rules = read_sheet(wb, "規則")
     check_rules(rules)
 
@@ -160,6 +202,7 @@ def main():
         "tracks": TRACKS,
         "programs": [{"id": p["id"], "name": p["name"], "parts": p["parts"], "rule": p["rule"]} for p in PROGRAMS],
         "unconfirmedCount": unconfirmed,
+        "competencies": competencies,
         "courses": courses,
         "reminders": build_reminders(rules),
     }

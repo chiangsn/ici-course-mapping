@@ -40,7 +40,12 @@ console.log("情境 1：什麼都沒勾");
   check("有擋修條件的 4 門都在「還不能修」", ["統計學（二）", "大數據與社會分析", "假訊息治理與民主政治", "國際人權法"]
     .every((n) => codes(r.locked).includes(find(n))), codes(r.locked).join(","));
   check("每個推薦都有理由", r.can.every((x) => x.reasons.length > 0));
-  check("學院選修課（E）不出現在推薦裡", r.can.every((x) => !x.code.startsWith("E")));
+  check("學院選修課（E）只會因為第三層能力被推薦", r.can.filter((x) => x.code.startsWith("E")).every((x) => x.gaps.every((g) => g.kind === "comp")));
+  check("排序：第一、二層缺口多的排在只有第三層缺口的前面", (() => {
+    const core = (x) => x.gaps.filter((g) => g.kind !== "comp").length;
+    for (let i = 1; i < r.can.length; i++) if (core(r.can[i]) > core(r.can[i - 1])) return false;
+    return true;
+  })());
 }
 
 // 情境 2：勾統計學（一）（二）
@@ -76,11 +81,12 @@ console.log("情境 3：SS 群A 兩門＋SS 群B 三門（含一門 SS、GG）")
   check("SS 已達標，推薦理由不再出現 SS 缺口", ssA.length === 0, codes(ssA).join(","));
 }
 
-// 情境 4：學院選修課勾了不計入能力
+// 情境 4：學院選修課勾了不計入第一、二層能力
 console.log("情境 4：勾一門學院選修課（E01）");
 {
   const ab = Logic.abilities(data, ["E01"]);
-  check("E01 列在「不計入任何能力」", ab.uncounted.includes("E01"));
+  check("E01 算進第三層「規範」主要（S1 表格：E01 規範＝主要）", ab.comps["規範"].main.includes("E01"));
+  check("E01 不在「不計入任何能力」（第三層有算到）", !ab.uncounted.includes("E01"));
   const anyCredit = data.tracks.some((t) => ab.tracks[t]["群A"].got + ab.tracks[t]["群B"].got > 0);
   check("三軌學分都沒有增加", !anyCredit);
 }
@@ -130,6 +136,33 @@ console.log("情境 6：樹狀圖");
   check("勾統計學（一）（二）：大數據與社會分析變成建議", st3.node[find("大數據與社會分析")] === "suggest");
   const i3 = edges.findIndex((e) => e.from === find("統計學（一）") && e.to === find("統計學（二）"));
   check("勾統計學（一）（二）：兩門之間的線是深色（walked）", st3.edge[i3] === "walked");
+}
+
+// 情境 7：必修是三軌共同基礎（R20）、第三層能力
+console.log("情境 7：必修共同基礎＋第三層能力");
+{
+  const req = data.courses.filter((c) => c.category === "必修");
+  check("6 門必修都連到 SS、GG、DA", req.length === 6 && req.every((c) => c.foundation.join("、") === "SS、GG、DA"));
+  const picks = req.map((c) => c.code);
+  const ab = Logic.abilities(data, picks);
+  check("6 門必修全勾：三軌群A、群B 學分都還是 0（不計入認定）",
+    data.tracks.every((t) => ab.tracks[t]["群A"].got === 0 && ab.tracks[t]["群B"].got === 0));
+  check("6 門必修全勾：每軌共同基礎顯示 6／6", data.tracks.every((t) => ab.tracks[t].foundation.taken.length === 6 && ab.tracks[t].foundation.total === 6));
+  const edges = Logic.treeEdges(data);
+  check("樹狀圖有必修 → 群A 的線（全球研究導論 → 人類學）", edges.some((e) => e.from === find("全球研究導論") && e.to === find("人類學") && e.kind === "foundation"));
+  check("必修 → 群A 共 60 條（6 門 × 10 門，每門群A 只有一軌）", edges.filter((e) => e.kind === "foundation").length === 60);
+  const t = [find("全球研究導論")];
+  const st = Logic.treeState(data, t, Logic.recommend(data, t, T), edges);
+  check("勾全球研究導論：群A 的課變成建議", data.courses.filter((c) => c.category === "群A").every((c) => st.node[c.code] === "suggest"));
+
+  check("第三層有 5 種能力", data.competencies.length === 5, data.competencies.map((c) => c.name).join(","));
+  check("每門課都有第三層資料、來源標 Claude 起草", data.courses.every((c) => c.compSource === "Claude 起草"));
+  const r0 = Logic.recommend(data, [], T);
+  const ant = r0.can.find((x) => x.code === "S02");
+  check("沒勾：S02（預測＝主要）理由有「預測能力還沒有修過主要的課」", ant && ant.reasons.some((s) => s.startsWith("預測能力還沒有")), ant && ant.reasons.join(" / "));
+  const r1 = Logic.recommend(data, ["S02"], T);
+  const e11 = r1.can.find((x) => x.code === "E11");
+  check("勾 S02 後：E11 不再因為「預測」被推薦", !e11 || e11.gaps.every((g) => g.comp !== "預測"));
 }
 
 console.log(`\n結果：${pass} 項通過，${failN} 項失敗`);

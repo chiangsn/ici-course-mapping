@@ -113,7 +113,9 @@
       var tr = ab.tracks[t];
       html += "<div class='card'><div class='head'><span class='name' style='color:" + Graph.COLOR[t] + "'>" + T.trackName[t] + "</span>" +
         "<span class='badge" + (tr.reached ? " ok" : "") + "'>" + (tr.reached ? T.reached : T.notReached) + "</span></div>" +
-        bar("群A", tr["群A"], Graph.COLOR[t]) + bar("群B", tr["群B"], Graph.COLOR[t]) + "</div>";
+        bar("群A", tr["群A"], Graph.COLOR[t]) + bar("群B", tr["群B"], Graph.COLOR[t]) +
+        (tr.foundation.total ? "<div class='bar-row note'>" + esc(T.foundationLine(tr.foundation.taken.length, tr.foundation.total)) + "</div>" : "") +
+        "</div>";
     });
     html += "</div><h3>" + T.layer2 + "</h3><div class='cards'>";
     data.programs.forEach(function (p) {
@@ -123,6 +125,20 @@
         pr.order.map(function (k) { return bar(k, pr.parts[k], Graph.COLOR[p.id]); }).join("") + "</div>";
     });
     html += "</div>";
+    if (data.competencies && data.competencies.length) {
+      html += "<h3>" + T.layer3 + " <span class='badge'>" + T.draftLabel + "</span></h3><p class='note'>" + T.layer3Note + "</p><div class='cards'>";
+      data.competencies.forEach(function (cp) {
+        var g = ab.comps[cp.name];
+        var has = g.main.length > 0;
+        var names = function (list) { return list.map(function (k) { return esc(byCode[k].name); }).join("、"); };
+        html += "<div class='card'><div class='head'><span class='name'>" + esc(cp.full) + "</span>" +
+          "<span class='badge" + (has ? " ok" : "") + "'>" + (has ? T.compHas : T.compNone) + "</span></div>" +
+          "<div class='bar-row'>" + T.compMain + "：" + g.main.length + " 門" + (g.main.length ? "<div class='list'>" + names(g.main) + "</div>" : "") + "</div>" +
+          "<div class='bar-row'>" + T.compPart + "：" + g.part.length + " 門" + (g.part.length ? "<div class='list'>" + names(g.part) + "</div>" : "") + "</div>" +
+          "</div>";
+      });
+      html += "</div>";
+    }
     if (ab.uncounted.length) {
       html += "<h3>" + T.uncountedTitle + "</h3><p class='plain-list'>" +
         ab.uncounted.map(function (k) { return esc(byCode[k].name); }).join("、") + "</p>";
@@ -146,7 +162,7 @@
         "<ul><li>" + esc(T.missingPrereq(x.missingNames)) + "</li></ul></div>";
     }).join("") : "<p class='note'>" + T.none + "</p>";
     html += "<details><summary>" + T.otherCourses + "（" + rec.other.length + "）</summary><p class='plain-list'>" +
-      rec.other.map(function (x) { var c = byCode[x.code]; return esc(c.name) + (c.code.charAt(0) === "E" ? "（" + T.notCounted + "）" : ""); }).join("、") +
+      rec.other.map(function (x) { return esc(byCode[x.code].name); }).join("、") +
       "</p></details>";
     $("next").innerHTML = html;
   }
@@ -173,7 +189,9 @@
     else tags.push(c.category);
     Object.keys(c.programs).forEach(function (pid) { tags.push(progShort[pid] + " " + c.programs[pid]); });
     var counted = c.category === "群A" || c.category === "群B" || Object.keys(c.programs).length;
-    if (!counted) tags.push(T.notCounted);
+    if ((c.foundation || []).length) tags.push("三軌共同基礎（不計學分）");
+    else if (!counted) tags.push(T.notCounted);
+    var compTxt = Object.keys(c.comp || {}).map(function (k) { return k + " " + c.comp[k]; });
     var lines = [];
     if (st === "taken") lines.push(T.legendTaken);
     if (lastRec) {
@@ -183,6 +201,7 @@
     if (st === "suggest") lines.unshift(T.suggestReason);
     return "<div class='t-name'>" + esc(c.code + " " + c.name) + "（" + c.credits + " " + T.credit + "）</div>" +
       "<div>" + esc(tags.join("｜")) + "</div>" +
+      (compTxt.length ? "<div>第三層（" + T.draftLabel + "）：" + esc(compTxt.join("、")) + "</div>" : "") +
       lines.map(function (s) { return "<div>• " + esc(s) + "</div>"; }).join("") +
       "<div class='t-src'>" + T.source + "：" + esc(c.source) + "｜" + T.status + "：" + esc(c.status) + "</div>";
   }
@@ -203,4 +222,10 @@
   }
   buildChecklist();
   render();
+  // 網址加 #tab=ability（或 tree、map、next）直接打開那個分頁
+  (function () {
+    var m = /tab=(\w+)/.exec(location.hash);
+    var b = m && document.querySelector(".tab[data-tab='" + m[1] + "']");
+    if (b) b.click();
+  })();
 })();

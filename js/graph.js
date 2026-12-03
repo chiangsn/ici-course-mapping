@@ -48,6 +48,10 @@
         var kind = (c.category === "群A" || c.category === "群B") && data.tracks.indexOf(k) >= 0 ? c.category : c.programs[k];
         links.push({ s: n, t: nodeById["H-" + k], kind: "hub", key: k, len: 95, label: kind });
       });
+      // 必修是三軌共同基礎（R20）：連到三軌，但不計學分（灰色虛線）
+      (c.foundation || []).forEach(function (t) {
+        links.push({ s: n, t: nodeById["H-" + t], kind: "foundation", key: t, len: 170 });
+      });
     });
     data.courses.forEach(function (c) {
       c.prereqs.forEach(function (p) { links.push({ s: nodeById[p], t: nodeById[c.code], kind: "prereq", len: 70 }); });
@@ -59,6 +63,7 @@
     links.forEach(function (l) {
       l.el = el("line", {}, gLinks);
       if (l.kind === "prereq") { l.el.setAttribute("stroke", "#6b7280"); l.el.setAttribute("stroke-dasharray", "4 3"); l.el.setAttribute("marker-end", "url(#arrow)"); l.el.setAttribute("stroke-width", "1.3"); }
+      else if (l.kind === "foundation") { l.el.setAttribute("stroke", COLOR[l.key]); l.el.setAttribute("stroke-dasharray", "2 4"); }
       else { l.el.setAttribute("stroke", COLOR[l.key]); }
     });
     hubs.forEach(function (h) {
@@ -101,8 +106,9 @@
         n.circle.setAttribute("stroke-dasharray", st === "locked" ? "3 2" : "");
       });
       links.forEach(function (l) {
-        if (l.kind !== "hub") return;
+        if (l.kind === "prereq") return;
         var on = l.s.state === "taken";
+        if (l.kind === "foundation") { l.el.setAttribute("stroke-opacity", on ? 0.6 : 0.2); l.el.setAttribute("stroke-width", on ? 1.6 : 1); return; }
         l.el.setAttribute("stroke-opacity", on ? 0.85 : 0.22);
         l.el.setAttribute("stroke-width", on ? 2.2 : 1);
       });
@@ -244,7 +250,10 @@
         if (c.category === "群A" || c.category === "群B") tags.push(c.tracks.join("、") + " " + c.category);
         else tags.push(c.category);
         Object.keys(c.programs).forEach(function (pid) { tags.push((pid === "AI" ? "AI 微學程" : "永續微學程") + " " + c.programs[pid]); });
-        if (!n.hubKeys.length) tags.push(T.notCounted);
+        if ((c.foundation || []).length) tags.push("三軌共同基礎（不計學分）");
+        else if (!n.hubKeys.length) tags.push(T.notCounted);
+        var compTxt = Object.keys(c.comp || {}).map(function (k) { return k + " " + c.comp[k]; });
+        if (compTxt.length) tags.push("第三層（Claude 起草）：" + compTxt.join("、"));
         html = "<div class='t-name'>" + c.code + " " + c.name + "（" + c.credits + " " + T.credit + "）</div>" +
           "<div>" + tags.join("｜") + "</div>" +
           inf.lines.map(function (s) { return "<div>• " + s + "</div>"; }).join("") +
