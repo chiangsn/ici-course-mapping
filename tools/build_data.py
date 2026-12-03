@@ -169,7 +169,9 @@ def read_recipes(wb, courses):
         rid = r.get("編號")
         if not rid:
             continue
-        rec = {"id": rid, "name": r.get("能力名稱"), "desc": r.get("一句話說明（修完能做什麼）"),
+        # 短名稱（S1 第三段加的欄，≤8 字）：有就當卡片標題，沒有就用原本的能力名稱
+        rec = {"id": rid, "name": r.get("能力名稱"), "shortName": (r.get("短名稱") or "").strip() or None,
+               "desc": r.get("一句話說明（修完能做什麼）"),
                "tracks": r.get("跨哪幾軌"), "rule": r.get("怎麼算修完"),
                "source": r.get("來源"), "status": r.get("狀態"), "classes": []}
         recipes.append(rec); by_id[rid] = rec
@@ -188,11 +190,13 @@ def read_recipes(wb, courses):
         rec = by_id[rid]
         cls = next((c for c in rec["classes"] if c["name"] == r.get("材料類")), None)
         if cls is None:
-            cls = {"name": r.get("材料類"), "desc": r.get("這類提供什麼"), "need": need, "items": []}
+            cls = {"name": r.get("材料類"), "shortName": (r.get("類別短名") or "").strip() or None,
+                   "desc": r.get("這類提供什麼"), "need": need, "items": []}
             rec["classes"].append(cls)
         elif cls["need"] != need:
             fail(f"配方 {rid}「{cls['name']}」每列寫的要修幾門不一樣：{cls['need']} 和 {need}")
-        cls["items"].append({"code": code, "reason": r.get("理由"), "confidence": r.get("信心"),
+        cls["items"].append({"code": code, "reason": r.get("理由"), "shortReason": (r.get("短理由") or "").strip() or None,
+                             "confidence": r.get("信心"),
                              "syllabus": r.get("依據（教學大綱）"), "source": r.get("來源")})
     for rec in recipes:
         if len(rec["classes"]) < 2:

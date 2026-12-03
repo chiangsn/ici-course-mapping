@@ -72,6 +72,21 @@
     return x;
   }
 
+  // 收合的卡片上「再修 n 門就完成：」後面列的課：還沒完成的類裡的候選課，不重複，
+  // 可以修的（擋修滿足）排前面，再照類別和候選順序（Claude 預設）
+  function nextCourses(classes) {
+    var seen = {}, can = [], locked = [];
+    classes.forEach(function (cl) {
+      if (cl.done) return;
+      cl.candidates.forEach(function (x) {
+        if (seen[x.code]) return;
+        seen[x.code] = true;
+        (x.state === "can" ? can : locked).push({ code: x.code, state: x.state, missingNames: x.missingNames });
+      });
+    });
+    return can.concat(locked);
+  }
+
   // 跨軌能力配方（Claude 起草）：每類已修的候選課門數 ≥ 要修的門數，這類就完成；每類都完成，配方就完成。
   // 同一門課可以同時算同一個配方的兩類（D-28）：每類各自算，所以自然成立。
   // 還差幾門＝每類還差的門數加總。
@@ -82,15 +97,17 @@
       var classes = r.classes.map(function (cl) {
         var got = cl.items.filter(function (it) { return set[it.code]; });
         var cands = cl.items.filter(function (it) { return !set[it.code]; }).map(function (it) {
-          return candidate(map, set, it.code, it.reason, { confidence: it.confidence, syllabus: it.syllabus });
+          return candidate(map, set, it.code, it.reason, { shortReason: it.shortReason || null, confidence: it.confidence, syllabus: it.syllabus });
         });
-        return { name: cl.name, desc: cl.desc, need: cl.need, unit: "門", got: got.length,
+        // 類別短名（S1 第三段）有就用，沒有就用原本的類別名稱
+        return { name: cl.name, title: cl.shortName || cl.name, desc: cl.desc, need: cl.need, unit: "門", got: got.length,
                  done: got.length >= cl.need, short: Math.max(0, cl.need - got.length),
                  taken: got.map(function (it) { return it.code; }), takenItems: got, candidates: cands, items: cl.items };
       });
       var short = classes.reduce(function (a, c) { return a + c.short; }, 0);
-      return { id: "K:" + r.id, code: r.id, kind: "recipe", name: r.name, desc: r.desc, tracks: r.tracks,
-               classes: classes, short: short, done: short === 0, idx: idx };
+      // 短名稱（S1 第三段）有就當卡片標題，沒有就用原本的能力名稱
+      return { id: "K:" + r.id, code: r.id, kind: "recipe", name: r.name, title: r.shortName || r.name, desc: r.desc, tracks: r.tracks,
+               classes: classes, short: short, done: short === 0, idx: idx, next: nextCourses(classes) };
     });
     // 排序（Claude 預設）：還差越少越前面（已完成的最前），一樣就照編號
     cards.sort(function (a, b) { return a.short - b.short || a.idx - b.idx; });
@@ -109,10 +126,10 @@
         var g = tr[grp];
         var cands = data.courses.filter(function (c) { return c.category === grp && c.tracks.indexOf(t) >= 0 && !set[c.code]; })
           .map(function (c) { return candidate(map, set, c.code, T.reasonTrack(t, grp, Math.max(0, g.need - g.got))); });
-        return { name: grp, need: g.need, unit: "學分", got: g.got, done: g.got >= g.need, short: Math.max(0, g.need - g.got),
+        return { name: grp, title: grp, need: g.need, unit: "學分", got: g.got, done: g.got >= g.need, short: Math.max(0, g.need - g.got),
                  taken: g.courses.slice(), candidates: cands };
       });
-      cards.push({ id: "T:" + t, code: t, kind: "track", name: T.trackName[t], classes: classes,
+      cards.push({ id: "T:" + t, code: t, kind: "track", name: T.trackName[t], title: T.trackName[t], classes: classes, next: nextCourses(classes),
                    done: tr.reached, short: classes.reduce(function (a, c) { return a + c.short; }, 0),
                    foundation: tr.foundation });
     });
@@ -122,10 +139,10 @@
         var g = pr.parts[part];
         var cands = data.courses.filter(function (c) { return c.programs[p.id] === part && !set[c.code]; })
           .map(function (c) { return candidate(map, set, c.code, T.reasonProgram(p.name, part, Math.max(0, g.need - g.got))); });
-        return { name: part, need: g.need, unit: "學分", got: g.got, done: g.got >= g.need, short: Math.max(0, g.need - g.got),
+        return { name: part, title: part, need: g.need, unit: "學分", got: g.got, done: g.got >= g.need, short: Math.max(0, g.need - g.got),
                  taken: g.courses.slice(), candidates: cands };
       });
-      cards.push({ id: "P:" + p.id, code: p.id, kind: "program", name: p.name, classes: classes,
+      cards.push({ id: "P:" + p.id, code: p.id, kind: "program", name: p.name, title: p.name, classes: classes, next: nextCourses(classes),
                    done: pr.done, short: classes.reduce(function (a, c) { return a + c.short; }, 0) });
     });
     return cards;
@@ -155,10 +172,10 @@
     (data.recipes || []).forEach(function (r) {
       var hits = [];
       r.classes.forEach(function (cl) {
-        cl.items.forEach(function (it) { if (it.code === code) hits.push({ className: cl.name, reason: it.reason, confidence: it.confidence, syllabus: it.syllabus }); });
+        cl.items.forEach(function (it) { if (it.code === code) hits.push({ className: cl.shortName || cl.name, classFull: cl.name, reason: it.reason, shortReason: it.shortReason || null, confidence: it.confidence, syllabus: it.syllabus }); });
       });
       if (!hits.length) return;
-      inRecipes.push({ id: r.id, name: r.name, hits: hits });
+      inRecipes.push({ id: r.id, name: r.name, title: r.shortName || r.name, hits: hits });
       r.classes.forEach(function (cl) {
         cl.items.forEach(function (it) {
           if (it.code === code) return;

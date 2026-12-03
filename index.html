@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ICI 學士班課程地圖（原型）</title>
-<link rel="stylesheet" href="style.css?v=20261203231515">
+<link rel="stylesheet" href="style.css?v=20261204003345">
 </head>
 <body>
 <header class="top">
@@ -15,6 +15,8 @@
   </div>
   <p class="draft" id="draft" hidden></p>
 </header>
+
+<ol class="steps" id="steps"></ol>
 
 <main class="layout">
   <aside class="side">
@@ -37,10 +39,9 @@
   </aside>
 
   <section class="panel">
-    <p class="intro" id="intro"></p>
     <div id="goalBox"></div>
-    <h2><span id="recipeTitle"></span> <span class="badge draft-badge" id="recipeBadge"></span></h2>
-    <p class="note" id="recipeNote"></p>
+    <h2><span id="recipeTitle"></span> <button type="button" class="badge draft-badge trial" id="trialBtn" aria-expanded="false" aria-controls="trialText"><span id="recipeBadge"></span> ⓘ</button></h2>
+    <p class="note trial-text" id="trialText" hidden></p>
     <div class="cards" id="recipeCards"></div>
     <h2 id="officialTitle"></h2>
     <p class="note" id="officialNote"></p>
@@ -58,9 +59,9 @@
   <p id="builtAt"></p>
 </footer>
 
-<script src="data/courses.js?v=20261203231515"></script>
-<script src="js/text.js?v=20261203231515"></script>
-<script src="js/logic.js?v=20261203231515"></script>
-<script src="js/app.js?v=20261203231515"></script>
+<script src="data/courses.js?v=20261204003345"></script>
+<script src="js/text.js?v=20261204003345"></script>
+<script src="js/logic.js?v=20261204003345"></script>
+<script src="js/app.js?v=20261204003345"></script>
 </body>
 </html>

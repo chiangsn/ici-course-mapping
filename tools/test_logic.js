@@ -123,5 +123,46 @@ console.log("情境 7：選兩個以上目標");
   check("只選一個目標：沒有「同時補」清單", ov1.length === 0);
 }
 
+console.log("情境 8：短名稱、類別短名、短理由（S1 第三段的欄位）有就用、沒有就退回原本的");
+{
+  const hasShort = data.recipes.some((r) => r.shortName);
+  // 沒有短欄位的資料（把短欄位拿掉）
+  const plain = JSON.parse(JSON.stringify(data));
+  plain.recipes.forEach((r) => { r.shortName = null; r.classes.forEach((c) => { c.shortName = null; c.items.forEach((it) => { it.shortReason = null; }); }); });
+  const pc = Logic.recipeCards(plain, []);
+  check("沒有短名稱：卡片標題＝原本的能力名稱", pc.every((c) => c.title === c.name));
+  check("沒有類別短名：類別標題＝原本的類別名稱", pc.every((c) => c.classes.every((cl) => cl.title === cl.name)));
+  check("沒有短理由：候選課的短理由是空的（卡片上不顯示理由），完整理由還在", pc.every((c) => c.classes.every((cl) => cl.candidates.every((x) => x.shortReason === null && x.reason))));
+  // 有短欄位的資料（假資料：在 K01 加上）
+  const withShort = JSON.parse(JSON.stringify(plain));
+  const k = withShort.recipes.find((r) => r.id === "K01");
+  k.shortName = "永續數據分析";
+  k.classes.forEach((c, n) => { c.shortName = "類" + n; c.items.forEach((it) => { it.shortReason = "做" + it.code; }); });
+  const wc = Logic.recipeCards(withShort, []);
+  const k01 = wc.find((c) => c.code === "K01");
+  check("有短名稱：卡片標題用短名稱，原本的名稱還在", k01.title === "永續數據分析" && k01.name === "用資料分析永續與社會議題");
+  check("有類別短名：類別標題用短名，原本的類別名稱還在", k01.classes.every((cl, n) => cl.title === "類" + n && cl.name !== cl.title));
+  check("有短理由：候選課帶短理由，完整理由還在", k01.classes.every((cl) => cl.candidates.every((x) => x.shortReason === "做" + x.code && x.reason)));
+  check("其他沒加短欄位的配方照舊退回原本的", wc.filter((c) => c.code !== "K01").every((c) => c.title === c.name));
+  const d = Logic.courseDetail(withShort, "S06");
+  check("詳細面板：配方用短名稱、類別用短名，也保留完整名稱和完整理由",
+    d.recipes[0].title === "永續數據分析" && d.recipes[0].name === "用資料分析永續與社會議題" && d.recipes[0].hits[0].classFull && d.recipes[0].hits[0].reason);
+  const same = (a, b) => JSON.stringify(a.map((c) => [c.code, c.short, c.done])) === JSON.stringify(b.map((c) => [c.code, c.short, c.done]));
+  check("加不加短欄位，算出來的結果（排序、還差幾門、完成）完全一樣",
+    same(Logic.recipeCards(plain, ["A06", "S01"]), Logic.recipeCards(withShort, ["A06", "S01"])));
+  console.log("  （目前的正式資料" + (hasShort ? "已經有" : "還沒有") + "短欄位）");
+}
+
+console.log("情境 9：收合的卡片上「再修 n 門就完成：」後面列的課");
+{
+  const cards = Logic.recipeCards(data, ["A06", "S01"]);
+  const k01 = card(cards, "K01");
+  check("K01 列的是 S06、S10（只差指標類）", k01.next.map((x) => x.code).sort().join() === "S06,S10");
+  const all = Logic.recipeCards(data, []);
+  check("可以修的課排在還不能修的前面", all.every((c) => { const i = c.next.findIndex((x) => x.state === "locked"); return i < 0 || c.next.slice(i).every((x) => x.state === "locked"); }));
+  check("不重複", all.every((c) => new Set(c.next.map((x) => x.code)).size === c.next.length));
+  check("已完成的卡片沒有要列的課", Logic.recipeCards(data, data.courses.map((c) => c.code)).every((c) => c.done && c.next.length === 0));
+}
+
 console.log(`\n結果：${pass} 項通過，${failN} 項失敗`);
 process.exit(failN ? 1 : 0);

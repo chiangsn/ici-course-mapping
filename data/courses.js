@@ -1,6 +1,6 @@
 // 這個檔案由 tools/build_data.py 從課程資料表.xlsx 自動產生，請不要手改。
 window.COURSE_DATA = {
- "builtAt": "2026-12-03 23:01",
+ "builtAt": "2026-12-04 00:30",
  "sourceFile": "課程資料表.xlsx",
  "trackRule": {
   "群A": 6,
@@ -78,6 +78,7 @@ window.COURSE_DATA = {
   {
    "id": "K01",
    "name": "用資料分析永續與社會議題",
+   "shortName": null,
    "desc": "能把一個永續或社會議題轉成可以量測的問題，找資料、做分析，並用指標說明結果和它的限制。",
    "tracks": "DA、SS＋微學程、學院選修",
    "rule": "每類都修到指定門數：資料分析工具 1 門；永續與社會議題 1 門；指標與數據應用 1 門。同一門課可以同時算兩類（使用者 2026-12-03 決定）",
@@ -86,12 +87,14 @@ window.COURSE_DATA = {
    "classes": [
     {
      "name": "資料分析工具",
+     "shortName": null,
      "desc": "蒐集、整理、分析資料的實際操作能力",
      "need": 1,
      "items": [
       {
        "code": "A06",
        "reason": "從資料蒐集、清理到建模全流程用 Python 實作：第 2、9 週蒐集圖片與新聞資料、第 10 週文字前處理與 TF-IDF、第 13 週評估分類模型；幾乎每週作業（30%），期末專題要自己蒐集資料並說明資料品質（30%）。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "115-1 ZU1015001 呂欣澤　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1015&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -99,6 +102,7 @@ window.COURSE_DATA = {
       {
        "code": "G03",
        "reason": "第 3–8 週教 R 的資料框、資料探勘與視覺化，第 11–14 週做文字探勘、時間序列、GIS、網路爬蟲；分組做研究專案，提案 10%＋期末報告 35%，作業 20%。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "114-2 ZU1047001 卞中佩　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=ZU1047&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -106,6 +110,7 @@ window.COURSE_DATA = {
       {
        "code": "E24",
        "reason": "以社會議題為例教完整工具鏈：第 2–4 週 Python、第 5–14 週交替做資料整理（合併、遺漏值、API、爬蟲）與分析（迴歸、群集）；每週任務 30%、四次 Milestone 40%、期末 Dashboard／海報 30%。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "114-2 ZU1867001 杜福童　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=ZU1867&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -113,6 +118,7 @@ window.COURSE_DATA = {
       {
        "code": "E18",
        "reason": "用 WVS、ISSP、PISA 等跨國調查資料實作清理、加權、合併與多層次模型（第 2–15 週）；三次 Problem Set 須交程式碼與輸出（30%），分組完成跨國比較研究（40%）。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "115-1 ZU1860001 蔡咏諭　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1860&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -120,6 +126,7 @@ window.COURSE_DATA = {
       {
        "code": "E09",
        "reason": "每週以 Stata 做資料管理與計量分析（迴歸、DID、追蹤資料、工具變數，第 2–14 週），每週作業 20%＋小考 20%，期中是 Stata 實作題（25%），期末寫含資料與實證策略的研究計畫（25%）。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "115-1 ZU1848001 唐孟祺　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1848&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -127,6 +134,7 @@ window.COURSE_DATA = {
       {
        "code": "M02",
        "reason": "第 2–7 週有公開資料蒐集、資料前處理與基礎統計、視覺化、Cytoscape 社群網路分析的課堂實作，期末要做結合 SDGs 的 AI 專案（50%）；但後半偏機器學習與生成式 AI 工具介紹，資料分析部分僅約半學期。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "115-1 070394021 吳致勳　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=070394&gop=02&s=1.html",
        "source": "Claude 起草"
@@ -134,6 +142,7 @@ window.COURSE_DATA = {
       {
        "code": "E13",
        "reason": "「資料視覺化與說故事」作業要學生自選開放資料集分析並做視覺化（20%），以 Excel 即可，適合程式門檻低的學生。（驗證時建議新增，Claude 採納）",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "114-2 ZU1855001 蔡咏諭　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=ZU1855&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -142,12 +151,14 @@ window.COURSE_DATA = {
     },
     {
      "name": "永續與社會議題",
+     "shortName": null,
      "desc": "理解議題本身的脈絡、成因和爭點",
      "need": 1,
      "items": [
       {
        "code": "S01",
        "reason": "每週一個永續議題（第 3 週氣候與循環經濟、第 5–7 週糧食／能源／水、第 10 週環境移民、第 11 週廢棄物），從發展研究與人類學角度談爭點；分組報告文章 30%、個人期末論文 30%。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "114-2 044110001 何浩慈　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=044110&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -155,6 +166,7 @@ window.COURSE_DATA = {
       {
        "code": "S02",
        "reason": "以台灣為案例談氣候減緩、調適與韌性，涵蓋排放結構、情境路徑、產業脫碳與氣候正義（第 2–10 週）；期中寫氣候韌性迷思批判（30%），期末分組做氣候韌性行動方案（40%）。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "115-1 044120001 呂采穎、趙家緯　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=044120&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -162,6 +174,7 @@ window.COURSE_DATA = {
       {
        "code": "E22",
        "reason": "分三部分探討糧食體系與氣候變遷的因果與解方（第 3 週計算糧食體系排放、第 7–11 週脆弱社群與調適、第 12–15 週淨零與替代蛋白）；12 次導讀筆記 36%、氣候變遷衝擊報告 32%。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "113-2 ZU1865001 江順楠　https://newdoc.nccu.edu.tw/teaschm/1132/schmPrv.jsp-yy=113&smt=2&num=ZU1865&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -169,6 +182,7 @@ window.COURSE_DATA = {
       {
        "code": "G05",
        "reason": "以亞洲城市為脈絡分析永續政治：第 4 週實地走訪河岸非正式聚落，第 5–7 週零碳城市與政策移轉，第 9–10 週 ESG 與碳會計；每週 memo 17%、期中考 25%、期末分析報告或創作 30%。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "114-1 ZU1040001 陳虹穎　https://newdoc.nccu.edu.tw/teaschm/1141/schmPrv.jsp-yy=114&smt=1&num=ZU1040&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -176,6 +190,7 @@ window.COURSE_DATA = {
       {
        "code": "A07",
        "reason": "第二部分「永續發展的地理學」談基礎設施政治與空間分析，並有田野觀察（第 7 週自主田野、期末田野報告 30%）；但前半學期是人文地理基本概念（空間、領域、認同），永續議題只占約一半。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "114-2 ZU1023001 陳虹穎　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=ZU1023&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -184,12 +199,14 @@ window.COURSE_DATA = {
     },
     {
      "name": "指標與數據應用",
+     "shortName": null,
      "desc": "把議題轉成指標、用數據支持永續決策",
      "need": 1,
      "items": [
       {
        "code": "S06",
        "reason": "第 8–10 週專講永續指標建構與儀表板開發，第 13–14 週用政大能源與碳排資料做校園能源儀表板；練習課要準備資料與程式碼完成專案，期末個人須以資料分析寫永續主題論文。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "115-1 ZU1895001 卞中佩　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1895&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -197,6 +214,7 @@ window.COURSE_DATA = {
       {
        "code": "S10",
        "reason": "學永續報告書框架（GRI→ISSB，第 3–5 週）與碳盤查邊界、範疇三（第 11–13 週），並以政大永續報告書為案例共同撰寫評析報告（27%）；重點在批判「量化治理」的邏輯，學生並不自己用數據做分析或決策，偏「讀懂、評論指標」。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "115-1 ZU1850001 江順楠　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1850&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -208,6 +226,7 @@ window.COURSE_DATA = {
   {
    "id": "K02",
    "name": "負責任地治理 AI 與數位科技",
+   "shortName": null,
    "desc": "能說明一項 AI 或數位科技怎麼運作，判斷它帶來的倫理與權利問題，並提出法律或治理上的回應。",
    "tracks": "DA、GG＋微學程、學院選修",
    "rule": "每類都修到指定門數：AI 與資料技術 1 門；AI 倫理與治理 1 門；數位權利與法制 1 門。同一門課可以同時算兩類（使用者 2026-12-03 決定）",
@@ -216,12 +235,14 @@ window.COURSE_DATA = {
    "classes": [
     {
      "name": "AI 與資料技術",
+     "shortName": null,
      "desc": "知道 AI／資料系統實際怎麼做出來",
      "need": 1,
      "items": [
       {
        "code": "A02",
        "reason": "第 2–4 週深度學習、CNN、RNN，第 7–8 週 BERT 與微調／遷移學習，第 9–12 週生成式 AI 與 AI Agent；作業 20%、期中考 25%、分組 AI 專題提案 10%＋期末論文 35%。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "114-2 ZU1017001 卞中佩　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=ZU1017&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -229,6 +250,7 @@ window.COURSE_DATA = {
       {
        "code": "A06",
        "reason": "學生實際動手做模型：第 4–7 週標註資料、K-means 分群並以 IoU 評估，第 11 週自己寫 Perceptron，第 13 週訓練並評估句子分類模型；每週作業 30%、期末資料集專題 30%。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "115-1 ZU1015001 呂欣澤　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1015&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -236,6 +258,7 @@ window.COURSE_DATA = {
       {
        "code": "M01",
        "reason": "前半是計算思維與電腦運作架構（第 2–7 週），第 9–11 週介紹 AI 技術與生成式 AI，第 13 週用 RapidMiner 做 no-code 模型；實習課 30%、期末 AI 與永續專題 25%。講授占 60%，技術深度屬入門。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "115-1 070393011 吳致勳　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=070393&gop=01&s=1.html",
        "source": "Claude 起草"
@@ -243,6 +266,7 @@ window.COURSE_DATA = {
       {
        "code": "M02",
        "reason": "第 9–11 週有監督／非監督式學習與深度學習的課堂實作，第 11–13 週生成式 AI 工具實作，期末做 SDGs 相關 AI 專案（50%）；講授占 50%，偏工具應用，對模型原理著墨較淺。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "115-1 070394021 吳致勳　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=070394&gop=02&s=1.html",
        "source": "Claude 起草"
@@ -250,6 +274,7 @@ window.COURSE_DATA = {
       {
        "code": "M03",
        "reason": "系統教機器學習與深度學習原理（第 2 週線性代數與機率、第 5 週梯度下降、第 6–7 週反向傳播與 CNN、第 10–13 週 RNN／Transformer／生成模型），作業全用 Python（30%），期末專題 40%；數學門檻較高，講授占 80%。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "115-1 753826001 彭彥璁　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=753826&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -258,12 +283,14 @@ window.COURSE_DATA = {
     },
     {
      "name": "AI 倫理與治理",
+     "shortName": null,
      "desc": "判斷 AI 帶來的倫理問題和治理難題",
      "need": 1,
      "items": [
       {
        "code": "G02",
        "reason": "每週一個 AI 倫理問題並附關鍵提問：第 2 週隱私、第 3、5 週演算法歧視與責任、第 6–7 週假訊息與民主、第 12 週黑箱與侵權責任、第 14 週全球治理；期中報告 20%、期末報告 20%、期末論文 40%（3000 字）。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "115-1 ZU1042001 陳柏良　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1042&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -271,6 +298,7 @@ window.COURSE_DATA = {
       {
        "code": "G01",
        "reason": "以《Digital Empires》為主軸比較美國市場、中國國家、歐盟權利三種數位／AI 治理模式（第 4–12 週），第 3 週談操控型 AI 的倫理風險；期中報告 30%、期末報告與論文 50%。偏治理與地緣政治，倫理判斷的練習較少，講授占 60%。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "114-2 ZU1046001 陳柏良　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=ZU1046&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -278,6 +306,7 @@ window.COURSE_DATA = {
       {
        "code": "G11",
        "reason": "沒有上傳教學大綱，只能依課名「假訊息治理與民主政治」判斷：與 AI 生成內容與平台治理相關，但無法確認課程是否處理 AI 或要求學生做什麼。",
+       "shortReason": null,
        "confidence": "低",
        "syllabus": "只看課名（有開課但沒有上傳教學大綱）",
        "source": "Claude 起草"
@@ -286,12 +315,14 @@ window.COURSE_DATA = {
     },
     {
      "name": "數位權利與法制",
+     "shortName": null,
      "desc": "了解並運用保護權利、管理資料的法律和制度",
      "need": 1,
      "items": [
       {
        "code": "E40",
        "reason": "第 11–13 週談隱私為何是自由前提、數位威權與監控資本主義，第 10 週參訪司改會數位法小組認識數位人權法案運動；「數位自我防衛工作坊」占 25%（學習保護隱私的工具）。但以政治經濟批判與個人反思為主（個人陳述 35%），法律條文與制度運用著墨少。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "113-1 ZU1913001 黃寬心　https://newdoc.nccu.edu.tw/teaschm/1131/schmPrv.jsp-yy=113&smt=1&num=ZU1913&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -299,6 +330,7 @@ window.COURSE_DATA = {
       {
        "code": "E02",
        "reason": "直接教資料治理法制：第 4–6 週個資保護、GDPR 原則與 DPIA、跨境傳輸，第 7–8 週歐盟 Data Governance Act 與 Data Act，第 10–11 週 AI 與自動化決策；期中分組案例報告 45%、期末分組報告 45%，要求套用法規分析案例並提出改革建議。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "115-1 ZU1841001 彭睿仁　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1841&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -306,6 +338,7 @@ window.COURSE_DATA = {
       {
        "code": "E13",
        "reason": "談資訊公開法、開放資料原則與政府資料治理（第 2–5 週）及隱私等倫理問題（第 14–15 週），學生要用公開資料做分析與視覺化（20%）並提出開放資料應用提案（25%）；重點在「開放與運用」資料，個人權利保護的法律只占一部分。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "114-2 ZU1855001 蔡咏諭　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=ZU1855&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -313,6 +346,7 @@ window.COURSE_DATA = {
       {
        "code": "E01",
        "reason": "後半學期以 WHO 指引談 AI 醫療的倫理治理與法規（屬／非屬醫療器材），前半談人體研究法、生物資料庫的資料管理規範；三次作業 30%、期末研究報告 35%（大學部 5000 字以上）。範圍限醫療領域；限大三以上且須事先取得教師同意。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "113-2 Z23922001 劉宏恩　https://newdoc.nccu.edu.tw/teaschm/1132/schmPrv.jsp-yy=113&smt=2&num=Z23922&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -324,6 +358,7 @@ window.COURSE_DATA = {
   {
    "id": "K03",
    "name": "設計並落地社會創新方案",
+   "shortName": null,
    "desc": "能深入理解一個社群的需求，用設計方法發想方案，並和在地夥伴一起把方案做出來、測試、修正。",
    "tracks": "DA、GG、SS＋微學程、學院選修",
    "rule": "每類都修到指定門數：設計與創新方法 1 門；理解社會現場 1 門；實作專案 1 門。同一門課可以同時算兩類（使用者 2026-12-03 決定）",
@@ -332,12 +367,14 @@ window.COURSE_DATA = {
    "classes": [
     {
      "name": "設計與創新方法",
+     "shortName": null,
      "desc": "以使用者為中心的設計流程和創新工具",
      "need": 1,
      "items": [
       {
        "code": "A10",
        "reason": "完整走過設計思考流程與工具：第 2 週同理心地圖與旅程地圖、第 3 週 HMW 問題重構、第 4 週發想、第 5–6 週原型與 d.school Wallet 測試；團隊表現 30%、報告 20%。但練習對象主要是學生自己的習慣與人生設計，不是外部使用者或社群。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "115-1 ZU1026001 紀俊麟　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1026&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -345,6 +382,7 @@ window.COURSE_DATA = {
       {
        "code": "E43",
        "reason": "第 4 週設計思考工作坊、第 6 週價值主張圖、第 7 週商業模式圖為課堂練習；但其餘多為創新管理與數位轉型的講授與個案，期中為測驗（30%），期末報告是評析既有方案（30%），而非自己設計方案。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "114-2 ZU1922001 史蘭亭　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=ZU1922&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -352,6 +390,7 @@ window.COURSE_DATA = {
       {
        "code": "E04",
        "reason": "密集課程，教精實創業（Lean Startup）、建立並測試價值主張、顧客輪廓與市場區隔，並用 AI 模擬產品市場適配；電梯簡報 30%、期末分組簡報（價值主張、市場分析、執行計畫）40%。偏商業產品，社會面向少，也沒有實際訪談使用者的作業。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "115-1 ZU1843001 韋積慶　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1843&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -359,6 +398,7 @@ window.COURSE_DATA = {
       {
        "code": "G13",
        "reason": "第一部分含以人為本（Human-Centered）創新取向，第二部分用產品市場適配等工具設計創新執行計畫。（驗證時建議新增，Claude 採納）",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "114-2 ZU1028001 韋積慶、黃慧娟　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=ZU1028&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -367,12 +407,14 @@ window.COURSE_DATA = {
     },
     {
      "name": "理解社會現場",
+     "shortName": null,
      "desc": "看懂人群、文化和社會結構，知道問題從哪裡來",
      "need": 1,
      "items": [
       {
        "code": "A01",
        "reason": "第 7–8 週學參與觀察與詮釋，第 9 週交觀察兩小時社會場景的「厚描述」計畫，第 14 週交厚描述論文（25%），第 12 週實地走訪樂生療養院；另有三次單元測驗（30%）。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "114-1 ZU1007001 歐子綺　https://newdoc.nccu.edu.tw/teaschm/1141/schmPrv.jsp-yy=114&smt=1&num=ZU1007&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -380,6 +422,7 @@ window.COURSE_DATA = {
       {
        "code": "A03",
        "reason": "系統介紹社會學想像、社會建構、階級、族群、性別、組織與社會變遷（第 2–15 週），能幫助看懂社會結構；但評量以期中期末考（50%）與課堂練習（30%）為主，沒有田野或接觸社群的作業。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "114-2 000216001 劉叡穎　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=000216&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -387,6 +430,7 @@ window.COURSE_DATA = {
       {
        "code": "G14",
        "reason": "以移民飲食文化為主題，結合 USR 計畫邀新住民、移工分享，第 4 週到桃園移工服務中心田野、第 5–9 週社會實踐（20%），「Homeland in a Pot」專題 20%，期末策展 35%。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "114-2 ZU1006001 歐子綺　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=ZU1006&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -394,6 +438,7 @@ window.COURSE_DATA = {
       {
        "code": "E17",
        "reason": "第 3–6 週實地訪問印尼、菲律賓移工庇護所、小馬尼拉與台北車站，交三份訪談／政策報告（30%）；之後為高中生設計並執行兩天移工主題營隊（執行 35%）。須申請修課。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "114-1 ZU1859001 歐子綺　https://newdoc.nccu.edu.tw/teaschm/1141/schmPrv.jsp-yy=114&smt=1&num=ZU1859&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -402,12 +447,14 @@ window.COURSE_DATA = {
     },
     {
      "name": "實作專案",
+     "shortName": null,
      "desc": "和外部夥伴合作、實際執行一個專案",
      "need": 1,
      "items": [
       {
        "code": "E41",
        "reason": "總整課程，學生二選一：到機構實習（每週 6–8 小時，督導評分 15%）或執行自己的社會創新專案（專案完成 15%、原型展示 15%）；每週進度報告，第 16 週對機構夥伴公開成果展。須申請修課，限高年級。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "114-2 ZU1919001 陳虹穎　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=ZU1919&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -415,6 +462,7 @@ window.COURSE_DATA = {
       {
        "code": "E29",
        "reason": "與寶藏巖文化村協會、台北國際藝術村合作：第 3 週與社區夥伴討論，第 4–6 週發想、原型與測試，第 8–12 週進場佈展光節裝置，後半做繪本出版與社區修理隊；期中提案 40%、期末與社區公開分享評量 40%。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "113-1 ZU1876001 陳虹穎　https://newdoc.nccu.edu.tw/teaschm/1131/schmPrv.jsp-yy=113&smt=1&num=ZU1876&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -422,6 +470,7 @@ window.COURSE_DATA = {
       {
        "code": "M05",
        "reason": "企業代表每週參與課程，學生做出原型並在 InnoFest 發表、品質合格會交給企業，符合「和外部夥伴合作執行專案」。（驗證時建議新增，Claude 採納）",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "114-2 ZU1883001 呂欣澤　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=ZU1883&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -429,6 +478,7 @@ window.COURSE_DATA = {
       {
        "code": "G14",
        "reason": "結合 USR 計畫，第 5–9 週社會實踐（20%）並和移工社群合辦期末聯展（35%）。（驗證時建議新增，Claude 採納）",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "114-2 ZU1006001 歐子綺　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=ZU1006&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -440,6 +490,7 @@ window.COURSE_DATA = {
   {
    "id": "K04",
    "name": "分析氣候與能源轉型政策",
+   "shortName": null,
    "desc": "能分析氣候變遷和能源轉型牽涉的科技、社會與生態關係，並評估或提出政策工具。",
    "tracks": "DA、GG、SS＋微學程、學院選修",
    "rule": "每類都修到指定門數：氣候與環境系統 1 門；科技與社會爭議 1 門；政策與治理工具 1 門。同一門課可以同時算兩類（使用者 2026-12-03 決定）",
@@ -448,12 +499,14 @@ window.COURSE_DATA = {
    "classes": [
     {
      "name": "氣候與環境系統",
+     "shortName": null,
      "desc": "理解氣候、環境和社會系統之間的關係",
      "need": 1,
      "items": [
       {
        "code": "S02",
        "reason": "第2–4週分析各國排放輪廓與碳足跡（作業：國家排放輪廓分析），第6–9週用情境模擬器比較減碳路徑、部門轉型；期末分組作業（40%）研究某部門／產業／城市到2050年的脫碳行動，直接處理氣候、能源與社會系統的關係。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "115-1 044120001 呂采穎、趙家緯　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=044120&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -461,6 +514,7 @@ window.COURSE_DATA = {
       {
        "code": "E22",
        "reason": "三部分架構：食物體系作為氣候變遷的成因（第3–5週計算食物體系溫室氣體排放）、受衝擊者（第7–11週作物、供應鏈、脆弱社群、調適）與解方（第12–15週淨零轉型、替代蛋白）；評量有每週導讀筆記36%和「氣候變遷衝擊報告」32%。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "113-2 ZU1865001 江順楠　https://newdoc.nccu.edu.tw/teaschm/1132/schmPrv.jsp-yy=113&smt=2&num=ZU1865&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -468,6 +522,7 @@ window.COURSE_DATA = {
       {
        "code": "S05",
        "reason": "以社會理論分析環境議題：第3–8週環境經濟學、生態現代化、生態馬克思主義、去成長，第11–14週環境正義、人類世、女性主義政治生態學；評量為每週備忘錄36%與「分析者工具手冊」12%。著重理論框架，氣候／能源個案較少，所以給中。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "114-2 ZU1864001 江順楠　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=ZU1864&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -475,6 +530,7 @@ window.COURSE_DATA = {
       {
        "code": "G15",
        "reason": "找不到教學大綱，只能從課名「環境人文：理論與議題」判斷與環境—社會關係有關，無法確認是否處理氣候或能源。",
+       "shortReason": null,
        "confidence": "低",
        "syllabus": "只看課名（找不到教學大綱）",
        "source": "Claude 起草"
@@ -482,6 +538,7 @@ window.COURSE_DATA = {
       {
        "code": "S07",
        "reason": "以田野與談判劇場探討氣候緊急狀態與戰爭生態：第3週塑膠治理（台塑博物館）、第4週能源安全、第7週台灣氣候外交與能源轉型（拜訪媽媽氣候行動聯盟）、第8週水政治；評量為出席參與60%與田野筆記剪貼簿40%。比較偏韌性與國防，氣候系統本身的分析較少。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "115-1 ZU1875001 彭保羅　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1875&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -489,6 +546,7 @@ window.COURSE_DATA = {
       {
        "code": "G05",
        "reason": "處理零碳轉型、智慧城市與IPCC報告、ESG指標在都市治理中的角色，期末專題30%；可作為城市尺度的氣候—社會系統課。（驗證時建議新增，Claude 採納）",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "114-1 ZU1040001 陳虹穎　https://newdoc.nccu.edu.tw/teaschm/1141/schmPrv.jsp-yy=114&smt=1&num=ZU1040&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -497,12 +555,14 @@ window.COURSE_DATA = {
     },
     {
      "name": "科技與社會爭議",
+     "shortName": null,
      "desc": "分析能源科技在社會中引發的爭議和利害關係",
      "need": 1,
      "items": [
       {
        "code": "G10",
        "reason": "以STS分析台灣科技爭議個案，第6–7週離岸風電（產業技術、生態與漁業衝突）、第8週農漁電共生、第13週核能；評量含「能源議題爭議地圖」ANT個案研究20%（第10週工作坊）與期末團體報告40%，直接要求分析能源科技的社會爭議與利害關係。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "114-2 ZU1044001 楊智元　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=ZU1044&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -510,6 +570,7 @@ window.COURSE_DATA = {
       {
        "code": "G09",
        "reason": "系統介紹STS理論（技術物政治性、大型技術系統、專家政治、社會技術想像），第14–15週以光電與候鳥、農電共生為案例；但評量只有口頭摘要報告50%與10次心得50%，沒有要求學生自己分析一個能源爭議，給中。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "115-1 ZU1041001 楊智元　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1041&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -518,12 +579,14 @@ window.COURSE_DATA = {
     },
     {
      "name": "政策與治理工具",
+     "shortName": null,
      "desc": "分析、設計和倡議公共政策",
      "need": 1,
      "items": [
       {
        "code": "E19",
        "reason": "整學期做一個政策分析專題（50%）：問題陳述（10%，10/13）、三個方案的多準則或成本效益評估（15%，11/10）、利害關係人與政治可行性分析（10%，12/15），第15–16週以模擬記者會倡議（15%），完整涵蓋分析、設計與倡議。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "115-1 ZU1861001 蔡咏諭　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1861&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -531,6 +594,7 @@ window.COURSE_DATA = {
       {
        "code": "S09",
        "reason": "找不到教學大綱，只能從課名「探索淨零排放路徑：概論與行動設計」推測含減碳路徑與行動方案設計，與政策工具相關，但無法確認作業內容。",
+       "shortReason": null,
        "confidence": "低",
        "syllabus": "只看課名（找不到教學大綱）",
        "source": "Claude 起草"
@@ -538,6 +602,7 @@ window.COURSE_DATA = {
       {
        "code": "E15",
        "reason": "比較兩岸三地的政策移轉與學習，第12–13週環境政策（管制執行、公眾參與與環境正義）；評量含分組報告35%與約5000字分組專題、1500–2500字個人文獻反思。有政策分析，但方案設計與倡議成分較少、氣候／能源只占兩週。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "114-1 ZU1857001 王慧敏　https://newdoc.nccu.edu.tw/teaschm/1141/schmPrv.jsp-yy=114&smt=1&num=ZU1857&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -545,6 +610,7 @@ window.COURSE_DATA = {
       {
        "code": "S10",
        "reason": "學習永續報告（GRI、ISSB，第3–6週）與碳盤查（GHG Protocol範疇界定、範疇三、查證與抵換，第10–13週）這兩種環境治理工具，並批判量化治理；評量含合寫的全球大學永續報告評析27%。屬於治理工具的分析，不是公共政策設計或倡議，給中。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "115-1 ZU1850001 江順楠　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1850&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -556,6 +622,7 @@ window.COURSE_DATA = {
   {
    "id": "K05",
    "name": "分析科技地緣政治與經濟安全",
+   "shortName": null,
    "desc": "能分析國際政治如何影響科技產業和供應鏈，並說明國家用哪些規則和管制工具回應。",
    "tracks": "GG＋學院選修",
    "rule": "每類都修到指定門數：國際關係與秩序 1 門；科技產業與供應鏈 1 門；國際規則與管制 1 門。同一門課可以同時算兩類（使用者 2026-12-03 決定）",
@@ -564,12 +631,14 @@ window.COURSE_DATA = {
    "classes": [
     {
      "name": "國際關係與秩序",
+     "shortName": null,
      "desc": "國際政治的理論和區域安全分析",
      "need": 1,
      "items": [
       {
        "code": "E27",
        "reason": "以Frieden等《World Politics》講授國際關係理論：第4–7週戰爭成因、國內政治、國際制度與非國家暴力，第9–11週國際貿易與金融；評量為20次課堂小考60%與兩次分組報告40%。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "115-1 ZU1872001 陳至潔　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1872&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -577,6 +646,7 @@ window.COURSE_DATA = {
       {
        "code": "E07",
        "reason": "印太安全專題：第5–7週以現實主義、自由主義、建構主義與人類安全分析亞太衝突，第10–14週中國、印度、強權與Quad、核武擴散；評量含安全危機模擬演練20%（第15–16週）、報告20%、期末考40%。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "115-1 ZU1846001 潘孟吉　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1846&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -584,6 +654,7 @@ window.COURSE_DATA = {
       {
        "code": "E37",
        "reason": "分析國際組織的權力、正當性與表現：第7、9週安理會、制裁與維和，第14週台灣參與國際組織與WTO；評量期末考60%、課堂報告20%。偏重國際組織與國際秩序，對區域安全著墨較少，給中。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "114-1 ZU1908001 張佳康　https://newdoc.nccu.edu.tw/teaschm/1141/schmPrv.jsp-yy=114&smt=1&num=ZU1908&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -592,12 +663,14 @@ window.COURSE_DATA = {
     },
     {
      "name": "科技產業與供應鏈",
+     "shortName": null,
      "desc": "了解半導體等關鍵產業和全球供應鏈",
      "need": 1,
      "items": [
       {
        "code": "E26",
        "reason": "第2–7週全球供應鏈政治經濟、半導體產業與技術、產業政策與產業經濟，第10–11週以開源情報（OSINT）調查技術與供應鏈；評量含兵棋推演（Tabletop Exercise）20%與期末報告50%。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "115-1 ZU1871001 張智程、連賢明、楊光磊　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1871&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -605,6 +678,7 @@ window.COURSE_DATA = {
       {
        "code": "E28",
        "reason": "密集課程：晶圓代工與先進封裝技術、台灣高科技供應鏈、地緣政治與半導體風險情境分析（李佳怡老師單元要求分組做風險分析），參訪台積電創新館，6/28期末專題發表。內容高度相關，但評量寫「見附件」，大綱資訊不完整，且為113-1的暑期密集班。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "113-1 ZU1874001 王信實、曲建仲、吳崇涵、李佳怡、羅明琇　https://newdoc.nccu.edu.tw/teaschm/1131/schmPrv.jsp-yy=113&smt=1&num=ZU1874&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -613,12 +687,14 @@ window.COURSE_DATA = {
     },
     {
      "name": "國際規則與管制",
+     "shortName": null,
      "desc": "了解出口管制、制裁、國際法等規則工具",
      "need": 1,
      "items": [
       {
        "code": "E21",
        "reason": "第2–5週多邊不擴散與出口管制體制（NSG、MTCR、Australia Group）及各國制度，第8–9週新興科技與無形技術移轉，第10週美國出口管制，第11週制裁，第12週外資國安審查；評量含12–15頁論文40%與分組報告40%。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "114-2 ZU1863001 金美英　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=ZU1863&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -626,6 +702,7 @@ window.COURSE_DATA = {
       {
        "code": "A09",
        "reason": "國際公法全貌：第4、6週法源與國家地位，第7–9週聯合國憲章、爭端解決與武力使用，第13–14週國家責任；評量期末考60%、分組報告20%。提供國際法規則基礎，但沒有出口管制或經濟制裁的單元，和科技、經濟安全的連結要學生自己搭。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "115-1 ZU1005011 張佳康　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1005&gop=01&s=1.html",
        "source": "Claude 起草"
@@ -633,6 +710,7 @@ window.COURSE_DATA = {
       {
        "code": "E20",
        "reason": "以UNCLOS為主的海洋法：基線、主權、無害通過、海上軍事活動與執法（第7週）、國際海峽通行（第10–11週），期中短文與報告30%、期末35%。屬國際法規則工具，和海峽航行與區域衝突有關，但與科技產業、出口管制、經濟安全關聯間接。",
+       "shortReason": null,
        "confidence": "低",
        "syllabus": "115-1 ZU1862001 田力品　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1862&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -640,6 +718,7 @@ window.COURSE_DATA = {
       {
        "code": "E26",
        "reason": "第12–14週講貿易政策與經濟安全、出口管制的法律框架與執行、制裁與研究安全，期末報告50%，同時適合兩類。（驗證時建議新增，Claude 採納）",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "115-1 ZU1871001 張智程、連賢明、楊光磊　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1871&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -647,6 +726,7 @@ window.COURSE_DATA = {
       {
        "code": "E30",
        "reason": "整學期讀經濟治國術、知識管制與國安、美國貿易政策、制裁史（第3–16週），正是規則與管制工具，比放在「科技產業與供應鏈」貼切。（驗證時建議新增，Claude 採納）",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "113-1 ZU1877001 吳建輝　https://newdoc.nccu.edu.tw/teaschm/1131/schmPrv.jsp-yy=113&smt=1&num=ZU1877&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -658,6 +738,7 @@ window.COURSE_DATA = {
   {
    "id": "K06",
    "name": "推動人權與社會正義倡議",
+   "shortName": null,
    "desc": "能用國際人權規範分析一個群體受到的不公平對待，並設計倡議行動爭取改變。",
    "tracks": "GG、SS＋學院選修",
    "rule": "每類都修到指定門數：人權法與國際規範 1 門；社會運動與群體處境 1 門；倡議實作 1 門。同一門課可以同時算兩類（使用者 2026-12-03 決定）",
@@ -666,12 +747,14 @@ window.COURSE_DATA = {
    "classes": [
     {
      "name": "人權法與國際規範",
+     "shortName": null,
      "desc": "國際人權法和國際司法的規範依據",
      "need": 1,
      "items": [
       {
        "code": "G12",
        "reason": "第2–5週聯合國、歐洲、美洲、非洲人權監督體系，第6週國際人權公約在台灣的實施，第8週起人權判例（如禁止酷刑、不遣返原則）；評量為導讀播客等30%、期中與期末口試各35%。修課需先修過憲法或國際公法。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "115-1 ZU1024001 翁燕菁　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1024&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -679,6 +762,7 @@ window.COURSE_DATA = {
       {
        "code": "A09",
        "reason": "第10週國際人權法核心公約、第11週國際人道法與國際刑法、第13週難民法，第7–8週國際法院與爭端解決；但人權只占幾週，評量以期末考60%為主，是概論層次的規範依據。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "115-1 ZU1005011 張佳康　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1005&gop=01&s=1.html",
        "source": "Claude 起草"
@@ -686,6 +770,7 @@ window.COURSE_DATA = {
       {
        "code": "E12",
        "reason": "前半講國際法院（管轄、諮詢意見、國家地位與武力使用判決），後半第11–15週講國際刑事法院與特設法庭、羅馬規約罪行要件，涉及大規模暴行的司法究責；評量期中30%、期末35%、課堂抽問25%。屬國際司法而非人權條約本身，給中。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "114-2 ZU1854001 田力品　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=ZU1854&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -694,12 +779,14 @@ window.COURSE_DATA = {
     },
     {
      "name": "社會運動與群體處境",
+     "shortName": null,
      "desc": "理解受影響群體的處境和社會運動",
      "need": 1,
      "items": [
       {
        "code": "G06",
        "reason": "逐週分析全球社會運動：民主運動、非暴力與直接行動策略（第5週）、居住與反迫遷（第6–7週環民新村）、性別與LGBTQIA+、勞工、原住民與土地抗爭；評量含學生主導工作坊25%、每週備忘錄20%、總結報告40%（第8週先交計畫書）。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "114-1 ZU1025001 陳虹穎　https://newdoc.nccu.edu.tw/teaschm/1141/schmPrv.jsp-yy=114&smt=1&num=ZU1025&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -707,6 +794,7 @@ window.COURSE_DATA = {
       {
        "code": "E35",
        "reason": "分析族群、宗教與民族主義如何造成暴力與排除：第6、9–10週族群暴力與數位動員（含印尼個案），第11週伊朗與土耳其；評量為以至少兩個理論分析個案的政策評論短文25%、期末論文30%、報告30%。重點在衝突與認同，較少處理受害群體的運動與權利主張。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "115-1 ZU1896001 DeasyRumondang Prisc　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1896&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -714,6 +802,7 @@ window.COURSE_DATA = {
       {
        "code": "E11",
        "reason": "從監獄廢除（第2–4週，設計土城少年觀護所的教案）、原住民世界觀、去成長、轉型正義（第12–13週）探討社會變革的想像；期末專題要帶全班到台灣某地進行工作坊（第13–16週）。評量只寫參與、出席與期末專題，未列配分，給中。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "114-2 ZU1853001 郭怡慧　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=ZU1853&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -722,12 +811,14 @@ window.COURSE_DATA = {
     },
     {
      "name": "倡議實作",
+     "shortName": null,
      "desc": "實際做政策倡議或和群體一起行動",
      "need": 1,
      "items": [
       {
        "code": "E19",
        "reason": "倡議技巧完整：利害關係人與政治可行性分析（第10週，作業10%）、框架與媒體（第13週）、模擬記者會（第15–16週，15%）；但題目由學生自選、不限人權，也沒有和受影響群體一起行動的設計。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "115-1 ZU1861001 蔡咏諭　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1861&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -735,6 +826,7 @@ window.COURSE_DATA = {
       {
        "code": "E17",
        "reason": "第3–6週到印尼、菲律賓移工庇護所與小馬尼拉田野訪問，交三份訪談與政策報告（30分），第7–14週和移工社群籌辦給高中生的兩天營隊並執行（35分），是實際和群體一起行動的倡議專案。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "114-1 ZU1859001 歐子綺　https://newdoc.nccu.edu.tw/teaschm/1141/schmPrv.jsp-yy=114&smt=1&num=ZU1859&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -746,6 +838,7 @@ window.COURSE_DATA = {
   {
    "id": "K07",
    "name": "把 AI 做成解決真實問題的產品",
+   "shortName": null,
    "desc": "能用 AI 技術做出原型，並從使用者、市場和組織的角度判斷它要怎麼推出、推廣。",
    "tracks": "DA＋微學程、學院選修",
    "rule": "每類都修到指定門數：AI 與程式技術 1 門；生成式 AI 實作專案 1 門；創新管理與商業化 1 門。同一門課可以同時算兩類（使用者 2026-12-03 決定）",
@@ -754,12 +847,14 @@ window.COURSE_DATA = {
    "classes": [
     {
      "name": "AI 與程式技術",
+     "shortName": null,
      "desc": "動手寫程式、訓練或使用 AI 模型",
      "need": 1,
      "items": [
       {
        "code": "A02",
        "reason": "第 2–8 週講深度學習、CNN、RNN、BERT 與微調，第 9–12 週生成式 AI 與 AI Agent；評量註明作業要獨立寫程式，期末分組提出研究問題、資料與結果（期末報告 35%）。大綱沒列出具體程式作業，所以信心給中。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "114-2 ZU1017001 卞中佩　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=ZU1017&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -767,6 +862,7 @@ window.COURSE_DATA = {
       {
        "code": "A06",
        "reason": "幾乎每週有 Python 實作與作業（如第 10 週 TF-IDF、第 11 週自己寫感知器、第 13 週句子分類並評估表現），用 Pandas、Scikit-learn、Hugging Face；作業 30%、期末專題 30%。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "115-1 ZU1015001 呂欣澤　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1015&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -774,6 +870,7 @@ window.COURSE_DATA = {
       {
        "code": "M01",
        "reason": "以講授計算思維與電腦架構為主（講述 60%），動手做 AI 模型主要只有第 13 週用 RapidMiner 做無程式碼練習，另有實習課 30%；能「使用」AI 模型，但寫程式的訓練很少，偏入門。",
+       "shortReason": null,
        "confidence": "低",
        "syllabus": "115-1 070393011 吳致勳　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=070393&gop=01&s=1.html",
        "source": "Claude 起草"
@@ -781,6 +878,7 @@ window.COURSE_DATA = {
       {
        "code": "M02",
        "reason": "第 2–13 週多數是課堂實作：資料蒐集與前處理、Cytoscape 網路分析、第 9 週機器學習實作、第 11 週深度學習實作、第 11–13 週生成式 AI 工具；期末完成結合 SDGs 的 AI 專案（期末報告 50%）。偏工具操作，程式深度不明。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "115-1 070394021 吳致勳　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=070394&gop=02&s=1.html",
        "source": "Claude 起草"
@@ -788,6 +886,7 @@ window.COURSE_DATA = {
       {
        "code": "M03",
        "reason": "全部作業規定用 Python，內容涵蓋迴歸、反向傳播、CNN、RNN／Transformer、第 11–13 週 VAE／GAN／Diffusion；兩次作業 30%、期末專題 40%。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "115-1 753826001 彭彥璁　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=753826&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -795,6 +894,7 @@ window.COURSE_DATA = {
       {
        "code": "E23",
        "reason": "要求具備 Python 與 Colab 基礎；第 6 週用 NLP 評估文本、第 10–11 週用生成式 AI 研究理查三世、第 13 週用電腦視覺分析清明上河圖；研究專題 20% 加期末發表 40%。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "114-2 ZU1866001 呂欣澤　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=ZU1866&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -803,12 +903,14 @@ window.COURSE_DATA = {
     },
     {
      "name": "生成式 AI 實作專案",
+     "shortName": null,
      "desc": "和企業或真實場域合作做 AI 專案",
      "need": 1,
      "items": [
       {
        "code": "M04",
        "reason": "和 AMD 等合作單位合作，第 2 週由合作方介紹真實 AI 專案，第 8 週提案、第 9–13 週每週專案會議，用 Claude Code／Codex 建 AI agent，依合作方期限交件；先修需有 Python 基礎。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "115-1 ZU1870001 卞中佩　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1870&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -816,6 +918,7 @@ window.COURSE_DATA = {
       {
        "code": "M05",
        "reason": "和三家企業合作，企業代表每週參與；第 9–10 週問題分析與解決方案設計、第 12–13 週做原型、InnoFest 發表；評量為方案設計 40%、原型 30%、期末報告 30%。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "114-2 ZU1883001 呂欣澤　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=ZU1883&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -824,12 +927,14 @@ window.COURSE_DATA = {
     },
     {
      "name": "創新管理與商業化",
+     "shortName": null,
      "desc": "產品、市場、組織和領導的創新管理",
      "need": 1,
      "items": [
       {
        "code": "G13",
        "reason": "第二部分第 11 週產品市場契合（Olsen）、第 12 週 OKR、第 14 週 OGSM 與 Intuit 快速實驗案例，期末工作坊交創新執行計畫（15%）；第一部分分析 P&G、Flipkart、TSMC、Siemens 等 AI 創新案例。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "114-2 ZU1028001 韋積慶、黃慧娟　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=ZU1028&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -837,6 +942,7 @@ window.COURSE_DATA = {
       {
        "code": "E04",
        "reason": "密集課程，練習精實創業、價值主張、顧客分群，用 AI 模擬器做產品市場契合與五力分析；電梯簡報 30%、期末小組簡報（價值主張、市場分析、執行計畫）40%。只有 1 學分。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "115-1 ZU1843001 韋積慶　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1843&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -844,6 +950,7 @@ window.COURSE_DATA = {
       {
        "code": "E14",
        "reason": "精實創業、價值主張、顧客分群、五力分析，再加創新領導與事後檢討（AAR）練習；電梯簡報 30%、期末小組簡報（價值主張、市場分析、執行計畫）40%。只有 1 學分，內容和 E04 大幅重疊。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "114-1 ZU1856001 韋積慶　https://newdoc.nccu.edu.tw/teaschm/1141/schmPrv.jsp-yy=114&smt=1&num=ZU1856&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -851,6 +958,7 @@ window.COURSE_DATA = {
       {
        "code": "E08",
        "reason": "以組織框架分析八種領導風格如何影響 AI 導入，每週小組備忘錄 24%、小考 24%，期末寫個人創新領導策略；能補「組織和領導」，但沒有產品或市場的練習。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "115-1 ZU1847001 黃慧娟　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1847&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -858,6 +966,7 @@ window.COURSE_DATA = {
       {
        "code": "E33",
        "reason": "國際智財管理的期末作業要學生再發明一項專利產品，並寫智財授權、技轉等商業計畫，比 E31 更貼近商業化。（驗證時建議新增，Claude 採納）",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "114-1 ZU1888001 宋皇志　https://newdoc.nccu.edu.tw/teaschm/1141/schmPrv.jsp-yy=114&smt=1&num=ZU1888&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -869,6 +978,7 @@ window.COURSE_DATA = {
   {
    "id": "K08",
    "name": "規劃企業永續與 ESG 策略",
+   "shortName": null,
    "desc": "能用永續發展的框架檢視一家企業，運用 ESG 和碳盤查等工具，提出永續轉型的策略。",
    "tracks": "DA、SS＋微學程、學院選修",
    "rule": "每類都修到指定門數：永續發展框架 1 門；企業永續工具 1 門；創新與管理 1 門。同一門課可以同時算兩類（使用者 2026-12-03 決定）",
@@ -877,12 +987,14 @@ window.COURSE_DATA = {
    "classes": [
     {
      "name": "永續發展框架",
+     "shortName": null,
      "desc": "理解永續發展的目標、爭議和全球發展脈絡",
      "need": 1,
      "items": [
       {
        "code": "S01",
        "reason": "從發展研究和人類學看 SDGs 與全球發展落差，逐週談氣候與循環經濟、糧食、能源、第 9 週社會經濟與 ESG／CSR、環境移民與正義；小組報告 30%、個人期末論文 30%。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "114-2 044110001 何浩慈　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=044110&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -890,6 +1002,7 @@ window.COURSE_DATA = {
       {
        "code": "S04",
        "reason": "從 Grand Challenges 與 SDGs 談創新如何被當成全球發展問題的解方，並討論其爭議（第 12–14 週社會技術轉型、負責任創新、超越解方）；全學期兩人一組做台灣創新個案研究並寫 3000 字文章（41%）。重點在創新，不是 SDGs 本身，所以給中。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "115-1 ZU1873001 江順楠　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1873&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -897,6 +1010,7 @@ window.COURSE_DATA = {
       {
        "code": "G05",
        "reason": "永續發展與都市政治以亞洲都市為背景，探討永續的爭議、零碳轉型與 ESG 評等等指標；每週備忘錄 40%、期末專題 30%。（驗證時建議新增，Claude 採納）",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "114-1 ZU1040001 陳虹穎　https://newdoc.nccu.edu.tw/teaschm/1141/schmPrv.jsp-yy=114&smt=1&num=ZU1040&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -905,12 +1019,14 @@ window.COURSE_DATA = {
     },
     {
      "name": "企業永續工具",
+     "shortName": null,
      "desc": "ESG、永續報告、碳盤查等實務工具",
      "need": 1,
      "items": [
       {
        "code": "S08",
        "reason": "第 9–13 週逐週研讀 TSMC、Apple、Microsoft、Giant、NIKE、LVMH 等企業的英文永續報告書，比較淨零、水資源、人權與治理合規，第 15 週漂綠案例；期末小組做 ESG 比較簡報，小組與期末 45%、個人作業 35%。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "115-1 ZU1868001 蔡文宜　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1868&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -918,6 +1034,7 @@ window.COURSE_DATA = {
       {
        "code": "S10",
        "reason": "第一部分學永續報告（第 5 週 GRI 到 ISSB、第 8 週政大永續辦公室），第二部分學碳盤查（第 11 週邊界與架構、第 12 週範疇三、第 13 週查證與抵換）；全班共同完成並公開發表一份報告（27%）。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "115-1 ZU1850001 江順楠　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1850&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -926,12 +1043,14 @@ window.COURSE_DATA = {
     },
     {
      "name": "創新與管理",
+     "shortName": null,
      "desc": "企業的創新策略和組織轉型",
      "need": 1,
      "items": [
       {
        "code": "G13",
        "reason": "比較四種創新管理取向並分析跨國企業案例，第 12、14 週用 OKR、OGSM 設計創新執行計畫；能提供創新策略，但組織轉型與永續的連結大綱沒有特別處理。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "114-2 ZU1028001 韋積慶、黃慧娟　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=ZU1028&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -939,6 +1058,7 @@ window.COURSE_DATA = {
       {
        "code": "E43",
        "reason": "第 2–3 週創新策略與執行、第 7 週商業模式圖、第 8 週永續創新講座、第 14–15 週數位轉型與價值鏈策略；個案報告 10%，期末小組論文分析一項創新／數位轉型計畫的執行步驟與挑戰（30%）。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "114-2 ZU1922001 史蘭亭　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=ZU1922&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -946,6 +1066,7 @@ window.COURSE_DATA = {
       {
        "code": "E04",
        "reason": "教精實創業、產品市場契合、OKR 與 OGSM 情境規劃，屬創新策略；但以產品管理為主，較少談組織轉型，且只有 1 學分。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "115-1 ZU1843001 韋積慶　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1843&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -957,6 +1078,7 @@ window.COURSE_DATA = {
   {
    "id": "K09",
    "name": "解讀亞洲的政治與社會變遷",
+   "shortName": null,
    "desc": "能用比較政治和社會文化的觀點，分析一個亞洲國家或區域的政治、社會變遷。",
    "tracks": "GG、SS＋學院選修",
    "rule": "每類都修到指定門數：比較政治方法 1 門；區域與歷史脈絡 2 門；社會文化視角 1 門。同一門課可以同時算兩類（使用者 2026-12-03 決定）",
@@ -965,12 +1087,14 @@ window.COURSE_DATA = {
    "classes": [
     {
      "name": "比較政治方法",
+     "shortName": null,
      "desc": "比較不同國家政治制度的理論和方法",
      "need": 1,
      "items": [
       {
        "code": "A04",
        "reason": "政治學入門，涵蓋國家、民主、政體（第 4–6 週）、憲政、選舉、政黨等比較政治子領域；小組論文 20% 可選政治理論或比較政治題目，期中期末考共 60%。是比較政治的基礎，不是專門的方法課。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "113-2 ZU1039001 詳備註　https://newdoc.nccu.edu.tw/teaschm/1132/schmPrv.jsp-yy=113&smt=2&num=ZU1039&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -978,6 +1102,7 @@ window.COURSE_DATA = {
       {
        "code": "E45",
        "reason": "第 2 週比較政治研究途徑，再逐一比較韓國、英、美、法、德、日本、中國的政府體制、政黨與國家社會關係；期中期末考各 35%、小組報告 20%。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "114-2 ZU1946001 錢宜群　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=ZU1946&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -985,6 +1110,7 @@ window.COURSE_DATA = {
       {
        "code": "E15",
        "reason": "第 2 週比較政策分析理論、第 7 週政策移轉，比較中國、香港、澳門的社會保障與醫療政策；小組報告 35%、小組專題 15%。比較的是公共政策而非政治制度，所以給中；也可算在區域類。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "114-1 ZU1857001 王慧敏　https://newdoc.nccu.edu.tw/teaschm/1141/schmPrv.jsp-yy=114&smt=1&num=ZU1857&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -993,12 +1119,14 @@ window.COURSE_DATA = {
     },
     {
      "name": "區域與歷史脈絡",
+     "shortName": null,
      "desc": "特定亞洲國家或區域的歷史、政治與發展",
      "need": 2,
      "items": [
       {
        "code": "G04",
        "reason": "台灣 1860–1987 的近代化：日治（第 5–6 週）、二二八（第 9–10 週）、戒嚴與威權（第 11 週）、民主轉型（第 13–14 週）；期中與期末口頭報告各 20%、期末論文 40%。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "115-1 ZU1011001 陳柏良　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1011&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1006,6 +1134,7 @@ window.COURSE_DATA = {
       {
        "code": "G08",
        "reason": "探討不穩定勞動、不平等、政治動盪等全球議題如何在亞洲社會出現，以民族誌閱讀和 4 次民族誌實作（20 分）、影像論文（20 分）、期末專題（30 分）為主；偏社會文化，較少談政治制度與歷史。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "115-1 ZU1045001 歐子綺　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1045&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1013,6 +1142,7 @@ window.COURSE_DATA = {
       {
        "code": "E36",
        "reason": "第 3–7 週後進發展理論與發展型國家、第 9–11 週東亞民主化與政治分歧、第 12–15 週中國政治經濟；兩篇反思文 40%、小組報告挑一個東亞國家的議題 40%。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "114-2 ZU1902001 曾偉峯　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=ZU1902&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1020,6 +1150,7 @@ window.COURSE_DATA = {
       {
        "code": "E39",
        "reason": "分析東南亞威權與混合政體的民主化挑戰，並連到中、台、日與新南向政策；期中寫 1000 字政策評論，要用至少 2 個理論分析一個案例（25%），期末 4000–5000 字個案論文（30%）。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "115-1 ZU1912001 DeasyRumondang Prisc　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1912&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1027,6 +1158,7 @@ window.COURSE_DATA = {
       {
        "code": "E44",
        "reason": "東南亞政治入門：殖民遺緒、社會運動、選舉、公民社會、侍從主義、軍人干政、民粹，並有印尼專題；兩篇短文 30%、2500 字個案期末論文 30%。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "114-2 ZU1925001 DeasyRumondang Prisc　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=ZU1925&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1034,6 +1166,7 @@ window.COURSE_DATA = {
       {
        "code": "E05",
        "reason": "前半講中共體制、習近平時期政治變遷與都市化、戶口、不平等等社會轉型，後半講香港、澳門、台灣與中國的關係；報告 35%、期末專題 4000 字 15%、期中報告 20%。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "115-1 ZU1844001 王慧敏　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1844&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1041,6 +1174,7 @@ window.COURSE_DATA = {
       {
        "code": "E03",
        "reason": "從古文明、殖民史（第 9 週）到印度政治體制（第 10 週）、外交（第 11 週）、性別、科技與氣候；以講授為主（60%），期末考 40%。只有 1 學分，深度有限。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "115-1 ZU1842001 潘孟吉　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1842&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1048,6 +1182,7 @@ window.COURSE_DATA = {
       {
        "code": "E07",
        "reason": "印太區域發展講亞太的安全議題與外交，第 15–16 週分配國家角色做模擬演練（20%）。（驗證時建議新增，Claude 採納）",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "115-1 ZU1846001 潘孟吉　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1846&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1056,12 +1191,14 @@ window.COURSE_DATA = {
     },
     {
      "name": "社會文化視角",
+     "shortName": null,
      "desc": "從文化、宗教、族群看政治與社會",
      "need": 1,
      "items": [
       {
        "code": "A01",
        "reason": "文化人類學入門，第 3 週種族與族群、第 6 週儀式與象徵、第 10 週殖民、第 11–12 週權力與人權；以參與觀察寫深描報告（25 分）。是通論，沒有聚焦亞洲。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "114-1 ZU1007001 歐子綺　https://newdoc.nccu.edu.tw/teaschm/1141/schmPrv.jsp-yy=114&smt=1&num=ZU1007&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1069,6 +1206,7 @@ window.COURSE_DATA = {
       {
        "code": "A03",
        "reason": "社會學入門，第 3 週社會建構、第 11 週種族與族群、第 15 週社會變遷；講述 60%、期中期末考共 50%，練習較少，偏通論。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "114-2 000216001 劉叡穎　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=000216&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1076,6 +1214,7 @@ window.COURSE_DATA = {
       {
        "code": "E32",
        "reason": "比較民主與非民主國家的宗教與政治關係（世俗化、基本教義派、暴力），案例包含印度、緬甸、印尼；期中短文要用 2 個理論分析案例，期末 4000–5000 字個案論文。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "114-2 ZU1887001 DeasyRumondang Prisc　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=ZU1887&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1083,6 +1222,7 @@ window.COURSE_DATA = {
       {
        "code": "E35",
        "reason": "分析族群、宗教如何塑造民族主義、衝突與歸屬，地區包含東亞、南亞、東南亞；期中 1000 字政策評論要套用 2 個理論於案例，期末 4000–5000 字論文，並可能參訪長老教會或慈濟。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "115-1 ZU1896001 DeasyRumondang Prisc　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1896&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1094,6 +1234,7 @@ window.COURSE_DATA = {
   {
    "id": "K10",
    "name": "分析全球健康議題與政策",
+   "shortName": null,
    "desc": "能分析一個跨國健康議題的治理結構，用資料或經濟分析找證據，並判斷其中科技帶來的倫理與法律問題。",
    "tracks": "DA、GG＋學院選修",
    "rule": "每類都修到指定門數：全球治理與國際組織 1 門；健康經濟與資料分析 1 門；科技倫理與法律 1 門。同一門課可以同時算兩類（使用者 2026-12-03 決定）",
@@ -1102,12 +1243,14 @@ window.COURSE_DATA = {
    "classes": [
     {
      "name": "全球治理與國際組織",
+     "shortName": null,
      "desc": "國際組織和全球衛生治理怎麼運作",
      "need": 1,
      "items": [
       {
        "code": "G07",
        "reason": "整門課就是全球衛生治理：第2週WHO與《國際衛生條例》、第4週WHO大流行協定；學生分組扮演各國決策者，第13、15週做WHO公衛緊急事件模擬（占40%），另有國家健康風險報告與口頭報告（30%）、解決方案期末報告（20%）。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "115-1 ZU1009001 連賢明、劉汗曦　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1009&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1115,6 +1258,7 @@ window.COURSE_DATA = {
       {
        "code": "E37",
        "reason": "第2–4週分析國際組織的權力、正當性與國際法角色，第5–15週逐一看聯合國、區域組織、人權、WTO；學生要交反思筆記（10%）、課堂報告（20%），期末考占60%。能學到國際組織怎麼運作，但大綱沒有衛生專題週，「全球衛生」部分要靠G07或自己連結。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "114-1 ZU1908001 張佳康　https://newdoc.nccu.edu.tw/teaschm/1141/schmPrv.jsp-yy=114&smt=1&num=ZU1908&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1123,12 +1267,14 @@ window.COURSE_DATA = {
     },
     {
      "name": "健康經濟與資料分析",
+     "shortName": null,
      "desc": "用經濟學和資料分析健康問題",
      "need": 1,
      "items": [
       {
        "code": "E10",
        "reason": "每週以教科書加研究論文講健康保險、道德風險、醫院供給、第9週台灣總額支付、第12週疫情等；每週摘要與小考30%、第8週文獻回顧25%、期末研究計畫25%（須含Data與Empirical Strategy章節）。注意：資料分析停在研究計畫層次，沒有實際跑資料的作業。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "115-1 ZU1849001 唐孟祺　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1849&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1136,6 +1282,7 @@ window.COURSE_DATA = {
       {
        "code": "E09",
        "reason": "第2–14週用STATA做迴歸、差異中的差異、處理效果、工具變數，每週作業20%與小考20%、帶回家期中考25%、期末研究計畫25%；資料分析訓練很紮實，但大綱沒有任何健康主題，要靠學生自己把方法用在健康問題上。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "115-1 ZU1848001 唐孟祺　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1848&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1143,6 +1290,7 @@ window.COURSE_DATA = {
       {
        "code": "E18",
        "reason": "學生用R等軟體分析跨國調查資料：第6週專講WHO全球老化與成人健康調查（SAGE），三次問題集30%、自訂跨國實證研究40%；健康只是五個資料庫之一，學生可選健康題目但非必然，故信心中。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "115-1 ZU1860001 蔡咏諭　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1860&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1151,12 +1299,14 @@ window.COURSE_DATA = {
     },
     {
      "name": "科技倫理與法律",
+     "shortName": null,
      "desc": "判斷醫療、生醫和 AI 等科技帶來的倫理與法律問題",
      "need": 1,
      "items": [
       {
        "code": "E01",
        "reason": "課程內容是人體研究與受試者保護、生物資料庫、《人體研究法》《人體生物資料管理條例》、臨床試驗倫理，以及WHO對AI醫療的倫理與規範準則；三次心得或小報告30%、期末5000字以上研究論文35%。注意：限大三以上，須事先取得老師同意（大綱為113-2）。（使用者 2026-12-03 把這類改成「科技倫理與法律」，沿用原理由）",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "113-2 Z23922001 劉宏恩　https://newdoc.nccu.edu.tw/teaschm/1132/schmPrv.jsp-yy=113&smt=2&num=Z23922&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1164,6 +1314,7 @@ window.COURSE_DATA = {
       {
        "code": "G02",
        "reason": "AI與倫理：第2週隱私與GDPR、第4週EU AI Act、第6–7週AI假訊息與平台架構、第14週全球AI治理，期末論文40%；沒有醫療單元，但能練習判斷科技的倫理與法律問題（使用者 2026-12-03 把這類改成「科技倫理與法律」後放入；理由取自驗證子代理讀大綱的結果）",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "115-1 ZU1042001 陳柏良　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1042&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1175,6 +1326,7 @@ window.COURSE_DATA = {
   {
    "id": "K11",
    "name": "設計研究、用證據回答社會問題",
+   "shortName": null,
    "desc": "能把一個社會問題寫成研究問題，選擇合適的量化或質性方法蒐集證據，並整合不同學科寫出有根據的論證。",
    "tracks": "DA、GG、SS＋微學程、學院選修",
    "rule": "每類都修到指定門數：研究設計與寫作 1 門；量化分析 1 門；質性與田野 1 門；跨學科整合 1 門。同一門課可以同時算兩類（使用者 2026-12-03 決定）",
@@ -1183,12 +1335,14 @@ window.COURSE_DATA = {
    "classes": [
     {
      "name": "研究設計與寫作",
+     "shortName": null,
      "desc": "提出研究問題、設計研究、寫學術論證",
      "need": 1,
      "items": [
       {
        "code": "E06",
        "reason": "整門課圍繞寫一份研究計畫（占80%）：引言20%、理論背景30%、研究方法20%、修訂版10%；第4週建立論證樹、第5–6週找文獻與評估文獻，第12–16週口頭答辯研究計畫（20%），須說明研究問題並為方法辯護。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "115-1 ZU1845001 蔡葵希　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1845&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1196,6 +1350,7 @@ window.COURSE_DATA = {
       {
        "code": "B06",
        "reason": "第2週從研究困惑到研究問題，第3–5週系統性文獻回顧，之後學問卷、半結構訪談、田野觀察；分段完成研究計畫的六個部分（研究困惑、既有答案、研究問題與資料蒐集設計、初稿等，共24%），另有每週方法練習（36%）。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "114-2 ZU1012001 江順楠　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=ZU1012&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1204,12 +1359,14 @@ window.COURSE_DATA = {
     },
     {
      "name": "量化分析",
+     "shortName": null,
      "desc": "用統計或資料分析回答問題",
      "need": 1,
      "items": [
       {
        "code": "G03",
        "reason": "第3–8週學R語言、資料框處理、資料探勘與視覺化，第11週文字探勘與時間序列、第13週GIS、第14週爬蟲；期中考25%、期末專題計畫10%與期末報告35%。偏資料處理與程式，大綱沒寫統計推論（迴歸、檢定）的內容，故信心中。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "114-2 ZU1047001 卞中佩　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=ZU1047&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1217,6 +1374,7 @@ window.COURSE_DATA = {
       {
        "code": "E09",
        "reason": "第2–14週用STATA做簡單與多元迴歸、合併資料、差異中的差異、處理效果、面板資料、工具變數；每週作業與小考共40%、帶回家實證期中考25%、期末實證研究計畫25%，直接訓練用資料回答因果問題。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "115-1 ZU1848001 唐孟祺　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1848&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1224,6 +1382,7 @@ window.COURSE_DATA = {
       {
        "code": "E18",
        "reason": "用R分析WVS、ISSP、PISA等跨國調查：抽樣、遺漏值、測量信效度、加權，第12–15週中介／調節、固定效果、差異中的差異、多層次模型；三次問題集須交程式與結果（30%），自訂跨國實證研究含假設與分析（40%）。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "115-1 ZU1860001 蔡咏諭　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1860&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1231,6 +1390,7 @@ window.COURSE_DATA = {
       {
        "code": "E24",
        "reason": "用Python完成社會資料分析全流程：第6、9、11、13週分析單元（單變量、z檢定、邏輯斯迴歸、迴歸表、預測機率），第15週分群；每週任務30%、四個里程碑40%、期末儀表板或海報與報告30%。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "114-2 ZU1867001 杜福童　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=ZU1867&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1239,12 +1399,14 @@ window.COURSE_DATA = {
     },
     {
      "name": "質性與田野",
+     "shortName": null,
      "desc": "訪談、田野、民族誌等質性研究",
      "need": 1,
      "items": [
       {
        "code": "A01",
        "reason": "第7–8週參與觀察與厚描述（Geertz），第9週須到現場觀察社會情境兩小時並交厚描述構想，期末交900–1200字厚描述報告（25%）；但這是人類學入門課，多數週次讀理論、有三次單元測驗（30%），田野練習份量小。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "114-1 ZU1007001 歐子綺　https://newdoc.nccu.edu.tw/teaschm/1141/schmPrv.jsp-yy=114&smt=1&num=ZU1007&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1252,6 +1414,7 @@ window.COURSE_DATA = {
       {
        "code": "E17",
        "reason": "第3–6週到印尼、菲律賓移工庇護所、小馬尼拉、台北車站做田野走訪，每次要交訪談或政策報告（三次共30%）；之後規劃並執行移工主題高中營隊（35%）。訪談與田野很具體，但後半偏活動執行而非研究分析。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "114-1 ZU1859001 歐子綺　https://newdoc.nccu.edu.tw/teaschm/1141/schmPrv.jsp-yy=114&smt=1&num=ZU1859&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1259,6 +1422,7 @@ window.COURSE_DATA = {
       {
        "code": "G14",
        "reason": "課程目標明列「反思性民族誌技能」；第4週移工服務中心田野、第8週「Homeland in a Pot」移民香草敘事作業（20%）、社會實踐（20%）、期末展覽（35%）；大綱沒寫訪談或田野方法的教學細節，故信心中。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "114-2 ZU1006001 歐子綺　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=ZU1006&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1266,6 +1430,7 @@ window.COURSE_DATA = {
       {
        "code": "A07",
        "reason": "人文地理：期末田野工作報告（書面＋口頭）占30%，指定讀物有《田野敲敲門：現地研究基本功》，有實際田野作業。（驗證時建議新增，Claude 採納）",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "114-2 ZU1023001 陳虹穎　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=ZU1023&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1274,12 +1439,14 @@ window.COURSE_DATA = {
     },
     {
      "name": "跨學科整合",
+     "shortName": null,
      "desc": "整合自然科學和社會科學的觀點",
      "need": 1,
      "items": [
       {
        "code": "E25",
        "reason": "以E. O. Wilson的「融通」為主軸：第5週做自然科學實驗並交實驗報告（10%），第6–7週比較自然與社會科學方法，第8–10週以環境、健康、科技為案例，期中交整合自然與社會科學觀點的研究論文（20%）；第13–14週還有腦科學、生物工程倫理。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "113-1 ZU1869001 郭怡君　https://newdoc.nccu.edu.tw/teaschm/1131/schmPrv.jsp-yy=113&smt=1&num=ZU1869&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1287,6 +1454,7 @@ window.COURSE_DATA = {
       {
        "code": "S05",
        "reason": "從經濟、政治、生態三方面讀環境社會理論：第8週生態經濟學、第12週多物種民族誌與人類世、第14週環境科學的STS；每週備忘錄36%、自製「環境分析師手冊」12%。整合角度是從社會科學看生態，沒有自然科學本身的實作。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "114-2 ZU1864001 江順楠　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=ZU1864&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1298,6 +1466,7 @@ window.COURSE_DATA = {
   {
    "id": "K12",
    "name": "分析科技爭議與數位社會",
+   "shortName": null,
    "desc": "能分析一項科技在社會中引起的爭議，看懂背後的權力和價值衝突，並評估資訊與數位治理的做法。",
    "tracks": "DA、GG、SS＋微學程、學院選修",
    "rule": "每類都修到指定門數：科技與社會理論 1 門；資訊與數位治理 1 門；數位與 AI 素養 1 門。同一門課可以同時算兩類（使用者 2026-12-03 決定）",
@@ -1306,12 +1475,14 @@ window.COURSE_DATA = {
    "classes": [
     {
      "name": "科技與社會理論",
+     "shortName": null,
      "desc": "科學技術與社會（STS）的分析觀點",
      "need": 1,
      "items": [
       {
        "code": "A05",
        "reason": "以社會學看科技與社會：第3週科技系統失效（Vaughan）、第6週監控、第12週技術決定論、第13週科技與政治；但第4–11週多是Weber、Durkheim、Foucault、Marx等一般社會學理論，評量以期末選擇與簡答考試為主（50%），STS分析的練習較少。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "115-1 ZU1037001 楊智元　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1037&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1319,6 +1490,7 @@ window.COURSE_DATA = {
       {
        "code": "G09",
        "reason": "系統介紹STS觀點：第3週技術決定論、第4週技術物的政治性、第5週技術的社會建構、第6週大型技術系統、第10週科學知識社會學、第15週行動者網絡理論，搭配台灣光電與生態案例（第14週）；口頭摘要報告50%、10次課後心得50%，以閱讀討論為主。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "115-1 ZU1041001 楊智元　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1041&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1326,6 +1498,7 @@ window.COURSE_DATA = {
       {
        "code": "G10",
        "reason": "以台灣科技爭議個案做STS分析：六輕、RCA、離岸風電、農漁電共生、高雄氣爆、核能（第3–13週）；第10週ANT工作坊製作能源爭議地圖（20%），兩人一組6000字期末報告（40%），直接練習分析科技爭議中的權力與價值衝突。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "114-2 ZU1044001 楊智元　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=ZU1044&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1334,12 +1507,14 @@ window.COURSE_DATA = {
     },
     {
      "name": "資訊與數位治理",
+     "shortName": null,
      "desc": "資料開放、數位權利、資料治理等議題",
      "need": 1,
      "items": [
       {
        "code": "E40",
        "reason": "第11–14週談隱私、數位威權、監控資本主義、假訊息與言論自由，第10、15週參訪司改會數位法小組、開放文化基金會、台權會；「數位自我防衛工作坊」占25%、兩篇個人陳述共35%。取向偏批判與自我賦權，對治理制度設計著墨較少；只有2學分。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "113-1 ZU1913001 黃寬心　https://newdoc.nccu.edu.tw/teaschm/1131/schmPrv.jsp-yy=113&smt=1&num=ZU1913&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1347,6 +1522,7 @@ window.COURSE_DATA = {
       {
        "code": "E13",
        "reason": "開放資料與開放政府：第2週資訊公開法發展、第3–4週透明與課責、第14週數位資料系統治理、第15週倫理挑戰；作業有開放資料視覺化與敘事（20%）、開放資料應用個案研究（25%）、開放資料應用提案（25%）。資料開放部分很完整，假訊息不在範圍內。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "114-2 ZU1855001 蔡咏諭　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=ZU1855&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1354,6 +1530,7 @@ window.COURSE_DATA = {
       {
        "code": "E02",
        "reason": "科技法律與資料治理：大綱涵蓋個資保護、AI治理、平台責任、政府開放資料、跨境資料流，期中分組報告45%、期末分組報告45%，比E40更貼近治理制度。（驗證時建議新增，Claude 採納）",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "115-1 ZU1841001 彭睿仁　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1841&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1362,12 +1539,14 @@ window.COURSE_DATA = {
     },
     {
      "name": "數位與 AI 素養",
+     "shortName": null,
      "desc": "實際接觸資料和 AI 工具，知道它們能做什麼、不能做什麼",
      "need": 1,
      "items": [
       {
        "code": "E23",
        "reason": "在Google Colab用Python實作：第3週LLM、NLP、電腦視覺工具，第6–7週用NLP評估文本品質並討論人為偏誤，第10–11週用生成式AI與RAG研究理查三世，第12–13週用影像分割分析〈清明上河圖〉；作業30%、研究專題20%、期末發表40%。需先會基本Python。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "114-2 ZU1866001 呂欣澤　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=ZU1866&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1375,6 +1554,7 @@ window.COURSE_DATA = {
       {
        "code": "E24",
        "reason": "從零開始用Python處理真實社會資料（第2–5、8、10、12、14週資料整理、API與爬蟲），每週任務30%與四個里程碑40%；資料面接觸很充分，但AI只有第15週分群，沒有生成式AI或模型限制的討論，所以「AI工具」部分偏弱。",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "114-2 ZU1867001 杜福童　https://newdoc.nccu.edu.tw/teaschm/1142/schmPrv.jsp-yy=114&smt=2&num=ZU1867&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1382,6 +1562,7 @@ window.COURSE_DATA = {
       {
        "code": "A06",
        "reason": "資料科學全流程：第2週蒐集資料、第4週標註資料並算IoU、第6–7週K-means、第10–11週TF-IDF與感知器、第13週評估新聞句子分類模型表現（知道模型能做到哪裡）；幾乎每週作業30%、期末蒐集資料並證明資料品質的專題30%。",
+       "shortReason": null,
        "confidence": "高",
        "syllabus": "115-1 ZU1015001 呂欣澤　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=ZU1015&gop=00&s=1.html",
        "source": "Claude 起草"
@@ -1389,6 +1570,7 @@ window.COURSE_DATA = {
       {
        "code": "M01",
        "reason": "計算思維與人工智慧：有隔週實習課（30%）做AI程式實作，並討論AI的社會影響與倫理，適合沒有程式基礎的學生。（驗證時建議新增，使用者 2026-12-03 同意採納）",
+       "shortReason": null,
        "confidence": "中",
        "syllabus": "115-1 070393011 吳致勳　https://newdoc.nccu.edu.tw/teaschm/1151/schmPrv.jsp-yy=115&smt=1&num=070393&gop=01&s=1.html",
        "source": "Claude 起草"
