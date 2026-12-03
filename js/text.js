@@ -51,6 +51,7 @@
     compHas: "已有「主要」的課",
     draftLabel: "Claude 起草",
     syllabus: "教學大綱",
+    reasonFoundation: "三軌共同基礎（R20）",
     reasonGoalComp: function (name) { return "這門的" + name + "是「主要」（第三層，Claude 起草）"; },
     sideTaken: "我修過的課",
     sideGoal: "Skillset",

@@ -192,7 +192,7 @@
       if (set[c.code]) return;
       if (!found[c.code]) { found[c.code] = { code: c.code, goals: [], reasons: [] }; order.push(c.code); }
       if (found[c.code].goals.indexOf(goalId) < 0) found[c.code].goals.push(goalId);
-      found[c.code].reasons.push(reason);
+      if (found[c.code].reasons.indexOf(reason) < 0) found[c.code].reasons.push(reason);
     }
     var status = goals.map(function (g) {
       var kind = g.charAt(0), key = g.slice(2);
@@ -204,6 +204,10 @@
           data.courses.forEach(function (c) {
             if (c.category === grp && c.tracks.indexOf(key) >= 0) hit(c, g, T.reasonTrack(key, grp, x.need - x.got));
           });
+        });
+        // 必修是三軌共同基礎（R20）：還沒修的必修也標成朝目標，但不算進群A／群B 學分
+        data.courses.forEach(function (c) {
+          if ((c.foundation || []).indexOf(key) >= 0) hit(c, g, T.reasonFoundation);
         });
         return { id: g, done: tr.reached };
       }

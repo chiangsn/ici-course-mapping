@@ -181,13 +181,15 @@ console.log("情境 8：只畫有關的線＋Skillset");
     st1.show[find("人類學")] && st1.show[find("永續發展與都市政治")] && !st1.show[find("全球衛生治理")]);
 
   const p1 = Logic.goalPlan(data, [], ["T:SS"], T);
-  const ssCourses = data.courses.filter((c) => (c.category === "群A" || c.category === "群B") && c.tracks.includes("SS")).map((c) => c.code);
-  check("選 SS、什麼都沒勾：建議 = 全部 SS 群A＋群B（" + ssCourses.length + " 門）", p1.can.length + p1.locked.length === ssCourses.length
+  const ssCourses = data.courses.filter((c) => ((c.category === "群A" || c.category === "群B") && c.tracks.includes("SS"))
+    || (c.foundation || []).includes("SS")).map((c) => c.code);
+  check("選 SS、什麼都沒勾：建議 = 全部 SS 群A＋群B＋6 門必修（" + ssCourses.length + " 門）", p1.can.length + p1.locked.length === ssCourses.length
     && [...p1.can, ...p1.locked].every((x) => ssCourses.includes(x.code)));
   check("選 SS：每門都有理由", p1.can.every((x) => x.reasons.length > 0));
   const picksA = [find("人類學"), find("社會學")];
   const p2 = Logic.goalPlan(data, picksA, ["T:SS"], T);
-  check("選 SS、SS 群A 已 6 學分：只剩 SS 群B 的課", p2.can.every((x) => byCode[x.code].category === "群B"));
+  check("選 SS、SS 群A 已 6 學分：只剩 SS 群B 和必修的課", p2.can.every((x) => ["群B", "必修"].includes(byCode[x.code].category))
+    && !p2.can.some((x) => byCode[x.code].category === "群A"));
   const p3 = Logic.goalPlan(data, [], ["C:預測"], T);
   check("選「預測」：建議 = 預測是「主要」的課（S1 表格 2 門）", p3.can.length + p3.locked.length === 2
     && [...p3.can, ...p3.locked].every((x) => byCode[x.code].comp["預測"] === "主要"));
@@ -202,6 +204,31 @@ console.log("情境 8：只畫有關的線＋Skillset");
   check("選 DA：畫出大數據與社會分析（還不能修）和它缺的統計學（一）", st5.show[find("大數據與社會分析")] && st5.show[find("統計學（一）")]);
   check("選 DA：不畫 SS 的人類學", !st5.show[find("人類學")]);
   check("選 DA：畫出 DA 群A → DA 群B 的線", edges.some((e, i) => e.from === find("資料科學") && e.to === find("國際創新管理") && st5.edge[i] === "suggest"));
+}
+
+// 情境 9：選三軌 Skillset 時，必修（三軌共同基礎）也標成朝目標
+console.log("情境 9：選三軌 Skillset 時必修也亮起來");
+{
+  const edges = Logic.treeEdges(data);
+  const req = data.courses.filter((c) => c.category === "必修").map((c) => c.code);
+  ["T:SS", "T:GG", "T:DA"].forEach((g) => {
+    const plan = Logic.goalPlan(data, [], [g], T);
+    const items = [...plan.can, ...plan.locked];
+    check(g + "：6 門必修都在建議裡", req.every((k) => items.some((x) => x.code === k)));
+    check(g + "：必修的理由是「三軌共同基礎（R20）」", req.every((k) => items.find((x) => x.code === k).reasons.includes("三軌共同基礎（R20）")));
+    const st = Logic.treeState(data, [], Logic.recommend(data, [], T), edges, plan);
+    check(g + "：樹狀圖 6 門必修都畫出來、標成朝目標（綠色或虛線框）",
+      req.every((k) => st.show[k] && ["suggest", "locked"].includes(st.node[k])),
+      req.map((k) => k + "=" + st.node[k]).join(","));
+  });
+  const plan2 = Logic.goalPlan(data, [], ["T:SS", "T:GG"], T);
+  const b02 = plan2.can.find((x) => x.code === find("全球研究導論"));
+  check("選 SS＋GG：必修理由只寫一次", b02 && b02.reasons.filter((r) => r === "三軌共同基礎（R20）").length === 1, b02 && b02.reasons.join(" / "));
+  const ab = Logic.abilities(data, []);
+  check("加了必修建議後，學分計算不變（三軌群A、群B 都是 0）", data.tracks.every((t) => ab.tracks[t]["群A"].got === 0 && ab.tracks[t]["群B"].got === 0));
+  const st3 = Logic.treeState(data, [find("統計學（一）")], Logic.recommend(data, [find("統計學（一）")], T), edges,
+    Logic.goalPlan(data, [find("統計學（一）")], ["T:DA"], T));
+  check("選 DA、勾統計學（一）：統計學（二）從虛線框變綠色", st3.node[find("統計學（二）")] === "suggest");
 }
 
 console.log(`\n結果：${pass} 項通過，${failN} 項失敗`);
