@@ -1,4 +1,4 @@
-"""在 index.html（主頁）和 maps/index.html（參考版：樹狀圖、浮動地圖）的 .js、.css 網址後面加上版本號（?v=時間），
+"""在 index.html（主頁）、maps/index.html（參考版：樹狀圖、浮動地圖）、careers/index.html（職涯頁）的 .js、.css 網址後面加上版本號（?v=時間），
 讓瀏覽器在網站更新後一定抓新檔案，不會用舊的暫存。每次推上 GitHub 前執行一次。
 
 用法（在專案根目錄）：python -I -X utf8 S2_site/tools/stamp_version.py
@@ -10,7 +10,7 @@ from pathlib import Path
 site = Path(__file__).resolve().parents[1]
 v = datetime.now().strftime("%Y%m%d%H%M%S")
 total = 0
-for page in [site / "index.html", site / "maps" / "index.html"]:
+for page in [site / "index.html", site / "maps" / "index.html", site / "careers" / "index.html"]:
     if not page.exists():
         continue
     text = page.read_text(encoding="utf-8")

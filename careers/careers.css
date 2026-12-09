@@ -1,0 +1,42 @@
+/* 職涯頁：沿用 ../style.css，這裡只放職涯頁自己的樣式 */
+.page-links { margin-left: auto; display: flex; gap: 14px; flex-wrap: wrap; }
+.page-links .page-link { margin-left: 0; }
+.cpage { padding: 14px 20px; max-width: 1400px; }
+.ctools { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; margin-bottom: 8px; }
+.view-tabs { margin: 0; min-width: 280px; position: static; }
+.type-filter { display: flex; gap: 6px; }
+.tf { border: 1px solid var(--line); background: var(--card); border-radius: 16px; padding: 4px 12px; cursor: pointer; font-size: 14px; color: var(--muted); }
+.tf.active { border-color: var(--accent); background: var(--accent-bg); color: #135c41; font-weight: 600; }
+#comboPick { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; margin-bottom: 10px; }
+.ab-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0 12px; }
+.ab-pick .mine { color: #135c41; font-size: 12px; font-weight: 600; }
+.pick-actions { display: flex; gap: 16px; margin-top: 4px; }
+.ccards { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.rcard.case { cursor: pointer; }
+.rcard.case:hover { border-color: #b9bdb6; }
+.rcard.case:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rcard.case .ctype { display: inline-block; font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 8px; padding: 0 6px; margin-bottom: 4px; }
+.rcard.case .name { font-weight: 700; font-size: 15px; }
+.rcard.case .sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.combine { font-size: 13px; margin-top: 6px; color: #135c41; }
+.abs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.ab { display: inline-flex; gap: 6px; align-items: center; border: 1.5px solid var(--accent); background: #fff; color: #123d2c; border-radius: 14px; padding: 2px 10px; font-size: 13px; text-decoration: none; }
+.ab .st { font-size: 11.5px; color: var(--muted); }
+.ab.done { background: var(--accent); color: #fff; }
+.ab.done .st { color: #e3f4ec; }
+.ab.weak { border-style: dashed; border-color: #9fbfb1; color: #5f6670; opacity: .8; }
+.ab.picked { box-shadow: 0 0 0 2px #f2c94c; }
+.rcard.case h4 { font-size: 13px; margin: 12px 0 4px; color: var(--muted); }
+.rcard.case ul { margin: 0; padding-left: 18px; font-size: 13.5px; }
+.rcard.case ul.basis li.weak { color: #8a8f96; }
+.rcard.case .src { margin-top: 10px; font-size: 12px; color: var(--muted); }
+.rcard.case .src a { color: var(--accent); }
+.outside { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 4px; }
+.outside ul { padding-left: 18px; font-size: 14px; }
+@media (max-width: 860px) {
+  .cpage { padding: 10px; }
+  .view-tabs { min-width: 0; width: 100%; }
+  .ccards { grid-template-columns: 1fr; }
+  .ab-pick { grid-template-columns: 1fr 1fr; gap: 0 8px; font-size: 14px; }
+  .page-links { margin-left: 0; gap: 10px; font-size: 13px; }
+}

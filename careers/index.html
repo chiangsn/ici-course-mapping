@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICI 課程地圖：能力組合 × 職涯與研究所案例</title>
+<link rel="stylesheet" href="../style.css?v=20261210002123">
+<link rel="stylesheet" href="careers.css?v=20261210002123">
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+    <h1 id="title"></h1>
+    <p class="disclaimer" id="disclaimer"></p>
+    <nav class="page-links">
+      <a class="page-link" href="../index.html">能力卡（主頁）</a>
+      <a class="page-link" href="../maps/index.html">樹狀圖與浮動地圖（參考版）</a>
+    </nav>
+  </div>
+  <p class="draft" id="notice"></p>
+</header>
+
+<main class="cpage">
+  <div class="ctools">
+    <div class="side-tabs view-tabs" role="tablist">
+      <button type="button" class="side-tab active" data-view="cases" id="viewCases"></button>
+      <button type="button" class="side-tab" data-view="combo" id="viewCombo"></button>
+    </div>
+    <div class="type-filter" id="typeFilter" role="group"></div>
+  </div>
+
+  <section id="comboPick" hidden>
+    <p class="note" id="comboIntro"></p>
+    <div class="ab-pick" id="abPick"></div>
+    <div class="pick-actions">
+      <button type="button" class="link-btn" id="pickDone"></button>
+      <button type="button" class="link-btn" id="pickClear"></button>
+    </div>
+  </section>
+
+  <p class="note" id="resultNote"></p>
+  <div class="cards ccards" id="caseCards"></div>
+
+  <section class="outside">
+    <h2 id="outsideTitle"></h2>
+    <p class="note" id="outsideNote"></p>
+    <ul id="outsideList"></ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <p id="footDisclaimer"></p>
+  <p id="privacy"></p>
+  <p id="builtAt"></p>
+</footer>
+
+<script src="../data/courses.js?v=20261210002123"></script>
+<script src="../js/text.js?v=20261210002123"></script>
+<script src="../js/logic.js?v=20261210002123"></script>
+<script src="data/cases.js?v=20261210002123"></script>
+<script src="careers-logic.js?v=20261210002123"></script>
+<script src="careers.js?v=20261210002123"></script>
+</body>
+</html>
