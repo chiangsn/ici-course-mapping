@@ -37,6 +37,15 @@
 .rcard.case .src a { color: var(--accent); }
 .outside { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 4px; }
 .outside ul { padding-left: 18px; font-size: 14px; }
+/* 要求分類標籤（第十四段）：字一定要有；綠色系＝學校能培養（硬實力實心、軟實力空心），橘色＝要時間累積 */
+.rtag { display: inline-block; font-size: 11.5px; font-weight: 600; line-height: 1.5; padding: 0 6px; border-radius: 4px; margin-right: 6px; border: 1.5px solid; white-space: nowrap; vertical-align: 1px; }
+.rtag.hard { background: #1a7f5a; border-color: #1a7f5a; color: #fff; }
+.rtag.soft { background: #e3f4ec; border-color: #1a7f5a; color: #135c41; }
+.rtag.time { background: #fff1e0; border-color: #c05621; color: #9c4310; border-style: dashed; }
+.tag-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 2px; font-size: 12px; color: var(--muted); margin: 0 0 6px; }
+.tag-legend span:last-child { flex-basis: 100%; margin-top: 2px; }
+.rcard.case ul.summary.tagged { list-style: none; padding-left: 0; }
+.rcard.case ul.summary.tagged li { margin-bottom: 4px; padding-left: 0; text-indent: 0; }
 @media (max-width: 860px) {
   .cpage { padding: 10px; }
   .view-tabs { min-width: 0; width: 100%; }

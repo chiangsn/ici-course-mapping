@@ -25,6 +25,8 @@
     weak: "關聯較弱",
     conf: function (x) { return "信心：" + x; },
     summary: "要求摘要（改寫，不是原文）",
+    tagText: { "硬實力": "硬實力", "軟實力": "軟實力", "要時間累積": "要時間累積" },
+    tagLegend: "綠色（硬實力、軟實力）是學校能培養的，現在就能準備；橘色要時間累積，例如年資、工作經驗。分類由 Claude 起草。",
     abilities: "結合的能力（Claude 對應）",
     link: "原始連結（可能已下架）",
     date: function (d) { return "擷取日期：" + d; },
@@ -101,7 +103,12 @@
     if (comboInfo) h += "<div class='combine'>" + esc(CT.combine(comboInfo.matched.length, comboInfo.others.map(abTitle))) + "</div>";
     h += "<div class='abs'>" + c.abilities.map(function (a) { return abChip(a, comboInfo && comboInfo.matched.indexOf(a.id) >= 0); }).join("") + "</div>";
     if (isOpen) {
-      h += "<div class='cbody'><h4>" + CT.summary + "</h4><ul class='summary'>" + c.summary.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>" +
+      // 要求分類（S3 第二段）：職缺每條摘要前面一個標籤；研究所沒有分類，照原樣顯示
+      var tags = c.summaryTags && c.summaryTags.length === c.summary.length ? c.summaryTags : null;
+      h += "<div class='cbody'><h4>" + CT.summary + "</h4>" + (tags ? legend() : "") +
+        "<ul class='summary" + (tags ? " tagged" : "") + "'>" + c.summary.map(function (s, i) {
+          return "<li>" + (tags ? tagHtml(tags[i]) : "") + esc(s) + "</li>";
+        }).join("") + "</ul>" +
         "<h4>" + CT.abilities + "</h4><ul class='basis'>" + c.abilities.map(function (a) {
           return "<li class='" + (a.confidence === "低" ? "weak" : "") + "'><b>" + esc(abTitle(a.id)) + "</b>（" + esc(CT.conf(a.confidence)) +
             (a.confidence === "低" ? "，" + CT.weak : "") + "）：" + esc(a.basis) + "</li>";
@@ -110,6 +117,13 @@
         (c.status ? "　" + esc(CT.status(c.status)) : "") + "　" + CT.claude + "</div></div>";
     }
     return h + "</div>";
+  }
+
+  // 標籤上一定有字（色盲也分得出來）；硬實力、軟實力同一個綠色系（學校能培養），要時間累積是橘色
+  var TAG = { "硬實力": "hard", "軟實力": "soft", "要時間累積": "time" };
+  function tagHtml(t) { return "<span class='rtag " + (TAG[t] || "") + "' data-tag='" + esc(t) + "'>" + esc(CT.tagText[t] || t) + "</span>"; }
+  function legend() {
+    return "<p class='tag-legend'>" + tagHtml("硬實力") + tagHtml("軟實力") + tagHtml("要時間累積") + "<span>" + CT.tagLegend + "</span></p>";
   }
 
   function renderPick() {

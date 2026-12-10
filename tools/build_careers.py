@@ -16,6 +16,7 @@ from collections import Counter
 from pathlib import Path
 
 SHOW_ORG = False  # 機構名稱要不要寫進網站資料檔（D-35：預設不寫，等使用者決定）
+REQ_TAGS = ("硬實力", "軟實力", "要時間累積")  # 要求分類（S3 第二段）只能是這三種
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_JSON = ROOT / "S3_careers" / "職涯案例.json"
@@ -66,10 +67,21 @@ def main():
             fail(f"{cid} 沒有原始連結或擷取日期")
         if c.get("類型") not in ("職缺", "研究所"):
             fail(f"{cid} 的類型看不懂：{c.get('類型')}")
+        # 要求分類（S3 第二段）：職缺和要求摘要逐條對應，值只有三種；研究所是空的。沒有這個欄位就當成空的
+        summary = c.get("要求摘要") or []
+        tags = c.get("要求分類") or []
+        if tags:
+            if len(tags) != len(summary):
+                fail(f"{cid} 的要求分類 {len(tags)} 條，要求摘要 {len(summary)} 條，長度不一樣")
+            for t in tags:
+                if t not in REQ_TAGS:
+                    fail(f"{cid} 的要求分類看不懂：{t}")
+            if c["類型"] == "研究所":
+                fail(f"{cid} 是研究所，要求分類應該是空的")
         out = {
             "id": cid, "type": c["類型"], "name": c.get("名稱"),
             "orgType": c.get("機構類型"), "place": c.get("地點"),
-            "summary": c.get("要求摘要") or [],
+            "summary": summary, "summaryTags": tags,
             "abilities": [{"id": a["編號"], "basis": a.get("依據"), "confidence": a["信心"]} for a in abil],
             "outside": [{"category": x.get("類別"), "detail": x.get("細節")} for x in (c.get("地圖外的要求") or [])],
             "url": c["原始連結"], "date": c["擷取日期"], "source": c.get("來源"), "status": c.get("狀態"),
