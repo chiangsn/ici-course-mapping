@@ -24,9 +24,8 @@
     short: function (n) { return "還差 " + n + " 門"; },
     weak: "關聯較弱",
     conf: function (x) { return "信心：" + x; },
-    summary: "要求摘要（改寫，不是原文）",
+    summary: "重點整理（用我們自己的話寫，完整內容請看原始連結）",
     tagText: { "修課培養": "修課培養", "課外培養": "課外培養", "畢業後累積": "畢業後累積" },
-    tagLegend: "修課培養、課外培養是大學期間能準備的（綠色）；畢業後累積要靠時間（橘色）。點「修課培養」可以回到能力卡。分類由 Claude 起草。",
     tagCourseTitle: "回到主頁的能力卡（② 看能力）",
     abilities: "結合的能力（Claude 對應）",
     link: "原始連結（可能已下架）",
@@ -106,7 +105,7 @@
     if (isOpen) {
       // 要求分類（S3 第二段）：職缺每條摘要前面一個標籤；研究所沒有分類，照原樣顯示
       var tags = c.summaryTags && c.summaryTags.length === c.summary.length ? c.summaryTags : null;
-      h += "<div class='cbody'><h4>" + CT.summary + "</h4>" + (tags ? legend() : "") +
+      h += "<div class='cbody'><h4>" + CT.summary + "</h4>" +
         "<ul class='summary" + (tags ? " tagged" : "") + "'>" + c.summary.map(function (s, i) {
           return "<li>" + (tags ? tagHtml(tags[i]) : "") + esc(s) + "</li>";
         }).join("") + "</ul>" +
@@ -120,17 +119,14 @@
     return h + "</div>";
   }
 
-  // 要求分類標籤（D-36）：標籤上一定有字（色盲也分得出來）。修課培養、課外培養是同一個綠色系的深淺兩色
+  // 要求分類標籤（D-36）：上方不放圖例說明（使用者 2026-12-10 要求移除）。標籤上一定有字（色盲也分得出來）。修課培養、課外培養是同一個綠色系的深淺兩色
   // （大學期間能準備），畢業後累積是橘色。「修課培養」可以點，回到主頁的能力卡（② 看能力）。
   var TAG = { "修課培養": "course", "課外培養": "extra", "畢業後累積": "after" };
-  function tagHtml(t, inLegend) {
+  function tagHtml(t) {
     var label = esc(CT.tagText[t] || t);
-    if (t === "修課培養" && !inLegend)
+    if (t === "修課培養")
       return "<a class='rtag course' data-tag='" + esc(t) + "' href='../index.html#step=2' title='" + CT.tagCourseTitle + "'>" + label + " →</a>";
     return "<span class='rtag " + (TAG[t] || "") + "' data-tag='" + esc(t) + "'>" + label + "</span>";
-  }
-  function legend() {
-    return "<p class='tag-legend'>" + tagHtml("修課培養", true) + tagHtml("課外培養", true) + tagHtml("畢業後累積", true) + "<span>" + CT.tagLegend + "</span></p>";
   }
 
   function renderPick() {

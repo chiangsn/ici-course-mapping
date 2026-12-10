@@ -58,13 +58,14 @@ for c in pick:
         check(c["編號"] + "：每個「修課培養」標籤都可以點，回主頁能力卡（../index.html#step=2）",
               len(links) == c["要求分類"].count("修課培養") and all(h == "../index.html#step=2" for h in links), str(links))
         check(c["編號"] + "：其他兩類不是連結", not re.search(r'<a class="rtag (extra|after)', ul.group(1) if ul else ""))
-        check(c["編號"] + "：上方有圖例和「分類由 Claude 起草」", 'class="tag-legend"' in block and "分類由 Claude 起草" in block)
+        check(c["編號"] + "：上方沒有圖例說明（使用者 2026-12-10 要求移除）", "tag-legend" not in block and "分類由 Claude 起草" not in block)
     else:
         check(c["編號"] + "（研究所）：沒有標籤、沒有圖例", not tags and "rtag" not in block and "tag-legend" not in block)
 
-# D-36：標籤和圖例只用三個詞，不用「硬實力」「軟實力」，也不用「練」字（案例內容本身是 S3 的資料，不在這項檢查裡）
-ui = " ".join(re.findall(r'<p class="tag-legend">.*?</p>', dom, re.S) + re.findall(r'<(?:span|a) class="rtag[^>]*>[^<]*<', dom))
-check("標籤和圖例只用「修課培養」「課外培養」「畢業後累積」，沒有「硬實力」「軟實力」「練」（D-36）",
+# D-36：標籤只用三個詞，不用「硬實力」「軟實力」，也不用「練」字（案例內容本身是 S3 的資料，不在這項檢查裡）
+ui = " ".join(re.findall(r'<(?:span|a) class="rtag[^>]*>[^<]*<', dom))
+check("標籤只用「修課培養」「課外培養」「畢業後累積」，沒有「硬實力」「軟實力」「練」（D-36）",
       bool(ui) and not re.search("硬實力|軟實力|練", ui) and set(re.findall(r'data-tag="([^"]+)"', ui)) <= {"修課培養", "課外培養", "畢業後累積"})
+check("重點整理的標題換成新版（第五段第 2 件）", "重點整理（用我們自己的話寫，完整內容請看原始連結）" in dom and "要求摘要（改寫，不是原文）" not in dom)
 print("結果：" + ("全部通過" if ok else "有失敗"))
 sys.exit(0 if ok else 1)
