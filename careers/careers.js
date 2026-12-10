@@ -6,6 +6,8 @@
     title: "能力組合 × 職涯與研究所案例",
     notice: "這些是 2026 年 12 月看到的真實職缺和研究所案例，用來說明能力怎麼組合；不代表修完這些課就能得到這份工作。職場要求會變，請自己持續累積、關注。",
     viewCases: "從案例看",
+    expand: "展開 ▾",
+    collapse: "收合 ▴",
     viewCombo: "從能力組合看",
     types: [["all", "全部"], ["職缺", "職缺"], ["研究所", "研究所"]],
     comboIntro: "勾幾項能力（你已經有的或想培養的），下面列出結合這些能力的案例，重疊越多越前面。",
@@ -90,20 +92,22 @@
 
   function card(c, comboInfo) {
     var isOpen = open[c.id];
-    var h = "<div class='rcard case" + (isOpen ? " open" : "") + "' data-case='" + c.id + "' role='button' tabindex='0' aria-expanded='" + (isOpen ? "true" : "false") + "'>" +
+    // 只有右上角的按鈕和標題區負責展開／收合；展開後的內容可以自由選字、複製（第十二段）
+    var h = "<div class='rcard case" + (isOpen ? " open" : "") + "' data-case='" + c.id + "'>" +
+      "<button type='button' class='card-toggle' data-toggle-case='" + c.id + "' aria-expanded='" + (isOpen ? "true" : "false") + "'>" + (isOpen ? CT.collapse : CT.expand) + "</button>" +
       "<div class='ctype'>" + esc(c.type) + "</div>" +
       "<div class='name'>" + esc(c.name) + "</div>" +
       "<div class='sub'>" + esc(CL.subtitle(c)) + "</div>";
     if (comboInfo) h += "<div class='combine'>" + esc(CT.combine(comboInfo.matched.length, comboInfo.others.map(abTitle))) + "</div>";
     h += "<div class='abs'>" + c.abilities.map(function (a) { return abChip(a, comboInfo && comboInfo.matched.indexOf(a.id) >= 0); }).join("") + "</div>";
     if (isOpen) {
-      h += "<h4>" + CT.summary + "</h4><ul class='summary'>" + c.summary.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>" +
+      h += "<div class='cbody'><h4>" + CT.summary + "</h4><ul class='summary'>" + c.summary.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>" +
         "<h4>" + CT.abilities + "</h4><ul class='basis'>" + c.abilities.map(function (a) {
           return "<li class='" + (a.confidence === "低" ? "weak" : "") + "'><b>" + esc(abTitle(a.id)) + "</b>（" + esc(CT.conf(a.confidence)) +
             (a.confidence === "低" ? "，" + CT.weak : "") + "）：" + esc(a.basis) + "</li>";
         }).join("") + "</ul>" +
         "<div class='src'><a href='" + esc(c.url) + "' target='_blank' rel='noopener'>" + CT.link + "</a>　" + esc(CT.date(c.date)) +
-        (c.status ? "　" + esc(CT.status(c.status)) : "") + "　" + CT.claude + "</div>";
+        (c.status ? "　" + esc(CT.status(c.status)) : "") + "　" + CT.claude + "</div></div>";
     }
     return h + "</div>";
   }
@@ -160,13 +164,21 @@
     if (v) { view = v.getAttribute("data-view"); render(); return; }
     var f = t.closest(".tf");
     if (f) { type = f.getAttribute("data-type"); render(); return; }
+    var b = t.closest("[data-toggle-case]");
+    if (b) { toggleCase(b.getAttribute("data-toggle-case")); return; }
     var c = t.closest("[data-case]");
-    if (c) { var id = c.getAttribute("data-case"); open[id] = !open[id]; render(); var again = document.querySelector("[data-case='" + id + "']"); if (again) again.focus({ preventScroll: true }); }
+    // 點卡片的標題區也可以展開／收合；但點在展開後的內容裡、或正在選字時不動（才能複製文字）
+    if (c && !t.closest(".cbody") && !hasSelection()) toggleCase(c.getAttribute("data-case"));
   });
-  document.addEventListener("keydown", function (e) {
-    var c = e.target.getAttribute && e.target.getAttribute("data-case");
-    if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); open[c] = !open[c]; render(); }
-  });
+  function hasSelection() {
+    var sel = window.getSelection && window.getSelection();
+    return !!(sel && !sel.isCollapsed && String(sel).trim());
+  }
+  function toggleCase(id) {
+    open[id] = !open[id]; render();
+    var again = document.querySelector("[data-toggle-case='" + id + "']");
+    if (again) again.focus({ preventScroll: true });
+  }
   $("pickDone").addEventListener("click", function () {
     picked = recipeIds.filter(function (id) { return status[id] && status[id].done; });
     save(); render();

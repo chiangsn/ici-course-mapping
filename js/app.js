@@ -137,7 +137,9 @@
     var recipe = card.kind === "recipe";
     var color = COLOR[card.code];
     var h = "<div class='rcard" + (card.done ? " done" : "") + (goalCard ? " goal" : "") + (expanded ? " open" : "") +
-      "' data-card='" + card.id + "'" + (goalCard ? "" : " data-toggle='1' role='button' tabindex='0' aria-expanded='" + (expanded ? "true" : "false") + "'") + ">" +
+      "' data-card='" + card.id + "'" + (goalCard ? "" : " data-toggle='1'") + ">" +
+      // 只有右上角的按鈕和卡片標題區負責展開／收合；展開後的內容可以選字、複製（第十二段）
+      (goalCard ? "" : "<button type='button' class='card-toggle' data-toggle-card='" + card.id + "' aria-expanded='" + (expanded ? "true" : "false") + "'>" + (expanded ? T.collapse : T.expand) + "</button>") +
       "<div class='head'><div class='name'" + (color ? " style='color:" + color + "'" : "") + ">" + esc(card.title) + "</div>" +
       "<div class='dots'>" + card.classes.map(function (cl) { return dot(cl.done); }).join("") + "</div></div>";
     if (!expanded) {
@@ -150,7 +152,8 @@
       }
       return h + "</div>";
     }
-    // 展開：一句話說明、原本的長名稱、每一類
+    // 展開：一句話說明、原本的長名稱、每一類（包在 .cbody 裡，點這裡不會收合）
+    h += "<div class='cbody'>";
     if (recipe && card.title !== card.name) h += "<div class='fullname'>" + esc(card.code + " " + card.name) + "</div>";
     if (card.desc) h += "<div class='desc'>" + esc(card.desc) + "</div>";
     h += "<div class='next'>" + statusText(card) + "</div>";
@@ -163,7 +166,7 @@
       h += "</div>";
     });
     if (card.foundation && card.foundation.total) h += "<div class='foundation'>" + esc(T.foundationLine(card.foundation.taken.length, card.foundation.total)) + "</div>";
-    return h + "</div>";
+    return h + "</div></div>";
   }
   function goalLabel(id) { var g = GOALS.filter(function (x) { return x.id === id; })[0]; return g ? g.label : id; }
 
@@ -206,21 +209,24 @@
   $("detailBack").addEventListener("click", closeDetail);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDetail(); });
   // 任何地方點課（卡片上的課、側欄的 i、面板裡同配方的課）都打開詳細面板；點卡片其他地方＝展開／收合
-  function toggleCard(el) {
-    var id = el.getAttribute("data-card");
+  function toggleCard(id) {
     openCards[id] = !openCards[id];
     render();
-    var again = document.querySelector("[data-card='" + id + "'][data-toggle]");
+    var again = document.querySelector("[data-toggle-card='" + id + "']");
     if (again) again.focus({ preventScroll: true });
+  }
+  function hasSelection() {
+    var sel = window.getSelection && window.getSelection();
+    return !!(sel && !sel.isCollapsed && String(sel).trim());
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest(".chip[data-code], .info-btn[data-code]");
     if (b) { e.preventDefault(); openDetail(b.getAttribute("data-code")); return; }
+    var tb = e.target.closest && e.target.closest("[data-toggle-card]");
+    if (tb) { toggleCard(tb.getAttribute("data-toggle-card")); return; }
     var c = e.target.closest && e.target.closest("[data-toggle]");
-    if (c) toggleCard(c);
-  });
-  document.addEventListener("keydown", function (e) {
-    if ((e.key === "Enter" || e.key === " ") && e.target.getAttribute && e.target.getAttribute("data-toggle")) { e.preventDefault(); toggleCard(e.target); }
+    // 點卡片標題區也可以展開／收合；點在展開後的內容裡、或正在選字時不動（才能複製文字）
+    if (c && !e.target.closest(".cbody") && !hasSelection()) toggleCard(c.getAttribute("data-card"));
   });
   $("trialBtn").addEventListener("click", function () {
     var t = $("trialText"); t.hidden = !t.hidden; this.setAttribute("aria-expanded", t.hidden ? "false" : "true");

@@ -41,6 +41,8 @@
     shortCredits: function (n) { return "再修 " + n + " 學分就完成"; },
     nextCourses: function (n) { return "再修 " + n + " 門就完成："; },
     nextCredits: function (n) { return "再修 " + n + " 學分就完成："; },
+    expand: "展開 ▾",
+    collapse: "收合 ▴",
     dotDone: "這類完成",
     dotTodo: "這類還沒完成",
     needCourses: function (n) { return "修 " + n + " 門"; },
