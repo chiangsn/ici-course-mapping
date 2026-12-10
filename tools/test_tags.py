@@ -1,4 +1,4 @@
-"""檢查職涯頁的「要求分類」標籤：隨便挑 2 個職缺，網頁上每條摘要的標籤和 S3 的 json 一致；研究所卡沒有標籤。
+"""檢查職涯頁的「要求分類」標籤（修課培養／課外培養／畢業後累積，D-36）：隨便挑 2 個職缺，網頁上每條摘要的標籤和 S3 的 json 一致；研究所卡沒有標籤。
 用無頭 Chrome 打開職涯頁（把要檢查的卡展開），讀出網頁上的標籤來比。
 用法（在專案根目錄）：python -I -X utf8 S2_site/tools/test_tags.py
 需要本機有 Google Chrome（Windows 預設路徑）。
@@ -48,15 +48,23 @@ for c in pick:
     ul = re.search(r'<ul class="summary[^"]*">(.*?)</ul>', block, re.S)
     items = re.findall(r"<li>(.*?)</li>", ul.group(1), re.S) if ul else []
     tags = [html.unescape(t) for li in items for t in re.findall(r'data-tag="([^"]*)"', li)]
-    texts = [html.unescape(re.sub(r"<[^>]+>", "", re.sub(r'<span class="rtag[^>]*>.*?</span>', "", li))).strip() for li in items]
+    texts = [html.unescape(re.sub(r"<[^>]+>", "", re.sub(r'<(span|a) class="rtag[^>]*>.*?</\1>', "", li))).strip() for li in items]
     check(c["編號"] + "：摘要條數和 json 一樣（" + str(len(c["要求摘要"])) + " 條）", texts == c["要求摘要"], str(texts))
     if c["類型"] == "職缺":
         check(c["編號"] + "：每條的標籤和 json 一致（" + "、".join(c["要求分類"]) + "）", tags == c["要求分類"], str(tags))
-        labels = [html.unescape(x) for x in re.findall(r'<span class="rtag[^"]*" data-tag="[^"]*">([^<]+)</span>', ul.group(1))] if ul else []
+        labels = [html.unescape(x) for x in re.findall(r'<(?:span|a) class="rtag[^"]*" data-tag="[^"]*"[^>]*>([^<]+)</(?:span|a)>', ul.group(1))] if ul else []
         check(c["編號"] + "：標籤上有字（不是只靠顏色）", len(labels) == len(items) and all(labels))
+        links = re.findall(r'<a class="rtag course" data-tag="修課培養" href="([^"]+)"', ul.group(1)) if ul else []
+        check(c["編號"] + "：每個「修課培養」標籤都可以點，回主頁能力卡（../index.html#step=2）",
+              len(links) == c["要求分類"].count("修課培養") and all(h == "../index.html#step=2" for h in links), str(links))
+        check(c["編號"] + "：其他兩類不是連結", not re.search(r'<a class="rtag (extra|after)', ul.group(1) if ul else ""))
         check(c["編號"] + "：上方有圖例和「分類由 Claude 起草」", 'class="tag-legend"' in block and "分類由 Claude 起草" in block)
     else:
         check(c["編號"] + "（研究所）：沒有標籤、沒有圖例", not tags and "rtag" not in block and "tag-legend" not in block)
 
+# D-36：標籤和圖例只用三個詞，不用「硬實力」「軟實力」，也不用「練」字（案例內容本身是 S3 的資料，不在這項檢查裡）
+ui = " ".join(re.findall(r'<p class="tag-legend">.*?</p>', dom, re.S) + re.findall(r'<(?:span|a) class="rtag[^>]*>[^<]*<', dom))
+check("標籤和圖例只用「修課培養」「課外培養」「畢業後累積」，沒有「硬實力」「軟實力」「練」（D-36）",
+      bool(ui) and not re.search("硬實力|軟實力|練", ui) and set(re.findall(r'data-tag="([^"]+)"', ui)) <= {"修課培養", "課外培養", "畢業後累積"})
 print("結果：" + ("全部通過" if ok else "有失敗"))
 sys.exit(0 if ok else 1)

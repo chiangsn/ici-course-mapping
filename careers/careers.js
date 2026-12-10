@@ -25,8 +25,9 @@
     weak: "關聯較弱",
     conf: function (x) { return "信心：" + x; },
     summary: "要求摘要（改寫，不是原文）",
-    tagText: { "硬實力": "硬實力", "軟實力": "軟實力", "要時間累積": "要時間累積" },
-    tagLegend: "綠色（硬實力、軟實力）是學校能培養的，現在就能準備；橘色要時間累積，例如年資、工作經驗。分類由 Claude 起草。",
+    tagText: { "修課培養": "修課培養", "課外培養": "課外培養", "畢業後累積": "畢業後累積" },
+    tagLegend: "修課培養、課外培養是大學期間能準備的（綠色）；畢業後累積要靠時間（橘色）。點「修課培養」可以回到能力卡。分類由 Claude 起草。",
+    tagCourseTitle: "回到主頁的能力卡（② 看能力）",
     abilities: "結合的能力（Claude 對應）",
     link: "原始連結（可能已下架）",
     date: function (d) { return "擷取日期：" + d; },
@@ -119,11 +120,17 @@
     return h + "</div>";
   }
 
-  // 標籤上一定有字（色盲也分得出來）；硬實力、軟實力同一個綠色系（學校能培養），要時間累積是橘色
-  var TAG = { "硬實力": "hard", "軟實力": "soft", "要時間累積": "time" };
-  function tagHtml(t) { return "<span class='rtag " + (TAG[t] || "") + "' data-tag='" + esc(t) + "'>" + esc(CT.tagText[t] || t) + "</span>"; }
+  // 要求分類標籤（D-36）：標籤上一定有字（色盲也分得出來）。修課培養、課外培養是同一個綠色系的深淺兩色
+  // （大學期間能準備），畢業後累積是橘色。「修課培養」可以點，回到主頁的能力卡（② 看能力）。
+  var TAG = { "修課培養": "course", "課外培養": "extra", "畢業後累積": "after" };
+  function tagHtml(t, inLegend) {
+    var label = esc(CT.tagText[t] || t);
+    if (t === "修課培養" && !inLegend)
+      return "<a class='rtag course' data-tag='" + esc(t) + "' href='../index.html#step=2' title='" + CT.tagCourseTitle + "'>" + label + " →</a>";
+    return "<span class='rtag " + (TAG[t] || "") + "' data-tag='" + esc(t) + "'>" + label + "</span>";
+  }
   function legend() {
-    return "<p class='tag-legend'>" + tagHtml("硬實力") + tagHtml("軟實力") + tagHtml("要時間累積") + "<span>" + CT.tagLegend + "</span></p>";
+    return "<p class='tag-legend'>" + tagHtml("修課培養", true) + tagHtml("課外培養", true) + tagHtml("畢業後累積", true) + "<span>" + CT.tagLegend + "</span></p>";
   }
 
   function renderPick() {

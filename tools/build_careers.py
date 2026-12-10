@@ -16,7 +16,7 @@ from collections import Counter
 from pathlib import Path
 
 SHOW_ORG = False  # 機構名稱要不要寫進網站資料檔（D-35：預設不寫，等使用者決定）
-REQ_TAGS = ("硬實力", "軟實力", "要時間累積")  # 要求分類（S3 第二段）只能是這三種
+REQ_TAGS = ("修課培養", "課外培養", "畢業後累積")  # 要求分類（S3 第二段，D-36）只能是這三種
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_JSON = ROOT / "S3_careers" / "職涯案例.json"
