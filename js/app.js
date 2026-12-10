@@ -231,7 +231,6 @@
   $("trialBtn").addEventListener("click", function () {
     var t = $("trialText"); t.hidden = !t.hidden; this.setAttribute("aria-expanded", t.hidden ? "false" : "true");
   });
-  $("steps").innerHTML = T.steps.map(function (x, i) { return "<li><b>" + "①②③"[i] + "</b> " + esc(x) + "</li>"; }).join("");
 
   // ---- 重畫 ----
   function render() {
@@ -272,6 +271,7 @@
   buildChecklist();
   buildGoals();
   render();
+  Flow.mount($("flow"), "main"); // 「怎麼運作」小圖＋步驟列（js/flow.js）
   if (/side=goal/.test(hash)) setSide("goal");
   var oc = /course=(\w+)/.exec(hash);
   if (oc && byCode[oc[1]]) openDetail(oc[1]);

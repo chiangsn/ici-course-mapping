@@ -25,7 +25,6 @@
     goalGroupRecipe: "能力（試行版）",
     goalGroupOfficial: "學院正式規定",
 
-    steps: ["勾你修過的課", "看哪些能力快完成", "點課看它跟哪些課有關"],
     recipeTitle: "能力",
     recipeBadge: "試行版",
     recipeBadgeFull: "這些能力是 Claude 讀各課教學大綱起草的，不是學院官方能力，還在審查中。每項能力由幾類課組成，每類修到指定門數就算完成；同一門課可以同時算同一項能力的兩類。點卡片可以展開。",

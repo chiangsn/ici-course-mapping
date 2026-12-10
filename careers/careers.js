@@ -186,4 +186,5 @@
   $("pickClear").addEventListener("click", function () { picked = []; save(); render(); });
 
   render();
+  Flow.mount($("flow"), "careers"); // 「怎麼運作」小圖＋步驟列（../js/flow.js）
 })();

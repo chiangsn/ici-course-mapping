@@ -111,8 +111,6 @@ h2 { font-size: 17px; margin: 26px 0 4px; }
 }
 
 /* ---- 第九段：精簡文字 ---- */
-.steps { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 12px 20px 0; padding: 10px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; font-size: 15px; }
-.steps b { color: var(--accent); }
 .trial { border: none; cursor: pointer; }
 .trial-text { background: var(--warn-bg); color: var(--warn-ink); border-radius: 8px; padding: 6px 10px; }
 .rcard[data-toggle] { cursor: pointer; position: relative; padding-right: 76px; }
@@ -137,7 +135,6 @@ h2 { font-size: 17px; margin: 26px 0 4px; }
 .cand { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 4px 0 4px 17px; border-bottom: none; }
 .cand .why { font-size: 12.5px; color: #3d434a; }
 @media (max-width: 860px) {
-  .steps { margin: 8px 10px 0; padding: 8px 10px; font-size: 14px; gap: 2px 14px; }
   .side { max-height: 34vh; }
   .top .draft { font-size: 13px; padding: 4px 8px; }
 }
@@ -145,3 +142,31 @@ h2 { font-size: 17px; margin: 26px 0 4px; }
 .page-links { margin-left: auto; display: flex; gap: 14px; flex-wrap: wrap; }
 .page-links .page-link { margin-left: 0; }
 @media (max-width: 860px) { .page-links { margin-left: 0; gap: 10px; font-size: 13px; } }
+
+/* ---- 第十三段：「怎麼運作」小圖＋步驟列（js/flow.js） ---- */
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px 16px; margin: 12px 20px 0; padding: 10px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+.flow-steps { list-style: none; display: flex; align-items: stretch; gap: 6px; margin: 0; padding: 0; flex: 1 1 600px; }
+.flow-step { flex: 1; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; background: #fafaf8; min-width: 0; }
+.flow-step.current { border: 2px solid var(--accent); background: var(--accent-bg); }
+.flow-step a { color: var(--ink); text-decoration: none; font-weight: 700; font-size: 15px; }
+.flow-step a:hover .fs-label { text-decoration: underline; }
+.fs-n { color: var(--accent); }
+.fs-here { font-size: 11px; font-weight: 600; color: #135c41; background: #fff; border: 1px solid #9fd5bd; border-radius: 8px; padding: 0 6px; vertical-align: 2px; }
+.fs-line { font-size: 14px; margin-top: 2px; }
+.fs-desc { font-size: 12.5px; color: var(--muted); }
+.flow-arrow { align-self: center; color: var(--accent); font-weight: 700; font-size: 18px; }
+.flow-side { display: flex; flex-direction: column; justify-content: center; align-items: flex-end; gap: 4px; }
+.flow-toggle { border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 2px 10px; font-size: 12.5px; color: var(--muted); cursor: pointer; }
+.flow-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.flow-ref { font-size: 12.5px; color: var(--muted); }
+.flow.collapsed { padding: 6px 12px; }
+.flow.collapsed .flow-step { padding: 3px 10px; }
+.flow.collapsed .flow-side { flex-direction: row; align-items: center; gap: 12px; }
+@media (max-width: 860px) {
+  .flow { margin: 8px 10px 0; padding: 8px 10px; }
+  .flow-steps { flex-direction: column; flex-basis: 100%; gap: 2px; }
+  .flow-arrow { transform: rotate(90deg); align-self: flex-start; margin-left: 14px; font-size: 14px; line-height: 1; }
+  .flow-side { flex-direction: row; align-items: center; justify-content: space-between; width: 100%; }
+  .flow.collapsed .flow-steps { flex-direction: row; flex-wrap: wrap; }
+  .flow.collapsed .flow-arrow { transform: none; align-self: center; margin-left: 0; }
+}
