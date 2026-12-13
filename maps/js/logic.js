@@ -1,5 +1,7 @@
 // 計算能力地圖和推薦。純計算，不碰畫面，瀏覽器和測試（node）都用這一份。
 (function (root) {
+  // 顯示用的課名：英文模式有英文課名就用（js/i18n.js），沒有就中文；node 測試裡一律中文
+  function nm(c) { return root.I18N ? root.I18N.pick(c.name, c.nameEn) : c.name; }
   function byCode(data) {
     var m = {};
     data.courses.forEach(function (c) { m[c.code] = c; });
@@ -89,13 +91,13 @@
     taken.forEach(function (k) { set[k] = true; });
     var ab = abilities(data, taken);
     var progName = {};
-    data.programs.forEach(function (p) { progName[p.id] = p.name; });
+    data.programs.forEach(function (p) { progName[p.id] = (T.progName && T.progName[p.id]) || p.name; });
     var can = [], locked = [], other = [];
     data.courses.forEach(function (c, idx) {
       if (set[c.code]) return;
       var missing = c.prereqs.filter(function (p) { return !set[p]; });
       if (missing.length) {
-        locked.push({ code: c.code, missing: missing, missingNames: missing.map(function (p) { return map[p].name; }) });
+        locked.push({ code: c.code, missing: missing, missingNames: missing.map(function (p) { return nm(map[p]); }) });
         return;
       }
       var gaps = gapsFilled(data, ab, c);
@@ -105,7 +107,7 @@
         if (g.kind === "program") return T.reasonProgram(progName[g.program], g.part, g.short);
         return T.reasonComp(g.comp);
       });
-      if (c.prereqs.length) reasons.push(T.reasonPrereq(c.prereqs.map(function (p) { return map[p].name; })));
+      if (c.prereqs.length) reasons.push(T.reasonPrereq(c.prereqs.map(function (p) { return nm(map[p]); })));
       can.push({ code: c.code, gaps: gaps, reasons: reasons, idx: idx });
     });
     // 排序（Claude 預設）：先比第一、二層缺口數，再比第三層缺口數，最後照課程表順序
@@ -186,7 +188,7 @@
     taken.forEach(function (k) { set[k] = true; });
     var ab = abilities(data, taken);
     var progName = {};
-    data.programs.forEach(function (p) { progName[p.id] = p.name; });
+    data.programs.forEach(function (p) { progName[p.id] = (T.progName && T.progName[p.id]) || p.name; });
     var found = {}, order = [];
     function hit(c, goalId, reason) {
       if (set[c.code]) return;
@@ -235,10 +237,10 @@
       var item = found[code], c = map[code];
       var missing = c.prereqs.filter(function (p) { return !set[p]; });
       if (missing.length) {
-        item.missingNames = missing.map(function (p) { return map[p].name; });
+        item.missingNames = missing.map(function (p) { return nm(map[p]); });
         locked.push(item);
       } else {
-        if (c.prereqs.length) item.reasons.push(T.reasonPrereq(c.prereqs.map(function (p) { return map[p].name; })));
+        if (c.prereqs.length) item.reasons.push(T.reasonPrereq(c.prereqs.map(function (p) { return nm(map[p]); })));
         item.idx = data.courses.indexOf(c);
         can.push(item);
       }

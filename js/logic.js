@@ -66,7 +66,7 @@
   function candidate(map, set, code, reason, extra) {
     var c = map[code];
     var missing = c.prereqs.filter(function (p) { return !set[p]; });
-    var x = { code: code, reason: reason, state: missing.length ? "locked" : "can",
+    var x = { code: code, reason: reason, state: missing.length ? "locked" : "can", missing: missing,
               missingNames: missing.map(function (p) { return map[p].name; }) };
     for (var k in (extra || {})) x[k] = extra[k];
     return x;
@@ -97,16 +97,19 @@
       var classes = r.classes.map(function (cl) {
         var got = cl.items.filter(function (it) { return set[it.code]; });
         var cands = cl.items.filter(function (it) { return !set[it.code]; }).map(function (it) {
-          return candidate(map, set, it.code, it.reason, { shortReason: it.shortReason || null, confidence: it.confidence, syllabus: it.syllabus });
+          return candidate(map, set, it.code, it.reason, { shortReason: it.shortReason || null, shortReasonEn: it.shortReasonEn || null,
+                                                          reasonEn: it.reasonEn || null, confidence: it.confidence, syllabus: it.syllabus });
         });
         // 類別短名（S1 第三段）有就用，沒有就用原本的類別名稱
-        return { name: cl.name, title: cl.shortName || cl.name, desc: cl.desc, need: cl.need, unit: "門", got: got.length,
+        return { name: cl.name, title: cl.shortName || cl.name, titleEn: cl.shortNameEn || cl.nameEn || null, desc: cl.desc, need: cl.need, unit: "門", got: got.length,
                  done: got.length >= cl.need, short: Math.max(0, cl.need - got.length),
                  taken: got.map(function (it) { return it.code; }), takenItems: got, candidates: cands, items: cl.items };
       });
       var short = classes.reduce(function (a, c) { return a + c.short; }, 0);
       // 短名稱（S1 第三段）有就當卡片標題，沒有就用原本的能力名稱
+      // 英文欄（第八段第 2 部分接上 S1 的英文資料；還沒有就是 null，畫面退回中文）
       return { id: "K:" + r.id, code: r.id, kind: "recipe", name: r.name, title: r.shortName || r.name, desc: r.desc, tracks: r.tracks,
+               nameEn: r.nameEn || null, titleEn: r.shortNameEn || r.nameEn || null, descEn: r.descEn || null,
                classes: classes, short: short, done: short === 0, idx: idx, next: nextCourses(classes) };
     });
     // 排序（Claude 預設）：還差越少越前面（已完成的最前），一樣就照編號
@@ -125,7 +128,7 @@
       var classes = ["群A", "群B"].map(function (grp) {
         var g = tr[grp];
         var cands = data.courses.filter(function (c) { return c.category === grp && c.tracks.indexOf(t) >= 0 && !set[c.code]; })
-          .map(function (c) { return candidate(map, set, c.code, T.reasonTrack(t, grp, Math.max(0, g.need - g.got))); });
+          .map(function (c) { return candidate(map, set, c.code, T.reasonTrack(t, T.show ? T.show("cat", grp) : grp, Math.max(0, g.need - g.got))); });
         return { name: grp, title: grp, need: g.need, unit: "學分", got: g.got, done: g.got >= g.need, short: Math.max(0, g.need - g.got),
                  taken: g.courses.slice(), candidates: cands };
       });
@@ -138,7 +141,7 @@
       var classes = pr.order.map(function (part) {
         var g = pr.parts[part];
         var cands = data.courses.filter(function (c) { return c.programs[p.id] === part && !set[c.code]; })
-          .map(function (c) { return candidate(map, set, c.code, T.reasonProgram(p.name, part, Math.max(0, g.need - g.got))); });
+          .map(function (c) { return candidate(map, set, c.code, T.reasonProgram((T.progName && T.progName[p.id]) || p.name, T.show ? T.show("part", part) : part, Math.max(0, g.need - g.got))); });
         return { name: part, title: part, need: g.need, unit: "學分", got: g.got, done: g.got >= g.need, short: Math.max(0, g.need - g.got),
                  taken: g.courses.slice(), candidates: cands };
       });
@@ -172,10 +175,11 @@
     (data.recipes || []).forEach(function (r) {
       var hits = [];
       r.classes.forEach(function (cl) {
-        cl.items.forEach(function (it) { if (it.code === code) hits.push({ className: cl.shortName || cl.name, classFull: cl.name, reason: it.reason, shortReason: it.shortReason || null, confidence: it.confidence, syllabus: it.syllabus }); });
+        cl.items.forEach(function (it) { if (it.code === code) hits.push({ className: cl.shortName || cl.name, classNameEn: cl.shortNameEn || cl.nameEn || null, classFull: cl.name,
+          reason: it.reason, reasonEn: it.reasonEn || null, shortReason: it.shortReason || null, confidence: it.confidence, syllabus: it.syllabus }); });
       });
       if (!hits.length) return;
-      inRecipes.push({ id: r.id, name: r.name, title: r.shortName || r.name, hits: hits });
+      inRecipes.push({ id: r.id, name: r.name, title: r.shortName || r.name, nameEn: r.nameEn || null, titleEn: r.shortNameEn || r.nameEn || null, hits: hits });
       r.classes.forEach(function (cl) {
         cl.items.forEach(function (it) {
           if (it.code === code) return;

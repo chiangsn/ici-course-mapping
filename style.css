@@ -170,3 +170,10 @@ h2 { font-size: 17px; margin: 26px 0 4px; }
   .flow.collapsed .flow-steps { flex-direction: row; flex-wrap: wrap; }
   .flow.collapsed .flow-arrow { transform: none; align-self: center; margin-left: 0; }
 }
+
+/* ---- 第十七段：中文／English 切換 ---- */
+.lang-toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-left: auto; flex: none; }
+.lang-toggle button { border: none; background: #fff; padding: 3px 11px; font-size: 13px; color: var(--muted); cursor: pointer; }
+.lang-toggle button.on { background: var(--accent); color: #fff; font-weight: 600; }
+.lang-credit { font-size: 12px; }
+@media (max-width: 860px) { .lang-toggle { margin-left: 0; } }

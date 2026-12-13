@@ -49,7 +49,7 @@
           if (isShown(c.code)) { nodes[c.code].y = TOP + k * ROW + (ROW - NODE_H) / 2; k++; }
         });
         if (ci < nCols) maxN = Math.max(maxN, k);
-        if (heads[ci]) heads[ci].sub.textContent = k ? k + " 門" : "";
+        if (heads[ci]) heads[ci].sub.textContent = k ? (T.nCourses ? T.nCourses(k) : k + " 門") : "";
       });
       var width = LEFT * 2 + (nCols - 1) * COL_W + NODE_W;
       var height = TOP + maxN * ROW + 20;
@@ -62,7 +62,7 @@
     var heads = [];
     Logic.COLUMNS.forEach(function (name, ci) {
       var t = el("text", { x: LEFT + ci * COL_W + NODE_W / 2, y: 22, "class": "tree-head" }, gHead);
-      t.textContent = name;
+      t.textContent = T.show ? T.show("colName", name) : name;
       var s = el("text", { x: LEFT + ci * COL_W + NODE_W / 2, y: 38, "class": "tree-sub" }, gHead);
       if (ci === 5) { t.setAttribute("data-e", "1"); s.setAttribute("data-e", "1"); }
       heads.push({ t: t, sub: s });
@@ -85,7 +85,9 @@
         el("rect", { x: 0, y: i * NODE_H / keys.length, width: 5, height: NODE_H / keys.length, fill: STRIP[k] }, g);
       });
       n.text = el("text", { x: 10, y: 17, "class": "tnode-text" }, g);
-      var name = c.name.length > 11 ? c.name.slice(0, 10) + "…" : c.name;
+      // 英文課名比較長，方塊裡能放的字數多一點（太長的截斷，完整課名在滑鼠提示裡）
+      var full = window.I18N ? window.I18N.pick(c.name, c.nameEn) : c.name, max = T.lang === "en" ? 22 : 11;
+      var name = full.length > max ? full.slice(0, max - 1) + "…" : full;
       n.text.textContent = name;
       g.addEventListener("click", function () { onToggle(c.code); });
       g.addEventListener("pointerenter", function (ev) { focus(c.code); showTip(c.code, ev); });

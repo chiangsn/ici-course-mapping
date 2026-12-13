@@ -130,3 +130,9 @@ details summary { cursor: pointer; font-weight: 600; margin: 16px 0 8px; }
 .page-links { margin-left: auto; display: flex; gap: 14px; flex-wrap: wrap; }
 .page-links .page-link { margin-left: 0; }
 @media (max-width: 860px) { .page-links { margin-left: 0; gap: 10px; font-size: 13px; } }
+
+/* ---- 第十七段：中文／English 切換 ---- */
+.lang-toggle { display: inline-flex; border: 1px solid #e2e2de; border-radius: 14px; overflow: hidden; flex: none; }
+.lang-toggle button { border: none; background: #fff; padding: 3px 11px; font-size: 13px; color: #5f6670; cursor: pointer; }
+.lang-toggle button.on { background: #1a7f5a; color: #fff; font-weight: 600; }
+.lang-credit { font-size: 12px; }

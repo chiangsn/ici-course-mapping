@@ -159,6 +159,17 @@ def read_competencies(wb, courses):
     return [{"name": c["name"], "full": c["full"]} for c in comps]
 
 
+def en_val(r, col):
+    v = r.get(col)
+    return str(v).strip() if v is not None and str(v).strip() else None
+
+
+def need_english(missing, what):
+    """英文欄有空的：停下來列出是哪幾筆（第十七段，交接檔第八段 3）。"""
+    if missing:
+        fail(what + "沒有英文，共 " + str(len(missing)) + " 筆：" + "、".join(missing[:30]) + ("…" if len(missing) > 30 else ""))
+
+
 def read_recipes(wb, courses):
     """能力配方（Claude 起草）：「能力配方」一列一項，「配方材料」一列一門候選課。"""
     if "能力配方" not in wb.sheetnames:
@@ -172,6 +183,9 @@ def read_recipes(wb, courses):
         # 短名稱（S1 第三段加的欄，≤8 字）：有就當卡片標題，沒有就用原本的能力名稱
         rec = {"id": rid, "name": r.get("能力名稱"), "shortName": (r.get("短名稱") or "").strip() or None,
                "desc": r.get("一句話說明（修完能做什麼）"),
+               # 英文欄（S1 第 9 段）：欄名是「原欄名（英文）」
+               "nameEn": en_val(r, "能力名稱（英文）"), "shortNameEn": en_val(r, "短名稱（英文）"),
+               "descEn": en_val(r, "一句話說明（修完能做什麼）（英文）"),
                "tracks": r.get("跨哪幾軌"), "rule": r.get("怎麼算修完"),
                "source": r.get("來源"), "status": r.get("狀態"), "classes": []}
         recipes.append(rec); by_id[rid] = rec
@@ -191,13 +205,21 @@ def read_recipes(wb, courses):
         cls = next((c for c in rec["classes"] if c["name"] == r.get("材料類")), None)
         if cls is None:
             cls = {"name": r.get("材料類"), "shortName": (r.get("類別短名") or "").strip() or None,
-                   "desc": r.get("這類提供什麼"), "need": need, "items": []}
+                   "desc": r.get("這類提供什麼"), "need": need, "items": [],
+                   "nameEn": en_val(r, "材料類（英文）"), "shortNameEn": en_val(r, "類別短名（英文）"), "descEn": en_val(r, "這類提供什麼（英文）")}
             rec["classes"].append(cls)
         elif cls["need"] != need:
             fail(f"配方 {rid}「{cls['name']}」每列寫的要修幾門不一樣：{cls['need']} 和 {need}")
         cls["items"].append({"code": code, "reason": r.get("理由"), "shortReason": (r.get("短理由") or "").strip() or None,
+                             "reasonEn": en_val(r, "理由（英文）"), "shortReasonEn": en_val(r, "短理由（英文）"),
                              "confidence": r.get("信心"),
                              "syllabus": r.get("依據（教學大綱）"), "source": r.get("來源")})
+    # 英文欄都要有值（表格有英文欄時才檢查；舊版表格沒有英文欄照常轉換）
+    if any(rec["nameEn"] for rec in recipes):
+        need_english([rec["id"] + " " + k for rec in recipes for k in ("nameEn", "shortNameEn", "descEn") if not rec[k]], "能力配方")
+        need_english([rec["id"] + "「" + c["name"] + "」" + k for rec in recipes for c in rec["classes"] for k in ("nameEn", "shortNameEn") if not c[k]], "配方類別")
+        need_english([rec["id"] + " " + it["code"] + " " + k for rec in recipes for c in rec["classes"] for it in c["items"]
+                      for k in ("reasonEn", "shortReasonEn") if it.get(k.replace("En", "")) and not it[k]], "候選課理由")
     for rec in recipes:
         if len(rec["classes"]) < 2:
             fail(f"配方 {rec['id']} 只有 {len(rec['classes'])} 類，至少要 2 類")
@@ -238,6 +260,8 @@ def main():
     xlsx = Path(args.xlsx)
     wb = openpyxl.load_workbook(xlsx, read_only=True, data_only=True)
     courses = build_courses(read_sheet(wb, "課程"))
+    if any(c.get("nameEn") for c in courses):
+        need_english([c["code"] + " " + str(c["name"]) for c in courses if not c.get("nameEn")], "課名")
     competencies = read_competencies(wb, courses)
     recipes = read_recipes(wb, courses)
     rules = read_sheet(wb, "規則")

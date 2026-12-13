@@ -1,19 +1,34 @@
 // 畫面：左邊側欄（我修了這些課／我想培養…），右邊是能力配方卡和學院正式規定卡；點課開詳細面板。
+// 中英文：介面文字在 js/text.js；資料的英文欄用 I18N.pick（還沒有英文就退回中文）。
 (function () {
-  var data = window.COURSE_DATA, T = window.TEXT, Logic = window.Logic;
+  var data = window.COURSE_DATA, T = window.TEXT, Logic = window.Logic, I18N = window.I18N;
   var byCode = Logic.byCode(data);
   var KEY = "ici-course-map-taken-v1", GOAL_KEY = "ici-course-map-goals-v2";
   var COLOR = { SS: "#2f855a", GG: "#2b6cb0", DA: "#805ad5", AI: "#dd6b20", SUS: "#0f8a8a" };
   var SHOW = 3; // 收合的卡片上最多列幾門可以修的課（交接檔第三段）
+  var pick = I18N.pick;
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]; }); }
   function $(id) { return document.getElementById(id); }
   function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+  // ---- 顯示用的名稱（英文模式先用英文，沒有就中文）----
+  function cname(code) { var c = byCode[code]; return pick(c.name, c.nameEn); }
+  function names(codes) { return codes.map(cname); }
+  function paren(s) { return T.lp + s + T.rp; }
+  // 擋修：英文模式用課名組出來（「擋修（先修）條件」欄是中文資料）
+  function prereqLine(c) { return c.prereqs.length ? (T.lang === "en" ? T.prereqNeed(names(c.prereqs)) : c.prereqText) : ""; }
+  function compName(k) {
+    if (T.lang !== "en") return k;
+    var cp = (data.competencies || []).filter(function (x) { return x.name === k; })[0];
+    var en = cp && cp.full ? cp.full.replace(/^\S+\s+/, "") : "";
+    return en && en !== cp.full ? en : k;
+  }
+  function progLabel(pid, part) { return T.progShort[pid] + " " + T.show("part", part); }
 
   // 目標代號：K:K01（配方）、T:SS（三軌）、P:AI（微學程）
-  var GOALS = (data.recipes || []).map(function (r) { return { id: "K:" + r.id, group: "recipe", label: r.shortName || r.name }; })
+  var GOALS = (data.recipes || []).map(function (r) { return { id: "K:" + r.id, group: "recipe", label: pick(r.shortName || r.name, r.shortNameEn || r.nameEn) }; })
     .concat(data.tracks.map(function (t) { return { id: "T:" + t, group: "official", label: T.trackName[t] }; }))
-    .concat(data.programs.map(function (p) { return { id: "P:" + p.id, group: "official", label: p.name }; }));
+    .concat(data.programs.map(function (p) { return { id: "P:" + p.id, group: "official", label: T.progName[p.id] || p.name }; }));
   function validGoal(g) { return GOALS.some(function (x) { return x.id === g; }); }
 
   // ---- 勾選和目標只存在這台瀏覽器 ----
@@ -47,6 +62,7 @@
   }
 
   // ---- 固定文字 ----
+  document.title = T.title;
   [["title", "title"], ["disclaimer", "disclaimer"], ["footDisclaimer", "disclaimer"], ["privacy", "privacy"],
    ["sideTakenBtn", "sideTaken"], ["sideGoalBtn", "sideGoal"], ["clearAll", "clearAll"], ["goalClear", "goalClear"],
    ["goalIntro", "goalIntro"], ["recipeTitle", "recipeTitle"], ["recipeBadge", "recipeBadge"], ["trialText", "recipeBadgeFull"],
@@ -54,9 +70,12 @@
   ].forEach(function (x) { $(x[0]).textContent = T[x[1]]; });
   $("builtAt").textContent = T.builtAt(data.builtAt, data.sourceFile);
   $("search").placeholder = T.search;
+  I18N.mountToggle($("langToggle"));
+  I18N.mountCredit($("langCredit"));
   if (data.unconfirmedCount > 0) { $("draft").hidden = false; $("draft").textContent = T.draftBanner(data.unconfirmedCount); }
+  // 提醒來自 S1「規則」分頁（目前只有中文；有英文欄 textEn 時會用英文）
   $("reminders").innerHTML = "<strong>" + T.reminders + "</strong><ul>" + data.reminders.map(function (r) {
-    return "<li>" + esc(r.text) + "（" + esc(r.source) + "）</li>";
+    return "<li>" + esc(pick(r.text, r.textEn)) + esc(paren(T.srcText(r.source))) + "</li>";
   }).join("") + "</ul>";
 
   // ---- 左邊側欄 ----
@@ -79,7 +98,7 @@
     var t = "";
     if (c.category === "群A" || c.category === "群B") c.tracks.forEach(function (k) { t += "<span class='tag " + k + "'>" + k + "</span>"; });
     Object.keys(c.programs).forEach(function (pid) {
-      t += "<span class='tag " + pid + "'>" + esc((group === pid ? "" : T.progShort[pid] + " ") + c.programs[pid]) + "</span>";
+      t += "<span class='tag " + pid + "'>" + esc(group === pid ? T.show("part", c.programs[pid]) : progLabel(pid, c.programs[pid])) + "</span>";
     });
     return t;
   }
@@ -88,13 +107,15 @@
     order.forEach(function (g) { buckets[g] = []; });
     data.courses.forEach(function (c) { buckets[groupOf(c)].push(c); });
     $("groups").innerHTML = order.map(function (g) {
-      return "<div class='group'><h4>" + esc(T.groups[g]) + "（" + buckets[g].length + "）</h4>" +
+      return "<div class='group'><h4>" + esc(T.groups[g]) + esc(paren(buckets[g].length)) + "</h4>" +
         buckets[g].map(function (c) {
+          var pre = prereqLine(c);
+          // 搜尋：中文課名、英文課名、編號都搜得到（中英模式都一樣）
           return "<label class='row' data-search='" + esc((c.code + " " + c.name + " " + (c.nameEn || "")).toLowerCase()) + "'>" +
             "<input type='checkbox' value='" + c.code + "'>" +
-            "<span>" + esc(c.name) + tagsFor(c, g) + "<br><span class='meta'>" + c.code + "・" + c.credits + " " + T.credit +
-            (c.prereqText ? "・" + esc(c.prereqText) : "") + "</span></span>" +
-            "<button type='button' class='info-btn' data-code='" + c.code + "' aria-label='看這門課'>i</button></label>";
+            "<span>" + esc(cname(c.code)) + tagsFor(c, g) + "<br><span class='meta'>" + c.code + T.dot + c.credits + " " + T.credit +
+            (pre ? T.dot + esc(pre) : "") + "</span></span>" +
+            "<button type='button' class='info-btn' data-code='" + c.code + "' aria-label='" + esc(T.viewCourse) + "'>i</button></label>";
         }).join("") + "</div>";
     }).join("");
     each($("groups").querySelectorAll("input"), function (i) { i.addEventListener("change", function () { toggle(i.value); }); });
@@ -118,17 +139,28 @@
 
   // ---- 卡片 ----
   function chip(code, state, extra) {
-    return "<button type='button' class='chip " + state + "' data-code='" + code + "'>" + esc(byCode[code].name) + (extra || "") + "</button>";
+    return "<button type='button' class='chip " + state + "' data-code='" + code + "'>" + esc(cname(code)) + (extra || "") + "</button>";
   }
+  function needLine(x) { return T.prereqNeed(x.missing ? names(x.missing) : x.missingNames); }
   // 卡片上只放短理由（S1 第三段的「短理由」欄）；沒有短理由就不放，完整理由在詳細面板（不截斷句子）
   function candRow(x) {
+    var why = pick(x.shortReason, x.shortReasonEn);
     return "<div class='cand'>" + chip(x.code, x.state) +
-      (x.state === "locked" ? "<span class='need'>" + esc(T.prereqNeed(x.missingNames)) + "</span>" : "") +
-      (x.shortReason ? "<span class='why'>" + esc(x.shortReason) + "</span>" : "") + "</div>";
+      (x.state === "locked" ? "<span class='need'>" + esc(needLine(x)) + "</span>" : "") +
+      (why ? "<span class='why'>" + esc(why) + "</span>" : "") + "</div>";
   }
   function statusText(card) {
     if (card.done) return T.done;
     return card.kind === "recipe" ? T.shortCourses(card.short) : T.shortCredits(card.short);
+  }
+  function cardTitle(card) {
+    if (card.kind === "recipe") return pick(card.title, card.titleEn);
+    if (card.kind === "program") return T.progName[card.code] || card.title;
+    return card.title;
+  }
+  function classTitle(card, cl) {
+    if (card.kind === "recipe") return pick(cl.title, cl.titleEn);
+    return T.show(card.kind === "track" ? "cat" : "part", cl.title);
   }
   function dot(done) { return "<i class='dot" + (done ? " on" : "") + "' aria-label='" + (done ? T.dotDone : T.dotTodo) + "'></i>"; }
   var openCards = {}; // 學生點開的卡片（不存起來，重新整理就收回去）
@@ -136,11 +168,12 @@
     var expanded = goalCard || openCards[card.id];
     var recipe = card.kind === "recipe";
     var color = COLOR[card.code];
+    var title = cardTitle(card);
     var h = "<div class='rcard" + (card.done ? " done" : "") + (goalCard ? " goal" : "") + (expanded ? " open" : "") +
       "' data-card='" + card.id + "'" + (goalCard ? "" : " data-toggle='1'") + ">" +
       // 只有右上角的按鈕和卡片標題區負責展開／收合；展開後的內容可以選字、複製（第十二段）
       (goalCard ? "" : "<button type='button' class='card-toggle' data-toggle-card='" + card.id + "' aria-expanded='" + (expanded ? "true" : "false") + "'>" + (expanded ? T.collapse : T.expand) + "</button>") +
-      "<div class='head'><div class='name'" + (color ? " style='color:" + color + "'" : "") + ">" + esc(card.title) + "</div>" +
+      "<div class='head'><div class='name'" + (color ? " style='color:" + color + "'" : "") + ">" + esc(title) + "</div>" +
       "<div class='dots'>" + card.classes.map(function (cl) { return dot(cl.done); }).join("") + "</div></div>";
     if (!expanded) {
       // 收合：一行「再修 n 門就完成：」＋最多 3 門可以修的課
@@ -154,13 +187,15 @@
     }
     // 展開：一句話說明、原本的長名稱、每一類（包在 .cbody 裡，點這裡不會收合）
     h += "<div class='cbody'>";
-    if (recipe && card.title !== card.name) h += "<div class='fullname'>" + esc(card.code + " " + card.name) + "</div>";
-    if (card.desc) h += "<div class='desc'>" + esc(card.desc) + "</div>";
+    var fullName = recipe ? pick(card.name, card.nameEn) : "";
+    if (recipe && fullName !== title) h += "<div class='fullname'>" + esc(card.code + " " + fullName) + "</div>";
+    var desc = pick(card.desc, card.descEn);
+    if (desc) h += "<div class='desc'>" + esc(desc) + "</div>";
     h += "<div class='next'>" + statusText(card) + "</div>";
     card.classes.forEach(function (cl) {
       var extra = recipe ? (cl.need >= 2 ? "<span class='st'>" + T.needCourses(cl.need) + "</span>" : "")
-                         : "<span class='st'>" + T.progress(cl.got, cl.need, "學分") + "</span>";
-      h += "<div class='rclass" + (cl.done ? " done" : "") + "'><div class='ctitle'>" + dot(cl.done) + "<span>" + esc(cl.title) + "</span>" + extra + "</div>";
+                         : "<span class='st'>" + T.progress(cl.got, cl.need, T.unitCredits) + "</span>";
+      h += "<div class='rclass" + (cl.done ? " done" : "") + "'><div class='ctitle'>" + dot(cl.done) + "<span>" + esc(classTitle(card, cl)) + "</span>" + extra + "</div>";
       if (cl.taken.length) h += "<div class='chips'>" + cl.taken.map(function (k) { return chip(k, "taken", " ✓"); }).join("") + "</div>";
       if (!cl.done || goalCard) h += cl.candidates.map(candRow).join("");
       h += "</div>";
@@ -176,18 +211,21 @@
     openCode = code;
     var d = Logic.courseDetail(data, code), c = d.course;
     var tags = [];
-    if (c.category === "群A" || c.category === "群B") tags.push(c.tracks.join("、") + " " + c.category); else tags.push(c.category);
-    Object.keys(c.programs).forEach(function (pid) { tags.push(T.progShort[pid] + " " + c.programs[pid]); });
+    if (c.category === "群A" || c.category === "群B") tags.push(c.tracks.join(T.sep) + " " + T.show("cat", c.category)); else tags.push(T.show("cat", c.category));
+    Object.keys(c.programs).forEach(function (pid) { tags.push(progLabel(pid, c.programs[pid])); });
     if ((c.foundation || []).length) tags.push(T.reasonFoundation);
     var url = (String(d.syllabus || "").match(/https?:\/\/\S+/) || [])[0];
+    var pre = prereqLine(c);
     var h = "<button type='button' class='close' id='detailClose'>" + T.detailClose + "</button>" +
-      "<h3>" + esc(c.name) + "</h3><div class='meta'>" + c.code + "・" + c.credits + " " + T.credit + "・" + esc(tags.join("｜")) +
-      (c.prereqText ? "<br>" + esc(c.prereqText) : "") + "</div>" +
+      "<h3>" + esc(cname(code)) + "</h3><div class='meta'>" + c.code + T.dot + c.credits + " " + T.credit + T.dot + esc(tags.join(T.bar)) +
+      (pre ? "<br>" + esc(pre) : "") + "</div>" +
       "<label class='toggle'><input type='checkbox' id='detailTaken'" + (isTaken(code) ? " checked" : "") + "> " + T.detailTaken + "</label>" +
       "<h4>" + T.detailInRecipes + "</h4>" +
       (d.recipes.length ? d.recipes.map(function (r) {
-        return "<div class='rec'><div class='rn'>" + esc(r.title) + (r.title !== r.name ? "<span class='meta'>（" + r.id + " " + esc(r.name) + "）</span>" : "<span class='meta'>（" + r.id + "）</span>") + "</div>" + r.hits.map(function (hh) {
-          return "<div class='rc'>【" + esc(hh.className) + "】" + esc(hh.reason) + "<span class='meta'>（" + T.confidence + "：" + esc(hh.confidence) + "）</span></div>";
+        var rt = pick(r.title, r.titleEn), rn = pick(r.name, r.nameEn);
+        return "<div class='rec'><div class='rn'>" + esc(rt) + "<span class='meta'>" + esc(paren(rt !== rn ? r.id + " " + rn : r.id)) + "</span></div>" + r.hits.map(function (hh) {
+          return "<div class='rc'>" + T.bl + esc(pick(hh.className, hh.classNameEn)) + T.br + esc(pick(hh.reason, hh.reasonEn)) +
+            "<span class='meta'>" + esc(paren(T.confidence + T.colon + T.show("conf", hh.confidence))) + "</span></div>";
         }).join("") + "</div>";
       }).join("") : "<p class='meta'>" + T.detailNoRecipe + "</p>");
     if (d.peers.length) {
@@ -196,9 +234,9 @@
     }
     var comps = Object.keys(d.comp);
     h += "<h4>" + T.detailComp + "</h4><p class='meta'>" +
-      (comps.length ? comps.map(function (k) { return esc(k) + "：" + esc(d.comp[k]); }).join("、") : T.detailCompNone) + "</p>";
+      (comps.length ? comps.map(function (k) { return esc(compName(k)) + T.colon + esc(T.show("compLevel", d.comp[k])); }).join(T.sep) : T.detailCompNone) + "</p>";
     if (url) h += "<h4>" + T.detailSyllabus + "</h4><p class='meta'><a href='" + esc(url) + "' target='_blank' rel='noopener'>" + esc(url) + "</a></p>";
-    h += "<p class='meta'>" + T.source + "：" + esc(c.source) + "｜" + T.status + "：" + esc(c.status) + "</p>";
+    h += "<p class='meta'>" + T.source + T.colon + esc(T.srcText(c.source)) + T.bar + T.status + T.colon + esc(T.recStatus(c.status)) + "</p>";
     $("detail").innerHTML = h;
     $("detail").hidden = false; $("detailBack").hidden = false;
     $("detail").scrollTop = 0;
@@ -236,8 +274,8 @@
   function render() {
     each($("groups").querySelectorAll("input"), function (i) { i.checked = isTaken(i.value); });
     each($("goalList").querySelectorAll("input"), function (i) { i.checked = goals.indexOf(i.value) >= 0; });
-    $("sideTakenBtn").textContent = T.sideTaken + (taken.length ? "（" + taken.length + "）" : "");
-    $("sideGoalBtn").textContent = T.sideGoal + (goals.length ? "（" + goals.length + "）" : "");
+    $("sideTakenBtn").textContent = T.sideTaken + (taken.length ? paren(taken.length) : "");
+    $("sideGoalBtn").textContent = T.sideGoal + (goals.length ? paren(goals.length) : "");
     var recipes = Logic.recipeCards(data, taken);
     var official = Logic.officialCards(data, taken, T);
     var all = recipes.concat(official);
@@ -252,12 +290,12 @@
       gb = "<div class='goal-box'><h2>" + T.goalBoxTitle + "</h2>";
       if (chosen.length >= 2) {
         var ov = Logic.goalOverlap(all, goals);
-        gb += "<div class='overlap'><strong>" + T.overlapTitle + "（" + ov.length + "）</strong><p class='note'>" + T.overlapNote + "</p>" +
+        gb += "<div class='overlap'><strong>" + T.overlapTitle + esc(paren(ov.length)) + "</strong><p class='note'>" + T.overlapNote + "</p>" +
           (ov.length ? ov.map(function (x) {
-            return "<div class='item'>" + chip(x.code, x.state) + "<span class='goals'>" + T.overlapGoals(x.goals.length) + "：" +
-              esc(x.goals.map(goalLabel).join("、")) + "</span>" +
-              (x.state === "locked" ? "<span class='need'>" + esc(T.prereqNeed(x.missingNames)) + "</span>" : "") + "</div>";
-          }).join("") : "<p class='note'>（沒有）</p>") + "</div>";
+            return "<div class='item'>" + chip(x.code, x.state) + "<span class='goals'>" + T.overlapGoals(x.goals.length) + T.colon +
+              esc(x.goals.map(goalLabel).join(T.sep)) + "</span>" +
+              (x.state === "locked" ? "<span class='need'>" + esc(needLine(x)) + "</span>" : "") + "</div>";
+          }).join("") : "<p class='note'>" + T.none + "</p>") + "</div>";
       }
       gb += "<div class='cards'>" + chosen.map(function (cd) { return renderCard(cd, true); }).join("") + "</div></div>";
     }

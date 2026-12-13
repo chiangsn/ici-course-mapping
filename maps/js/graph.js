@@ -33,8 +33,8 @@
       hubs.push(h); nodeById[h.id] = h;
     }
     data.tracks.forEach(function (t) { addHub(t, T.trackName[t], "L12", SLOT12[t]); });
-    data.programs.forEach(function (p) { addHub(p.id, p.id === "AI" ? "AI 微學程" : "永續微學程", "L12", SLOT12[p.id]); });
-    (data.competencies || []).forEach(function (c, i) { addHub(c.name, c.name, "L3", i % SLOTS.length); });
+    data.programs.forEach(function (p) { addHub(p.id, (T.hubProg && T.hubProg[p.id]) || p.id, "L12", SLOT12[p.id]); });
+    (data.competencies || []).forEach(function (c, i) { addHub(c.name, T.compName ? T.compName(c.name) : c.name, "L3", i % SLOTS.length); });
 
     data.courses.forEach(function (c) {
       var n = { id: c.code, course: c, r: 5 + c.credits * 1.6, vx: 0, vy: 0, keys: { L12: [], L3: [] } };
@@ -99,7 +99,9 @@
       n.circle = el("circle", { r: n.r, "stroke-width": 1.5 }, g);
       n.el = g;
       n.label = el("text", { "class": "label", x: n.r + 3, y: 4 }, gLabels);
-      n.label.textContent = n.course.name.length > 14 ? n.course.name.slice(0, 13) + "…" : n.course.name;
+      // 英文課名比較長，能放的字數多一點（太長的截斷，完整課名在滑鼠提示裡）
+      var nm = window.I18N ? window.I18N.pick(n.course.name, n.course.nameEn) : n.course.name, max = T.lang === "en" ? 24 : 14;
+      n.label.textContent = nm.length > max ? nm.slice(0, max - 1) + "…" : nm;
       bindPointer(g, n);
     });
 
@@ -150,19 +152,19 @@
           frac = (Math.min(tr["群A"].got, 6) + Math.min(tr["群B"].got, 9)) / (tr["群A"].need + tr["群B"].need);
           done = tr.reached;
           h.t2.textContent = "A " + tr["群A"].got + "/" + tr["群A"].need + "　B " + tr["群B"].got + "/" + tr["群B"].need;
-          h.t3.textContent = done ? "✓ 達到認定" : "";
+          h.t3.textContent = done ? T.hubReached : "";
         } else if (ab.programs[h.key]) {
           var p = ab.programs[h.key], got = 0, need = 0;
           p.order.forEach(function (k) { got += Math.min(p.parts[k].got, p.parts[k].need); need += p.parts[k].need; });
           frac = need ? got / need : 0; done = p.done;
-          h.t2.textContent = p.order.map(function (k) { return k.charAt(0) + p.parts[k].got + "/" + p.parts[k].need; }).join(" ");
-          h.t3.textContent = done ? "✓ 各類達標" : "";
+          h.t2.textContent = p.order.map(function (k) { return (T.lang === "en" ? T.show("part", k).slice(0, 3) + " " : k.charAt(0)) + p.parts[k].got + "/" + p.parts[k].need; }).join(" ");
+          h.t3.textContent = done ? T.hubProgramDone : "";
         } else if (ab.comps[h.key]) {
           var cp = ab.comps[h.key];
           frac = cp.main.length ? 1 : (cp.part.length ? 0.25 : 0);
           done = cp.main.length > 0;
-          h.t2.textContent = "主要 " + cp.main.length + "・部分 " + cp.part.length;
-          h.t3.textContent = done ? "✓ 已有主要" : "";
+          h.t2.textContent = T.hubComp(cp.main.length, cp.part.length);
+          h.t3.textContent = done ? T.hubHasMain : "";
         }
         h.arc.setAttribute("stroke-dasharray", (h.circ * Math.min(1, frac)) + " " + h.circ);
         h.bg.setAttribute("fill", done ? "#f0faf4" : "#ffffff");

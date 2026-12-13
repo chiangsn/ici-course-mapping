@@ -78,17 +78,37 @@ def main():
                     fail(f"{cid} 的要求分類看不懂：{t}")
             if c["類型"] == "研究所":
                 fail(f"{cid} 是研究所，要求分類應該是空的")
+        # 英文欄（S3 第三段，_en）：有就帶進來，檢查不能是空的、條數要和中文一樣
+        en_summary = c.get("要求摘要_en")
+        if en_summary is not None and len(en_summary) != len(summary):
+            fail(f"{cid} 的要求摘要_en {len(en_summary)} 條，要求摘要 {len(summary)} 條，長度不一樣")
         out = {
             "id": cid, "type": c["類型"], "name": c.get("名稱"),
+            "nameEn": (c.get("名稱_en") or "").strip() or None, "placeEn": (c.get("地點_en") or "").strip() or None,
+            "summaryEn": en_summary if en_summary else None,
+            "outsideEn": [{"category": x.get("類別"), "detail": x.get("細節")} for x in (c.get("地圖外的要求_en") or [])] or None,
             "orgType": c.get("機構類型"), "place": c.get("地點"),
             "summary": summary, "summaryTags": tags,
-            "abilities": [{"id": a["編號"], "basis": a.get("依據"), "confidence": a["信心"]} for a in abil],
+            "abilities": [{"id": a["編號"], "basis": a.get("依據"), "basisEn": (a.get("依據_en") or "").strip() or None, "confidence": a["信心"]} for a in abil],
             "outside": [{"category": x.get("類別"), "detail": x.get("細節")} for x in (c.get("地圖外的要求") or [])],
             "url": c["原始連結"], "date": c["擷取日期"], "source": c.get("來源"), "status": c.get("狀態"),
         }
         if show_org:
             out["org"] = c.get("機構")
         cases.append(out)
+
+    # 有英文欄時，每個案例的英文都要有值；空的就停下來列出是哪幾筆
+    if any(c.get("nameEn") for c in cases):
+        miss = []
+        for c in cases:
+            for k in ("nameEn", "placeEn", "summaryEn"):
+                if not c.get(k):
+                    miss.append(c["id"] + " " + k)
+            if c.get("summaryEn") and not all(str(x).strip() for x in c["summaryEn"]):
+                miss.append(c["id"] + " summaryEn（有空的一條）")
+            miss += [c["id"] + " " + a["id"] + " basisEn" for a in c["abilities"] if a.get("basis") and not a.get("basisEn")]
+        if miss:
+            fail("這些案例沒有英文：" + "、".join(miss))
 
     # 地圖外的要求：每一類有幾個案例提到（職缺、研究所分開）
     count, jobs = Counter(), Counter()

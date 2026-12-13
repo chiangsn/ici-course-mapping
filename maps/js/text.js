@@ -1,4 +1,4 @@
-// 介面文字集中在這裡，之後加英文版只要多一組 en。
+// 參考頁的介面文字：zh 是中文，en 是英文（Claude 翻譯）。語言由 ../js/i18n.js 決定；en 缺的字退回中文。
 (function (root) {
   var zh = {
     title: "ICI 學士班課程地圖：樹狀圖與浮動地圖（參考版）",
@@ -87,7 +87,174 @@
     legendCan: "可以修，補缺口",
     legendLocked: "還不能修",
     legendOther: "其他",
-    credit: "學分"
+    credit: "學分",
+    // 第十七段（英文版）新增：頁面固定字、顯示用的類別表、標點
+    backMain: "← 回到能力卡（主頁）",
+    toCareers: "能力組合 × 職涯案例 →",
+    refNote: "這一頁是改版前的兩種圖（樹狀圖、浮動地圖），保留給院辦參考。勾的課和主頁共用。",
+    showE: "顯示學院選修課",
+    treeAria: "課程樹狀圖",
+    graphAria: "課程浮動地圖",
+    legendPrereq: "- - → 擋修",
+    foundationTag: "三軌共同基礎（不計學分）",
+    layer3Tag: "第三層",
+    nCourses: function (n) { return n + " 門"; },
+    eColSub: function (n) { return "目前不計入能力・" + n + " 門"; },
+    hubReached: "✓ 達到認定",
+    hubProgramDone: "✓ 各類達標",
+    hubHasMain: "✓ 已有主要",
+    hubComp: function (m, p) { return "主要 " + m + "・部分 " + p; },
+    hubProg: { AI: "AI 微學程", SUS: "永續微學程" },
+    progShort: { AI: "AI 微學程", SUS: "永續微學程" },
+    progName: { AI: "AI 創新應用全英語微學程", SUS: "全球治理下的永續轉型全英語微學程" },
+    colName: { "通識": "通識", "必修": "必修", "群A": "群A", "群B": "群B", "微學程": "微學程", "學院選修": "學院選修" },
+    cat: { "必修": "必修", "群A": "群A", "群B": "群B", "不在學士班科目表": "不在學士班科目表", "學院選修（不在科目表）": "學院選修（不在科目表）" },
+    part: { "基礎": "基礎", "進階": "進階", "應用": "應用", "核心": "核心" },
+    compLevel: { "主要": "主要", "部分": "部分" },
+    lp: "（", rp: "）", colon: "：", sep: "、", dot: "・", bar: "｜"
   };
-  root.TEXT = zh;
+
+  var en = {
+    title: "ICI Undergraduate Course Map: Tree View and Floating Map (Reference)",
+    disclaimer: "Always check the official course system. This is only a planning tool.",
+    draftBanner: function (n) { return "Course data is still being checked (" + n + " courses have not been confirmed yet)."; },
+    privacy: "Your checked courses are saved only in your own browser. Nothing is sent to any server.",
+    builtAt: function (t, f) { return "Data source: " + f + " (converted " + t + ")"; },
+    tabTree: "Tree view",
+    tabMap: "Floating map",
+    tabAbility: "Ability map",
+    tabNext: "What to take next",
+    checklistTitle: "Courses I took",
+    clearAll: "Clear all",
+    search: "Search name or code",
+    groups: {
+      "必修": "Required",
+      "群A": "Group A (track basics)",
+      "群B": "Group B (track advanced)",
+      "AI": "AI Innovation micro-program",
+      "SUS": "Sustainability micro-program",
+      "E": "College electives (not counted in levels 1–2)"
+    },
+    alsoIn: "Also in: ",
+    notCounted: "Not counted in levels 1–2 yet",
+    layer1: "Level 1: track requirements",
+    layer1Note: "6 credits of Group A and 9 credits of Group B in the same track meet that track's requirement. A course listed under two tracks counts for both.",
+    layer2: "Level 2: English-taught micro-programs",
+    trackName: { SS: "SS Sustainability & Society", GG: "GG Global Governance", DA: "DA Data Analytics" },
+    reached: "Track requirement met",
+    notReached: "Not yet",
+    partDone: "Met",
+    shortBy: function (n) { return n + " more credits"; },
+    credits: function (got, need) { return got + "/" + need + " credits"; },
+    programDone: "Minimum met in every category",
+    uncountedTitle: "Checked courses not counted in any ability",
+    canTake: "You can take these, and they fill a gap",
+    cannotTake: "Not yet (take the prerequisite first)",
+    otherCourses: "Other courses you can take that do not fill a gap now",
+    none: "(none)",
+    missingPrereq: function (names) { return "Still need: " + names.join(", "); },
+    reasonTrack: function (track, grp, short) { grp = TT("cat", grp); return track + " " + grp + " needs " + short + " more credits; this is a " + track + " " + grp + " course"; },
+    reasonProgram: function (prog, part, short) { part = TT("part", part); return prog + " \"" + part + "\" needs " + short + " more credits; this is a " + part + " course"; },
+    reasonComp: function (name) { name = compEn(name); return "You have no \"main\" course for " + name + " yet; this course is \"main\" for " + name + " (level 3, drafted by Claude)"; },
+    foundationLine: function (n, total) { return "Shared base (required courses): " + n + "/" + total + " taken (R20: shown as a link only, not counted toward track credits)"; },
+    layer3: "Level 3: five key sustainability competencies",
+    layer3Note: "How much each course builds the five competencies was drafted by Claude from the syllabi (\"main\" = a learning goal with assignments or activities; \"partial\" = touched on). There is no credit minimum; it only shows what your courses cover. A competency with no \"main\" course counts as a gap.",
+    compMain: "Main",
+    compPart: "Partial",
+    compNone: "No \"main\" course yet",
+    compHas: "Has a \"main\" course",
+    draftLabel: "drafted by Claude",
+    syllabus: "Syllabus",
+    reasonFoundation: "Shared base of the three tracks (R20)",
+    reasonGoalComp: function (name) { return "This course is \"main\" for " + compEn(name) + " (level 3, drafted by Claude)"; },
+    sideTaken: "Courses I took",
+    sideGoal: "Skillset",
+    goalIntro: "Pick the abilities you want to build (you can pick several). The tree view, floating map, ability map and \"what to take next\" on the right will mark the suggested courses.",
+    goalClear: "Clear",
+    goalLayer1: "Level 1: tracks",
+    goalLayer2: "Level 2: English-taught micro-programs",
+    goalLayer3: "Level 3: key sustainability competencies (drafted by Claude)",
+    goalDone: "Met",
+    goalShort: function (parts) { return "Still need " + parts.join(", "); },
+    goalMain: function (n) { return n + " \"main\" " + (n === 1 ? "course" : "courses") + " taken"; },
+    goalTitle: function (names) { return "Toward your Skillset: " + names.join(", "); },
+    goalCan: "Suggested courses",
+    goalLocked: "Toward these abilities, but not yet (prerequisite)",
+    goalAllDone: "You have met all the abilities you picked. Nothing more to add.",
+    goalNone: "No Skillset picked yet. Pick abilities under \"Skillset\" on the left, and suggested courses will appear here.",
+    generalTitle: "General suggestions (not tied to a Skillset)",
+    mapLayer12: "Levels 1–2",
+    mapLayer3: "Level 3 (drafted by Claude)",
+    goalLegend: "Suggested (toward Skillset)",
+    reasonPrereq: function (names) { return "You took " + names.join(", ") + ", so you can take this"; },
+    reminders: "Notes",
+    source: "Source",
+    status: "Status",
+    graphHelp: "Click a course dot to check or uncheck it; drag to move it. Switch between \"Levels 1–2\" (three tracks, two micro-programs) and \"Level 3\" (five sustainability competencies) above. Big circles are abilities; a line shows which ability a course counts for. Required courses link to the three tracks with dashed lines (shared base, no credits). In level 3, solid = main, thin dashed = partial. Dashed arrows are prerequisites.",
+    treeHelp: "Left to right: general education → required → Group A → Group B → micro-programs → college electives. It starts empty. Check courses on the left (or pick a Skillset) and only related courses and lines appear: dark = the path of courses you took; green = suggested next (or in-between) courses; dashed box = toward a goal but the prerequisite is not met. Click a course to check or uncheck it; hover to see reasons and links.",
+    treeEmpty: "Check the courses you took on the left, or pick a Skillset, and your course tree will grow here.",
+    treeLegendSuggest: "Suggested (linked to courses you took)",
+    treeLegendCan: "Can take",
+    treeLegendLines: "Lines: required → Group A (shared base), Group A → Group B in the same track, earlier → later category of a micro-program; dashed arrow = prerequisite",
+    suggestReason: "Linked to a course you took",
+    legendTaken: "Taken",
+    legendCan: "Can take, fills a gap",
+    legendLocked: "Not yet",
+    legendOther: "Other",
+    credit: "credits",
+    backMain: "← Back to ability cards (main page)",
+    toCareers: "Abilities × career cases →",
+    refNote: "This page keeps the two earlier diagrams (tree view and floating map) for the college office's reference. Checked courses are shared with the main page.",
+    showE: "Show college electives",
+    treeAria: "Course tree",
+    graphAria: "Floating course map",
+    legendPrereq: "- - → prerequisite",
+    foundationTag: "Shared base of the three tracks (no credits)",
+    layer3Tag: "Level 3",
+    nCourses: function (n) { return n + (n === 1 ? " course" : " courses"); },
+    eColSub: function (n) { return "Not counted · " + n + (n === 1 ? " course" : " courses"); },
+    hubReached: "✓ Met",
+    hubProgramDone: "✓ All categories met",
+    hubHasMain: "✓ Has main",
+    hubComp: function (m, p) { return "Main " + m + " · Partial " + p; },
+    hubProg: { AI: "AI program", SUS: "Sustainability" },
+    progShort: { AI: "AI micro-program", SUS: "Sustainability micro-program" },
+    progName: { AI: "AI Innovation and Applications micro-program (English-taught)", SUS: "Sustainability Transitions under Global Governance micro-program (English-taught)" },
+    colName: { "通識": "General ed.", "必修": "Required", "群A": "Group A", "群B": "Group B", "微學程": "Micro-programs", "學院選修": "College electives" },
+    cat: { "必修": "Required", "群A": "Group A", "群B": "Group B", "不在學士班科目表": "Not in the BA curriculum", "學院選修（不在科目表）": "College elective (not in the curriculum)" },
+    part: { "基礎": "Foundation", "進階": "Advanced", "應用": "Applied", "核心": "Core" },
+    compLevel: { "主要": "main", "部分": "partial" },
+    lp: " (", rp: ")", colon: ": ", sep: ", ", dot: " · ", bar: " | "
+  };
+
+  // 英文模式用到的小工具：類別翻譯、第三層能力的英文名（資料裡寫成「系統思考 Systems-thinking」）
+  function TT(table, v) { return (en[table] && en[table][v]) || v; }
+  function compEn(name) {
+    var d = root.COURSE_DATA, cp = d && (d.competencies || []).filter(function (x) { return x.name === name; })[0];
+    var e = cp && cp.full ? cp.full.replace(/^\S+\s+/, "") : "";
+    return e && e !== cp.full ? e : name;
+  }
+
+
+  // 固定詞彙（第十七段，交接檔第八段 3.1：S2 自己的對照表，Claude 翻譯）：課程資料的「出處」「狀態」
+  var SRC_TERMS = [["（使用者指定）", " (specified by user)"], ["（特殊修課規定 ", " (special course rules "], ["（修課規定 ", " (course rules "],
+    ["（備註欄）", " (notes column)"], ["）", ")"], ["學士班", "BA curriculum list"], ["AI微學程", "AI micro-program list"],
+    ["永續微學程", "Sustainability micro-program list"], ["選課系統", "Course search system"], ["；", "; "], ["、", ", "]];
+  var REC_STATUS = { "Claude 整理": "Compiled by Claude", "使用者確認": "Confirmed by user", "院辦確認": "Confirmed by college office" };
+  function srcText(s) {
+    if (lang !== "en" || !s) return s;
+    var out = String(s);
+    SRC_TERMS.forEach(function (p) { out = out.split(p[0]).join(p[1]); });
+    return /[\u3400-\u9fff]/.test(out) ? s : out; // 還有沒對到的中文就照原字（不亂翻）
+  }
+  var lang = root.I18N ? root.I18N.lang : "zh";
+  var T = {};
+  Object.keys(zh).forEach(function (k) { T[k] = zh[k]; });
+  if (lang === "en") Object.keys(en).forEach(function (k) { T[k] = en[k]; });
+  T.lang = lang;
+  T.show = function (table, v) { return (T[table] && T[table][v]) || v; };
+  T.srcText = srcText;
+  T.recStatus = function (s) { return lang === "en" ? (REC_STATUS[s] || s) : s; };
+  T.compName = function (name) { return lang === "en" ? compEn(name) : name; };
+  root.TEXT = T;
 })(typeof window !== "undefined" ? window : globalThis);

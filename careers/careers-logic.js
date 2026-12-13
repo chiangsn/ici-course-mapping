@@ -4,7 +4,7 @@
   function abilityStatus(courseData, taken, Logic) {
     var out = {};
     Logic.recipeCards(courseData, taken).forEach(function (c) {
-      out[c.code] = { id: c.code, title: c.title, name: c.name, done: c.done, short: c.short };
+      out[c.code] = { id: c.code, title: c.title, titleEn: c.titleEn || null, name: c.name, done: c.done, short: c.short };
     });
     return out;
   }

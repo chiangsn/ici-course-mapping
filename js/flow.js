@@ -1,6 +1,18 @@
 // 「怎麼運作」小圖＋步驟列（同一個元件）：① 勾課 → ② 看能力 → ③ 看職涯案例。
 // 主頁和職涯頁共用；收起來的狀態只存在學生自己的瀏覽器。
 (function (root) {
+  var TEXT_EN = {
+    label: "How this site works",
+    steps: [
+      { n: "①", label: "Check courses", line: "Check the courses you took" },
+      { n: "②", label: "See abilities", line: "Courses build abilities", desc: "An ability is made of a few categories; take enough courses in each category to complete it" },
+      { n: "③", label: "See career cases", line: "Abilities combine into careers", desc: "A job or a graduate program needs several abilities together" }
+    ],
+    here: "You are here",
+    collapse: "Got it, hide this",
+    expand: "How does it work?",
+    reference: "Reference: tree view and floating map"
+  };
   var TEXT = {
     label: "網站怎麼運作",
     steps: [
@@ -13,6 +25,7 @@
     expand: "怎麼運作？",
     reference: "參考版：樹狀圖與浮動地圖"
   };
+  if (root.I18N && root.I18N.lang === "en") TEXT = TEXT_EN; // 英文模式（js/i18n.js）
   var KEY = "ici-flow-collapsed-v1";
 
   // 每一頁的步驟連結。page：main（主頁，①② 都在這頁）／careers（職涯頁）
