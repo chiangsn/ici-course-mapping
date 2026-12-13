@@ -1,6 +1,6 @@
 // 這個檔案由 tools/build_data.py 從課程資料表.xlsx 自動產生，請不要手改。
 window.COURSE_DATA = {
- "builtAt": "2026-12-13 20:42",
+ "builtAt": "2026-12-13 20:50",
  "sourceFile": "課程資料表.xlsx",
  "trackRule": {
   "群A": 6,
@@ -3638,7 +3638,7 @@ window.COURSE_DATA = {
   {
    "code": "E05",
    "name": "治理中國：政治變遷、社會轉型與台港澳關係",
-   "nameEn": "Governing China: Political Change, Social Transformation, and Relation s with Taiwan, Hong Kong, and Macau",
+   "nameEn": "Governing China: Political Change, Social Transformation, and Relations with Taiwan, Hong Kong, and Macau",
    "credits": 3,
    "category": "學院選修（不在科目表）",
    "tracks": [],
@@ -3986,7 +3986,7 @@ window.COURSE_DATA = {
   {
    "code": "E17",
    "name": "移民工研究實作",
-   "nameEn": "Capstonce : Migration Studies",
+   "nameEn": "Capstone : Migration Studies",
    "credits": 3,
    "category": "學院選修（不在科目表）",
    "tracks": [],
@@ -4314,7 +4314,7 @@ window.COURSE_DATA = {
   {
    "code": "E28",
    "name": "地緣政治下的台灣半導體產業與全球競爭戰略",
-   "nameEn": "Taiwan's Semiconductor Industry and Global Competitive Strategies in G eopolitical Context",
+   "nameEn": "Taiwan's Semiconductor Industry and Global Competitive Strategies in Geopolitical Context",
    "credits": 3,
    "category": "學院選修（不在科目表）",
    "tracks": [],
@@ -4847,6 +4847,7 @@ window.COURSE_DATA = {
    "id": "R11",
    "level": "畢業",
    "text": "「全民國防教育軍事訓練」及「體育」選修課不採計為畢業學分",
+   "textEn": "Elective courses in All-out Defense Education (Military Training) and Physical Education do not count toward graduation credits.",
    "source": "學士班 p.3（特殊修課規定 7）",
    "status": "Claude 整理"
   },
@@ -4854,6 +4855,7 @@ window.COURSE_DATA = {
    "id": "R12",
    "level": "畢業",
    "text": "單學期必修科目，修校內同名全學年課程時，依本表學分數採計；下學期課程可計入本院選修學分",
+   "textEn": "For a one-semester required course, if you take an NCCU full-year course with the same name, credits are counted as listed in this table; the second-semester course can count toward ICI elective credits.",
    "source": "學士班 p.3（特殊修課規定 6）",
    "status": "Claude 整理"
   },
@@ -4861,6 +4863,7 @@ window.COURSE_DATA = {
    "id": "R13",
    "level": "其他",
    "text": "三軌每學年開設主題將彈性調整與變動；鼓勵跨院修課；鼓勵至少 1 學期國際交換；替代科目請查學士班官網課程檢核表",
+   "textEn": "Topics offered in the three tracks may change from year to year. Taking courses in other colleges is encouraged, and so is spending at least one semester on international exchange. For substitute courses, see the course checklist on the bachelor's program website.",
    "source": "學士班 p.3（特殊修課規定 3、4、5、9）",
    "status": "Claude 整理"
   },
@@ -4868,6 +4871,7 @@ window.COURSE_DATA = {
    "id": "R15",
    "level": "能力第二層",
    "text": "AI微學程進階課「計算思維與人工智慧」「人工智慧方法與工具」：限選讀 EMI 課程，開課情形依當學期公告為準",
+   "textEn": "AI Micro-Program advanced courses \"Computational Thinking and Artificial Intelligence\" and \"Artificial Intelligence : Methods and Tools\": Enrolling EMI courses only. EMI courses are subject to the semester's official announcement.",
    "source": "AI微學程 p.1（備註欄）",
    "status": "Claude 整理"
   },
@@ -4875,6 +4879,7 @@ window.COURSE_DATA = {
    "id": "R16",
    "level": "能力第二層",
    "text": "AI微學程「深度學習：基礎及應用」為碩士班課程，大三大四由開課單位加簽",
+   "textEn": "AI Micro-Program: \"Deep Learning：Fundamentals and Applications\" is a master's course. Juniors and seniors need instructor-signed forms to add courses via the course unit.",
    "source": "AI微學程 p.1（備註欄）",
    "status": "Claude 整理"
   },
@@ -4882,6 +4887,7 @@ window.COURSE_DATA = {
    "id": "R18",
    "level": "能力第二層",
    "text": "永續微學程：同一授課教師所開設之課程，至多採計二門，合計以六學分為限",
+   "textEn": "Sustainability Micro-Program: A maximum of two courses, totaling no more than six credits, taught by the same instructor may be counted toward the requirements of this Micro-Program.",
    "source": "永續微學程 p.3（修課規定 2）",
    "status": "Claude 整理"
   }

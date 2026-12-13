@@ -247,7 +247,11 @@ def build_reminders(rules):
         use = r.get("網站怎麼用") or ""
         if "提醒文字" in use or r.get("編號") in EXTRA_REMINDERS:
             out.append({"id": r.get("編號"), "level": r.get("層級"), "text": r.get("規則"),
+                        "textEn": en_val(r, "規則（英文）"),  # S1 加的英文欄（2026-12-13）
                         "source": r.get("出處"), "status": r.get("狀態")})
+    # 規則分頁有英文欄時，網站顯示的每條提醒都要有英文
+    if rules and "規則（英文）" in rules[0]:
+        need_english([x["id"] for x in out if not x["textEn"]], "提醒")
     return out
 
 
