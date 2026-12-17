@@ -10,7 +10,7 @@ from pathlib import Path
 site = Path(__file__).resolve().parents[1]
 v = datetime.now().strftime("%Y%m%d%H%M%S")
 total = 0
-for page in [site / "index.html", site / "maps" / "index.html", site / "careers" / "index.html"]:
+for page in [site / "index.html", site / "maps" / "index.html", site / "careers" / "index.html", site / "programs" / "index.html"]:
     if not page.exists():
         continue
     text = page.read_text(encoding="utf-8")

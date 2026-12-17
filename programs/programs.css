@@ -1,0 +1,48 @@
+/* 學程比較頁：沿用 ../style.css，這裡只放這頁自己的樣式 */
+.en-note { margin: 6px 0 0; padding: 5px 10px; background: #e8f0fb; color: #1d4f91; border-radius: 6px; font-size: 14px; }
+.prog-nav { margin: 6px 0 0; }
+.ppage { padding: 14px 20px; max-width: 1400px; }
+.summary { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 6px 16px 12px; margin-bottom: 16px; }
+.summary h2 { margin-top: 12px; }
+.summary h3 { font-size: 15px; margin: 16px 0 6px; }
+.summary h3.sec { font-size: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+.summary h3.sec:first-child { border-top: none; padding-top: 0; }
+.summary p, .summary li { font-size: 14px; }
+.summary ul { padding-left: 20px; }
+.tbl-wrap { overflow-x: auto; }
+.summary table { border-collapse: collapse; width: 100%; font-size: 13.5px; margin: 6px 0 10px; }
+.summary th, .summary td { border: 1px solid var(--line); padding: 5px 8px; text-align: left; vertical-align: top; }
+.summary th { background: #f3f3ef; white-space: nowrap; }
+.prog-link { color: var(--accent); text-decoration: none; border-bottom: 1px dotted var(--accent); }
+.prog-link:hover { background: var(--accent-bg); }
+.ptools { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin-bottom: 6px; }
+.type-filter { display: flex; flex-wrap: wrap; gap: 6px; }
+.tf { border: 1px solid var(--line); background: var(--card); border-radius: 16px; padding: 4px 12px; cursor: pointer; font-size: 14px; color: var(--muted); }
+.tf.active { border-color: var(--accent); background: var(--accent-bg); color: #135c41; font-weight: 600; }
+.method-filter { font-size: 14px; color: var(--muted); }
+.method-filter select { font: inherit; padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px; max-width: 100%; }
+.pcards { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); align-items: start; }
+.rcard.prog { position: relative; cursor: pointer; padding-right: 74px; scroll-margin-top: 80px; }
+.rcard.prog.open { cursor: default; grid-column: 1 / -1; }
+.rcard.prog:hover { border-color: #b9bdb6; }
+.rcard.prog .ctype { display: inline-block; font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 8px; padding: 0 6px; margin-bottom: 4px; }
+.rcard.prog .name { font-weight: 700; font-size: 15px; }
+.rcard.prog .sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.rcard.prog .method { font-size: 13px; color: #135c41; margin-top: 6px; }
+.rcard.prog .cbody { cursor: text; margin-right: -60px; }
+.rcard.prog dl { display: grid; grid-template-columns: 9em 1fr; gap: 6px 12px; margin: 12px 0 0; font-size: 13.5px; }
+.rcard.prog dt { font-weight: 600; color: var(--muted); }
+.rcard.prog dd { margin: 0; }
+.rcard.prog .src { margin-top: 12px; font-size: 12px; color: var(--muted); word-break: break-all; }
+.rcard.prog .src ul { margin: 4px 0 6px; padding-left: 18px; }
+.rcard.prog .src a { color: var(--accent); }
+.card-toggle { position: absolute; top: 10px; right: 10px; border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 1px 9px; font-size: 12px; color: var(--muted); cursor: pointer; }
+.ici { border-color: #f2c94c; }
+@media (max-width: 860px) {
+  .ppage { padding: 10px; }
+  .summary { padding: 4px 10px 10px; }
+  .summary table { min-width: 640px; }  /* 手機：表格不擠成一兩個字一行，在框內左右捲 */
+  .pcards { grid-template-columns: 1fr; }
+  .rcard.prog dl { grid-template-columns: 1fr; gap: 2px; }
+  .rcard.prog dt { margin-top: 8px; }
+}

@@ -11,7 +11,8 @@
     here: "You are here",
     collapse: "Got it, hide this",
     expand: "How does it work?",
-    reference: "Reference: tree view and floating map"
+    reference: "Reference: tree view and floating map",
+    programs: "For faculty: Global Studies programs worldwide"
   };
   var TEXT = {
     label: "網站怎麼運作",
@@ -23,7 +24,8 @@
     here: "你在這裡",
     collapse: "我看懂了，收起來",
     expand: "怎麼運作？",
-    reference: "參考版：樹狀圖與浮動地圖"
+    reference: "參考版：樹狀圖與浮動地圖",
+    programs: "同事參考：各國 Global Studies 學程"
   };
   if (root.I18N && root.I18N.lang === "en") TEXT = TEXT_EN; // 英文模式（js/i18n.js）
   var KEY = "ici-flow-collapsed-v1";
@@ -43,6 +45,8 @@
     });
   }
   function referenceHref(page) { return (page === "careers" ? "../" : "") + "maps/index.html"; }
+  // 給同事看的學程比較頁（第十九段；不算學生的步驟）
+  function programsHref(page) { return (page === "careers" ? "../" : "") + "programs/index.html"; }
   var TARGET = { 1: "side", 2: "recipeSection" }; // 主頁裡 ①② 對到的區塊
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]; }); }
@@ -65,7 +69,8 @@
           "</li>";
       }).join("") + "</ol>" +
         "<div class='flow-side'><button type='button' class='flow-toggle'>" + (col ? TEXT.expand : TEXT.collapse) + "</button>" +
-        "<a class='flow-ref' href='" + esc(referenceHref(page)) + "'>" + TEXT.reference + "</a></div>";
+        "<a class='flow-ref' href='" + esc(referenceHref(page)) + "'>" + TEXT.reference + "</a>" +
+        "<a class='flow-ref' href='" + esc(programsHref(page)) + "'>" + TEXT.programs + "</a></div>";
       el.querySelector(".flow-toggle").addEventListener("click", function () { setCollapsed(!isCollapsed()); draw(); });
     }
     draw();
@@ -98,7 +103,7 @@
     }
   }
 
-  var api = { steps: steps, referenceHref: referenceHref, TARGET: TARGET, TEXT: TEXT, mount: mount };
+  var api = { steps: steps, referenceHref: referenceHref, programsHref: programsHref, TARGET: TARGET, TEXT: TEXT, mount: mount };
   root.Flow = api;
   if (typeof module !== "undefined") module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

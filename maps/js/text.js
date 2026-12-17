@@ -91,6 +91,7 @@
     // 第十七段（英文版）新增：頁面固定字、顯示用的類別表、標點
     backMain: "← 回到能力卡（主頁）",
     toCareers: "能力組合 × 職涯案例 →",
+    toPrograms: "同事參考：各國 Global Studies 學程 →",
     refNote: "這一頁是改版前的兩種圖（樹狀圖、浮動地圖），保留給院辦參考。勾的課和主頁共用。",
     showE: "顯示學院選修課",
     treeAria: "課程樹狀圖",
@@ -204,6 +205,7 @@
     credit: "credits",
     backMain: "← Back to ability cards (main page)",
     toCareers: "Abilities × career cases →",
+    toPrograms: "For faculty: Global Studies programs worldwide →",
     refNote: "This page keeps the two earlier diagrams (tree view and floating map) for the college office's reference. Checked courses are shared with the main page.",
     showE: "Show college electives",
     treeAria: "Course tree",

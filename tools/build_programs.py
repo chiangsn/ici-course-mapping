@@ -1,0 +1,205 @@
+"""把 S5 的 Global Studies 學程比較（S5_programs/，只讀）轉成網站「同事參考」頁讀的資料檔 programs/data/programs.js。
+
+用法（在專案根目錄）：
+    python -I -X utf8 S2_site/tools/build_programs.py
+    python -I -X utf8 S2_site/tools/build_programs.py --show-ici      （把「和 ICI 三軌的對照」也寫進資料檔）
+    python -I -X utf8 S2_site/tools/build_programs.py --out 別的輸出.js   （測試用）
+
+- 學程資料：`全球研究學程.xlsx`「學程」分頁（正本）。
+- 比較文字：`比較.md` 第一、二節（第三節「和 ICI 三軌的對照」預設不寫進資料檔，D-42：放公開網站前要使用者決定；
+  要顯示時把下面 SHOW_ICI 改成 True，或加 --show-ici 重跑）。
+- 原文（`S5_programs/原文/`）不上網站，只放 S5 用自己的話整理的內容和出處網址。
+S5 改了資料，重跑這支就好。
+"""
+import argparse
+import html
+import json
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+import openpyxl
+
+SHOW_ICI = False  # 「和 ICI 三軌的對照」要不要寫進網站資料檔（D-42：預設不寫，等使用者決定）
+
+ROOT = Path(__file__).resolve().parents[2]
+SRC_DIR = ROOT / "S5_programs"
+DEFAULT_OUT = ROOT / "S2_site" / "programs" / "data" / "programs.js"
+FIELDS = ["學位", "修業年限", "總學分", "共同核心", "研究方法要求", "語言要求", "專業方向分法", "方向清單", "每個方向要修多少",
+          "實習", "海外或田野", "總結專題或論文", "職涯課程或輔導", "其他特色", "備註"]
+
+
+def fail(msg):
+    print("錯誤：" + msg, file=sys.stderr)
+    sys.exit(1)
+
+
+def read_programs(xlsx):
+    wb = openpyxl.load_workbook(xlsx, read_only=True, data_only=True)
+    if "學程" not in wb.sheetnames:
+        fail("xlsx 裡找不到「學程」分頁")
+    rows = list(wb["學程"].iter_rows(values_only=True))
+    head = list(rows[0])
+    out, seen = [], set()
+    for r in rows[1:]:
+        d = dict(zip(head, r))
+        code = d.get("編號")
+        if not code:
+            continue
+        if code in seen:
+            fail(f"編號重複：{code}")
+        seen.add(code)
+        urls = [u.strip() for u in str(d.get("出處網址") or "").split("\n") if u.strip()]
+        if not urls or not all(re.match(r"https?://", u) for u in urls):
+            fail(f"{code} 的出處網址不是網址：{d.get('出處網址')!r}")
+        if not d.get("擷取日期"):
+            fail(f"{code} 沒有擷取日期")
+        out.append({
+            "id": code, "region": d.get("地區"), "school": d.get("學校"), "country": d.get("國家"),
+            "name": d.get("學程名稱"), "year": d.get("依據的年度"), "date": str(d.get("擷取日期")),
+            "source": d.get("來源"), "urls": urls,
+            "fields": [[k, str(d.get(k)).strip()] for k in FIELDS if d.get(k) not in (None, "")],
+        })
+    return out
+
+
+def split_sections(md):
+    """比較.md 用「## 一、」「## 二、」「## 三、」分節。回傳 {編號: (標題, 內文)}。"""
+    parts = re.split(r"^## ", md, flags=re.M)
+    sec = {}
+    for p in parts[1:]:
+        title, _, body = p.partition("\n")
+        key = title.strip()[:1]
+        sec[key] = (title.strip(), body)
+    return sec
+
+
+def method_table(body1):
+    """第一節的「分法」表：每列的分法名稱、學校數、學校（代號＋簡稱）。回傳 (分法清單, {代號: 簡稱}, {代號: 分法})。"""
+    methods, alias, of = [], {}, {}
+    for line in body1.splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) < 4 or not line.strip().startswith("|") or cells[0] in ("分法",) or set(cells[0]) <= set("-: "):
+            continue
+        name = re.sub(r"\*\*(.+?)\*\*", r"\1", cells[0])
+        codes = re.findall(r"\b([NUEAP]\d{2})\s+([^、（(]+?)(?=（|\(|、|$)", cells[2])
+        if not codes:
+            continue
+        methods.append({"name": name, "count": int(re.sub(r"\D", "", cells[1]) or 0), "how": cells[3]})
+        for c, short in codes:
+            alias[c] = short.strip()
+            of[c] = name
+        if int(re.sub(r"\D", "", cells[1]) or 0) != len(codes):
+            fail(f"比較.md 分法「{name}」寫 {cells[1]} 校，但列了 {len(codes)} 個代號")
+    return methods, alias, of
+
+
+def md_to_html(md, link):
+    """很簡單的 Markdown → HTML（表格、清單、### 標題、粗體）；文字裡的學校名換成連到下面卡片的連結。"""
+    out, para, lst, tbl = [], [], [], []
+
+    def inline(t):
+        t = html.escape(t, quote=False)
+        t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+        return link(t)
+
+    def flush():
+        nonlocal para, lst, tbl
+        if para:
+            out.append("<p>" + inline(" ".join(para)) + "</p>")
+        if lst:
+            out.append("<ul>" + "".join("<li>" + inline(x) + "</li>" for x in lst) + "</ul>")
+        if tbl:
+            rows = [[c.strip() for c in r.strip().strip("|").split("|")] for r in tbl if not re.match(r"^\|?[\s:|-]+\|?$", r.strip())]
+            h = "<div class='tbl-wrap'><table><thead><tr>" + "".join("<th>" + inline(c) + "</th>" for c in rows[0]) + "</tr></thead><tbody>"
+            h += "".join("<tr>" + "".join("<td>" + inline(c) + "</td>" for c in r) + "</tr>" for r in rows[1:])
+            out.append(h + "</tbody></table></div>")
+        para, lst, tbl = [], [], []
+
+    for line in md.splitlines():
+        s = line.rstrip()
+        if not s.strip() or s.strip() == "---":
+            flush()
+        elif s.startswith("### "):
+            flush()
+            out.append("<h3>" + inline(s[4:]) + "</h3>")
+        elif s.lstrip().startswith("|"):
+            if para or lst:
+                flush()
+            tbl.append(s)
+        elif re.match(r"^\s*[-*] ", s):
+            if para or tbl:
+                flush()
+            lst.append(re.sub(r"^\s*[-*] ", "", s))
+        else:
+            if lst or tbl:
+                flush()
+            para.append(s.strip())
+    flush()
+    return "\n".join(out)
+
+
+def make_linker(alias):
+    """學校簡稱（或「代號 簡稱」）→ 連到卡片 #prog-代號。英文簡稱前後不能接英文字母（避免 Essex 對到 Sussex 之類）。"""
+    keys = sorted(set(list(alias.items())), key=lambda kv: -len(kv[1]))
+    pats = []
+    for code, short in keys:
+        esc = re.escape(html.escape(short, quote=False))
+        guard_l = r"(?<![A-Za-z])" if re.match(r"[A-Za-z]", short) else ""
+        guard_r = r"(?![A-Za-z])" if re.search(r"[A-Za-z]$", short) else ""
+        pats.append((code, re.compile(r"(?:" + code + r"\s+)?" + guard_l + esc + guard_r)))
+    big = re.compile("|".join("(?P<c" + code + ">" + p.pattern + ")" for code, p in pats))
+
+    def link(text):
+        # 只換標籤外面的文字
+        parts = re.split(r"(<[^>]+>)", text)
+        for i, part in enumerate(parts):
+            if part.startswith("<"):
+                continue
+            parts[i] = big.sub(lambda m: "<a class='prog-link' href='#prog-" + m.lastgroup[1:] + "' data-prog='" + m.lastgroup[1:] + "'>" + m.group(0) + "</a>", part)
+        return "".join(parts)
+    return link
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=str(DEFAULT_OUT))
+    ap.add_argument("--show-ici", action="store_true", help="把「和 ICI 三軌的對照」寫進資料檔")
+    args = ap.parse_args()
+    show_ici = SHOW_ICI or args.show_ici
+
+    programs = read_programs(SRC_DIR / "全球研究學程.xlsx")
+    md = (SRC_DIR / "比較.md").read_text(encoding="utf-8")
+    sec = split_sections(md)
+    for k in ("一", "二"):
+        if k not in sec:
+            fail(f"比較.md 找不到第{k}節")
+    methods, alias, method_of = method_table(sec["一"][1])
+    codes = {p["id"] for p in programs}
+    if set(alias) != codes:
+        fail("比較.md 分法表的學校和 xlsx 對不上：少了 " + "、".join(sorted(codes - set(alias))) + "；多了 " + "、".join(sorted(set(alias) - codes)))
+    link = make_linker(alias)
+    for p in programs:
+        p["short"] = alias[p["id"]]
+        p["method"] = method_of[p["id"]]
+    summary = [{"title": sec[k][0], "html": md_to_html(sec[k][1], link)} for k in ("一", "二")]
+    data = {
+        "sourceDate": max(p["date"] for p in programs),
+        "regions": [r for r, _ in Counter(p["region"] for p in programs).most_common()],
+        "methods": methods, "programs": programs, "summary": summary, "showIci": show_ici,
+    }
+    if show_ici:
+        if "三" not in sec:
+            fail("比較.md 找不到第三節（和 ICI 三軌的對照）")
+        data["ici"] = {"title": sec["三"][0], "html": md_to_html(sec["三"][1], link)}
+
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text("// 這個檔案由 tools/build_programs.py 從 S5_programs/ 自動產生，請不要手改。\n"
+                   "window.PROGRAM_DATA = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
+    print(f"完成：{len(programs)} 個學程、{len(methods)} 種分法，「和 ICI 三軌的對照」{'有' if show_ici else '沒有'}寫進資料檔 → {out}")
+
+
+if __name__ == "__main__":
+    main()
