@@ -21,7 +21,7 @@ from pathlib import Path
 
 import openpyxl
 
-SHOW_ICI = False  # 「和 ICI 三軌的對照」要不要寫進網站資料檔（D-42：預設不寫，等使用者決定）
+SHOW_ICI = True  # 「和 ICI 三軌的對照」要不要寫進網站資料檔（D-42 預設不寫；使用者 2026-12-17 決定公開）
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC_DIR = ROOT / "S5_programs"

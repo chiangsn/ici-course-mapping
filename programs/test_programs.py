@@ -118,8 +118,12 @@ with tempfile.TemporaryDirectory() as d:
     check("每個連結都指到存在的卡", R.get("badLinks") == [], R.get("badLinks"))
     check("篩成北美後點 NUS：篩選清掉、NUS 那張卡展開", R.get("jumpOpen") and R.get("jumpAll") == 30)
     print("情境 4：和 ICI 三軌的對照")
-    check("預設：網站資料檔裡沒有「和 ICI 三軌的對照」", "和 ICI" not in raw and "ici" not in data and data.get("showIci") is False)
-    check("預設：頁面上沒有顯示", R.get("ici") is False)
+    # 使用者 2026-12-17 決定公開（build_programs.py 的 SHOW_ICI = True）；這裡檢查網站資料和頁面跟著設定走
+    src = (SITE / "tools" / "build_programs.py").read_text(encoding="utf-8")
+    on = bool(re.search(r"^SHOW_ICI = True", src, re.M))
+    check("設定是「" + ("公開" if on else "不公開") + "」：網站資料檔" + ("有" if on else "沒有") + "「和 ICI 三軌的對照」",
+          (("ici" in data) == on) and (data.get("showIci") is on))
+    check("頁面" + ("有" if on else "沒有") + "顯示", R.get("ici") is on)
     site2 = d / "site"
     shutil.copytree(SITE, site2, ignore=shutil.ignore_patterns(".git", "screenshots"))
     subprocess.run([sys.executable, "-I", "-X", "utf8", str(SITE / "tools" / "build_programs.py"), "--show-ici",
