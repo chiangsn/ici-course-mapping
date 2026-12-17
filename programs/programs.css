@@ -76,6 +76,14 @@
 .vc.dreq { background: #2b6cb0; border-color: #2b6cb0; }
 .vc.dgrp { background: #e8f0fb; border-color: #8fb3e0; color: #1d4f91; }
 .lg-t { font-weight: 600; }
+/* 本院（ICI，第二十一段） */
+#vizChart .pt.home { fill: #1f2328; stroke: #fff; stroke-width: 2; }
+#vizChart .pt.home:hover, #vizChart .pt.home:focus { stroke: #f2c94c; stroke-width: 3; }
+#vizChart .home-label { font-size: 13px; font-weight: 700; fill: #1f2328; paint-order: stroke; stroke: #fff; stroke-width: 4px; pointer-events: none; }
+.star { color: #1f2328; margin-right: 3px; }
+.vmatrix tr.home td, .vmatrix tr.home .sch { background: #eef4ff; border-bottom: 2px solid #2b6cb0; }
+.vmatrix tr.home.hl td, .vmatrix tr.home.hl .sch { background: #fff4d6; }
+.ici-link { color: #1f2328; font-weight: 700; }
 @media (max-width: 860px) {
   .chart-wrap { max-width: 100%; overflow-x: auto; }
   #vizChart { min-width: 600px; }  /* 手機：圖不縮得太小，點才點得到；可以左右捲 */

@@ -141,7 +141,7 @@
       if (s) { var c = s.getAttribute("data-sort"); vstate.sort = vstate.sort === c ? null : c; drawMatrix(); return; }
       var v = e.target.closest(".vc[data-prog]");
       if (v) {
-        var p = byId[v.getAttribute("data-prog")], col = v.getAttribute("data-col");
+        var p = byId[v.getAttribute("data-prog")] || (D.viz.home && D.viz.home.id === v.getAttribute("data-prog") ? D.viz.home : null), col = v.getAttribute("data-col");
         $("vizInfo").hidden = false;
         $("vizInfo").innerHTML = "<b>" + esc(p.short + "・" + col + "：" + v.getAttribute("data-v")) + "</b>　依據：" + esc(p.viz.cells[col].basis || "（沒有寫）") +
           (col === "選方向" && p.viz.hard ? "<br><span class='note'>難分類說明：" + esc(p.viz.hard) + "</span>" : "");

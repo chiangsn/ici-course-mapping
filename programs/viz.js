@@ -45,15 +45,32 @@
     var ys = el("text", { x: 36, y: Tp + ph / 2, "class": "axis-sub", "text-anchor": "middle", transform: "rotate(-90 36 " + (Tp + ph / 2) + ")" }, g);
     ys.textContent = "實習、海外或田野、總結專題、職涯課中必修的項數";
     // 點：同一格的散開排
-    var groups = {};
-    data.programs.forEach(function (p) { var key = p.viz.x + "," + p.viz.y; (groups[key] = groups[key] || []).push(p); });
+    var groups = {}, home = data.viz.home;
+    // 本院（ICI）排在同一格的最後一個，最後才畫，所以在最上層、不會被蓋住
+    data.programs.concat(home ? [home] : []).forEach(function (p) { var key = p.viz.x + "," + p.viz.y; (groups[key] = groups[key] || []).push(p); });
+    var later = [];
     Object.keys(groups).forEach(function (key) {
       var list = groups[key];
       list.forEach(function (p, i) {
         var off = spread(list.length, i, cw, ch);
         var cx = L + (p.viz.x + 0.5) * cw + off[0], cy = Tp + (4 - p.viz.y + 0.5) * ch + off[1];
+        if (p.home) { later.push([p, cx, cy]); return; }
         var c = el("circle", { cx: cx, cy: cy, r: 10, fill: REGION_COLOR[p.region] || "#555", "class": "pt", tabindex: "0", role: "button",
-                              "data-prog": p.id, "data-x": p.viz.x, "data-y": p.viz.y, "aria-label": p.school + "（" + p.name + "）" }, g);
+                              "data-prog": p.id, "data-x": p.viz.x, "data-y": p.viz.y, "data-cx": cx, "data-cy": cy, "aria-label": p.school + "（" + p.name + "）" }, g);
+        bindPoint(c, p, cx, cy);
+      });
+    });
+    // 本院：深色星號、比較大、白色外框，旁邊直接標「ICI（本院）」
+    later.forEach(function (x) {
+      var p = x[0], cx = x[1], cy = x[2], pts = [];
+      for (var k = 0; k < 10; k++) { var a = Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? 7 : 16; pts.push((cx + rr * Math.cos(a)).toFixed(1) + "," + (cy - rr * Math.sin(a)).toFixed(1)); }
+      var st = el("polygon", { points: pts.join(" "), "class": "pt home", tabindex: "0", role: "button",
+                               "data-prog": p.id, "data-x": p.viz.x, "data-y": p.viz.y, "data-cx": cx, "data-cy": cy, "aria-label": p.school + "（" + p.name + "）" }, g);
+      // 標籤放在星號右邊、同一高度（ICI 是同一格最後一個點，右邊那個位置是空的；放下面會壓到橫軸刻度）
+      var lb = el("text", { x: cx + 19, y: cy + 5, "class": "home-label" }, g); lb.textContent = "ICI（本院）";
+      bindPoint(st, p, cx, cy);
+    });
+    function bindPoint(c, p, cx, cy) {
         el("title", {}, c).textContent = p.school + "・" + p.name;
         function show(e) {
           tip.innerHTML = "<b>" + esc(p.school) + "</b><br>" + esc(p.name) + "<br><span>" + esc(p.region) + "・x " + p.viz.x + "・y " + p.viz.y + "</span>";
@@ -66,14 +83,13 @@
         c.addEventListener("mouseleave", function () { tip.hidden = true; });
         c.addEventListener("click", function (e) { show(e); onSelect(p.id); });
         c.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(e); onSelect(p.id); } });
-      });
-    });
+    }
   }
 
   function legendRegions(div, data) {
     div.innerHTML = data.regions.map(function (r) {
       return "<span><i class='rdot' style='background:" + (REGION_COLOR[r] || "#555") + "'></i>" + esc(r) + "</span>";
-    }).join("");
+    }).join("") + (data.viz && data.viz.home ? "<span><b class='star'>★</b>ICI（本院）</span>" : "");
   }
 
   // ---- B 特色矩陣 ----
@@ -98,9 +114,16 @@
       if (state.group === "x" || state.group === "y") groups.sort(function (a, b) { return a[0] < b[0] ? -1 : 1; });
       if (state.group === "region") groups.sort(function (a, b) { return data.regions.indexOf(a[0]) - data.regions.indexOf(b[0]); });
     } else groups = [[null, order]];
+    var home = meta.home;
     var h = "<thead><tr><th class='sch'>學校</th>" + cols.map(function (c) {
       return "<th><button type='button' class='sort" + (state.sort === c ? " on" : "") + "' data-sort='" + esc(c) + "' aria-pressed='" + (state.sort === c) + "'>" + esc(c) + (state.sort === c ? " ▲" : "") + "</button></th>";
     }).join("") + "</tr></thead><tbody>";
+    // 本院（ICI）固定在最上面一列，排序、分群都不動；沒有學程卡，學校名連到頁面上「和 ICI 三軌的對照」
+    if (home) {
+      h += "<tr data-row='" + home.id + "' class='home" + (state.hl === home.id ? " hl" : "") + "'><td class='sch'>" +
+        (document.getElementById("iciSection") && !document.getElementById("iciSection").hidden ? "<a href='#iciSection' class='ici-link'>★ ICI（本院）</a>" : "<b>★ ICI（本院）</b>") +
+        "</td>" + cols.map(function (c) { return "<td>" + cellHtml(home, c) + "</td>"; }).join("") + "</tr>";
+    }
     groups.forEach(function (g) {
       if (g[0] !== null) h += "<tr class='grp'><td class='sch' colspan='1'>" + esc(g[0]) + "（" + g[1].length + "）</td><td colspan='" + cols.length + "'></td></tr>";
       g[1].forEach(function (p) {

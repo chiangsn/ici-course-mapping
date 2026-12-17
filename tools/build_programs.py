@@ -172,7 +172,7 @@ def read_viz(path, programs):
     if len(cols) != 7:
         fail(f"視覺化編碼的欄位應該是 7 個，現在是 {len(cols)} 個")
     ycols = meta.get("y計算欄", [])
-    by = {}
+    by, home = {}, []
     for it in items:
         code = it.get("編號")
         if code in by:
@@ -190,14 +190,21 @@ def read_viz(path, programs):
             cells[c] = {"v": cell["值"], "basis": cell.get("依據") or ""}
         if ycols and y != sum(1 for c in ycols if cells[c]["v"] == "必修"):
             fail(f"{code} 的 y={y}，但 {'、'.join(ycols)} 裡必修的有 {sum(1 for c in ycols if cells[c]['v'] == '必修')} 格")
-        by[code] = {"x": x, "y": y, "xNote": it.get("x說明"), "hard": it.get("難分類說明"), "cells": cells, "source": it.get("來源")}
+        v = {"x": x, "y": y, "xNote": it.get("x說明"), "hard": it.get("難分類說明"), "cells": cells, "source": it.get("來源")}
+        if it.get("是本院"):
+            # 本院（ICI，第二十一段，D-44）：沒有學程卡，畫在兩張圖裡
+            home.append({"id": code, "school": it.get("學校"), "name": it.get("學程名稱"), "region": it.get("地區"), "short": "ICI", "home": True, "viz": v})
+            continue
+        by[code] = v
+    if len(home) > 1:
+        fail(f"視覺化編碼裡「是本院」的有 {len(home)} 筆，應該剛好一筆")
     codes = {p["id"] for p in programs}
     if set(by) != codes:
         fail("視覺化編碼的學程和 xlsx 對不上：少了 " + "、".join(sorted(codes - set(by))) + "；多了 " + "、".join(sorted(set(by) - codes)))
     for p in programs:
         p["viz"] = by[p["id"]]
     return {"columns": cols, "values": meta["欄位"], "xTicks": meta.get("x刻度", {}), "yColumns": ycols,
-            "note": meta.get("說明"), "date": meta.get("建立日期")}
+            "note": meta.get("說明"), "date": meta.get("建立日期"), "home": home[0] if home else None}
 
 
 def main():
