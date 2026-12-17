@@ -3,7 +3,7 @@
   var D = window.PROGRAM_DATA, T = window.TEXT, I18N = window.I18N, PL = window.ProgramLogic;
   var PT = {
     title: "各國 Global Studies 學程比較（同事參考）",
-    notice: function (ym) { return "這頁給老師和院辦參考：整理世界各地 " + D.programs.length + " 個 Global Studies 學士班，看它們怎麼分專業方向、怎麼接到職涯。資料由 Claude 從各校官網整理（" + ym + "），可能有遺漏或把部分情況寫成全部，請以各校官網為準。上面兩張圖的分類也是 Claude 做的，可能有誤。"; },
+    notice: function (ym) { return "這頁給老師和院辦參考：整理世界各地 " + D.programs.length + " 個 Global Studies 學士班，看它們怎麼分專業方向、怎麼接到職涯。資料由 Claude 從各校官網整理（" + ym + "），可能有遺漏或把部分情況寫成全部，請以各校官網為準。上面幾張圖的分類和分數也是 Claude 做的，可能有誤。"; },
     enNote: "This page is for faculty and staff and is available in Chinese only for now.",
     backMain: "← 回到能力卡（主頁）",
     toCareers: "能力組合 × 職涯案例 →",
@@ -132,7 +132,7 @@
   if (D.viz) {
     $("vizA").hidden = false; $("vizB").hidden = false;
     Viz.legendRegions($("regionLegend"), D);
-    Viz.legendCells($("cellLegend"));
+    Viz.legendCells($("cellLegend"), D);
     Viz.chart($("vizChart"), $("vizTip"), D, selectProg);
     drawMatrix();
     $("vizGroup").addEventListener("change", function () { vstate.group = this.value; drawMatrix(); });
@@ -148,6 +148,38 @@
         vstate.hl = p.id; [].forEach.call(document.querySelectorAll("#vizMatrix tr[data-row]"), function (r) { r.classList.toggle("hl", r.getAttribute("data-row") === p.id); });
       }
     });
+  }
+  // ---- 議題地圖＋雷達圖（第二十二段，D-46）：S5 的議題編碼有進資料檔才畫 ----
+  if (D.issues) {
+    var iss = D.issues, picks = [iss.similar[0], ""];
+    var homeId = iss.schools.filter(function (s) { return s.home; })[0].id;
+    var shortOf = function (s) { return byId[s.id] ? byId[s.id].short : s.school; };
+    var others = iss.schools.filter(function (s) { return !s.home; }).slice()
+      .sort(function (a, b) { return (b.sim || 0) - (a.sim || 0) || (a.id < b.id ? -1 : 1); });
+    function opts(withNone) {
+      return (withNone ? "<option value=''>（不選）</option>" : "") + others.map(function (s) {
+        return "<option value='" + s.id + "'>" + esc(shortOf(s)) + "（" + esc(s.region) + "，相似度 " + (s.sim == null ? "–" : s.sim.toFixed(2)) + "）</option>";
+      }).join("");
+    }
+    $("radarPick1").innerHTML = opts(false);
+    $("radarPick2").innerHTML = opts(true);
+    function drawRadar() {
+      $("radarPick1").value = picks[0]; $("radarPick2").value = picks[1];
+      Viz.radar($("radarChart"), $("radarLegend"), D, [homeId].concat(picks.filter(Boolean)));
+    }
+    $("radarPick1").addEventListener("change", function () { picks[0] = this.value; if (picks[1] === picks[0]) picks[1] = ""; drawRadar(); });
+    $("radarPick2").addEventListener("change", function () { picks[1] = this.value === picks[0] ? "" : this.value; drawRadar(); });
+    $("vizC").hidden = false;
+    Viz.legendRegions($("issueLegend"), D);
+    Viz.issueMap($("issueMap"), $("issueTip"), D, function (id) {
+      if (id === homeId) return;   // ICI 本來就固定在雷達圖上
+      picks[0] = id; if (picks[1] === id) picks[1] = ""; drawRadar();
+    });
+    var ex = iss.explained || [0, 0];
+    $("issueExplained").textContent = "這張圖的兩條軸合計解釋了分數差異的 " + ((ex[0] + ex[1]) * 100).toFixed(1) + "%（橫軸 " + (ex[0] * 100).toFixed(1) + "%、縱軸 " + (ex[1] * 100).toFixed(1) + "%），所以是近似的位置。" +
+      (iss.excluded.length ? "7 類分數全是 0、沒畫進圖的學校：" + iss.excluded.map(function (id) { return byId[id] ? byId[id].short : id; }).join("、") + "。" : "");
+    $("radarDefault").textContent = "預設疊的是 7 類分數跟 ICI 最像的 " + shortOf(iss.schools.filter(function (s) { return s.id === iss.similar[0]; })[0]) + "。";
+    drawRadar();
   }
   // 示範用網址：#prog-A12（直接展開那個學程）、#region=亞洲、#method=不分方向
   var h = decodeURIComponent(location.hash), m;

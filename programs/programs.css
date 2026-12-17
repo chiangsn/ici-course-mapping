@@ -96,3 +96,36 @@
   .rcard.prog dl { grid-template-columns: 1fr; gap: 2px; }
   .rcard.prog dt { margin-top: 8px; }
 }
+
+/* 第二十二段：議題地圖、雷達圖 */
+.issues-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr); gap: 18px; align-items: start; }
+.issues-grid > div { min-width: 0; }
+#issueMap { width: 100%; height: auto; display: block; }
+#issueMap .mapbg { fill: #fafaf8; stroke: #e6e6e2; }
+#issueMap .zero { stroke: #d5d5cf; stroke-dasharray: 4 4; }
+#issueMap .tick { font-size: 11px; fill: #5f6670; }
+#issueMap .pt { stroke: #fff; stroke-width: 2; cursor: pointer; }
+#issueMap .pt:hover, #issueMap .pt:focus { stroke: #1f2328; stroke-width: 3; outline: none; }
+#issueMap .pt.home { fill: #1f2328; }
+#issueMap .pt.home:hover, #issueMap .pt.home:focus { stroke: #f2c94c; }
+#issueMap .topic-mk { fill: #9b2c2c; }
+#issueMap .leader { stroke: #9b2c2c; stroke-width: 1.3; }
+#issueMap .leader.home-label { stroke: #1f2328; }
+#issueMap .topic-label { font-size: 14px; font-weight: 700; fill: #9b2c2c; paint-order: stroke; stroke: #fff; stroke-width: 4px; pointer-events: none; }
+#issueMap .home-label { font-size: 13px; font-weight: 700; fill: #1f2328; paint-order: stroke; stroke: #fff; stroke-width: 4px; pointer-events: none; }
+.radar-box .sec { margin-top: 0; }
+.radar-tools { flex-direction: column; align-items: flex-start; gap: 6px; }
+.radar-tools select { max-width: 100%; }
+#radarChart { width: 100%; max-width: 440px; height: auto; display: block; }
+#radarChart .ring { fill: none; stroke: #d5d5cf; }
+#radarChart .spoke { stroke: #e2e2dc; }
+#radarChart .rlabel { font-size: 12px; fill: #9b2c2c; font-weight: 600; }
+#radarChart .rtick { font-size: 10px; fill: #8a9099; }
+#radarChart .series { stroke-width: 2.5; fill-opacity: 0.08; }
+#radarChart .series.s0 { fill-opacity: 0.14; stroke-width: 3; }
+.rlegend { display: flex; flex-direction: column; gap: 3px; font-size: 13px; }
+.rleg svg { vertical-align: middle; margin-right: 6px; }
+@media (max-width: 760px) {
+  .issues-grid { grid-template-columns: 1fr; }
+  #issueMap { min-width: 600px; }
+}

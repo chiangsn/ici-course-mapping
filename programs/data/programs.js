@@ -172,6 +172,10 @@ window.PROGRAM_DATA = {
      "職涯課排進課表": {
       "v": "原文沒寫",
       "basis": "只有職涯資源頁"
+     },
+     "資料／AI 專攻": {
+      "v": "沒有",
+      "basis": "沒有"
      }
     },
     "source": "Claude 起草"
@@ -295,6 +299,10 @@ window.PROGRAM_DATA = {
      "職涯課排進課表": {
       "v": "原文沒寫",
       "basis": "只有職涯資源頁"
+     },
+     "資料／AI 專攻": {
+      "v": "沒有",
+      "basis": "沒有"
      }
     },
     "source": "Claude 起草"
@@ -414,6 +422,10 @@ window.PROGRAM_DATA = {
      "職涯課排進課表": {
       "v": "原文沒寫",
       "basis": "系網沒有職涯內容"
+     },
+     "資料／AI 專攻": {
+      "v": "沒有",
+      "basis": "沒有"
      }
     },
     "source": "Claude 起草"
@@ -532,6 +544,10 @@ window.PROGRAM_DATA = {
      "職涯課排進課表": {
       "v": "原文沒寫",
       "basis": "只有實習諮詢"
+     },
+     "資料／AI 專攻": {
+      "v": "沒有",
+      "basis": "沒有"
      }
     },
     "source": "Claude 起草"
@@ -653,6 +669,10 @@ window.PROGRAM_DATA = {
      "職涯課排進課表": {
       "v": "原文沒寫",
       "basis": "有職涯顧問、沒提課程"
+     },
+     "資料／AI 專攻": {
+      "v": "沒有",
+      "basis": "沒有"
      }
     },
     "source": "Claude 起草"
@@ -772,6 +792,10 @@ window.PROGRAM_DATA = {
      "職涯課排進課表": {
       "v": "必修",
       "basis": "全院職涯準備課2門"
+     },
+     "資料／AI 專攻": {
+      "v": "沒有",
+      "basis": "沒有"
      }
     },
     "source": "Claude 起草"
@@ -892,6 +916,10 @@ window.PROGRAM_DATA = {
      "職涯課排進課表": {
       "v": "沒有",
       "basis": "主修規定沒有職涯課"
+     },
+     "資料／AI 專攻": {
+      "v": "沒有",
+      "basis": "沒有"
      }
     },
     "source": "Claude 起草"
@@ -1008,6 +1036,10 @@ window.PROGRAM_DATA = {
      "職涯課排進課表": {
       "v": "原文沒寫",
       "basis": "只提職涯中心找實習"
+     },
+     "資料／AI 專攻": {
+      "v": "沒有",
+      "basis": "沒有"
      }
     },
     "source": "Claude 起草"
@@ -1125,6 +1157,10 @@ window.PROGRAM_DATA = {
      "職涯課排進課表": {
       "v": "沒有",
       "basis": "主修規定沒有職涯課"
+     },
+     "資料／AI 專攻": {
+      "v": "沒有",
+      "basis": "沒有"
      }
     },
     "source": "Claude 起草"
@@ -1246,6 +1282,10 @@ window.PROGRAM_DATA = {
      "職涯課排進課表": {
       "v": "沒有",
       "basis": "主修規定沒有職涯課"
+     },
+     "資料／AI 專攻": {
+      "v": "沒有",
+      "basis": "沒有"
      }
     },
     "source": "Claude 起草"
@@ -1366,6 +1406,10 @@ window.PROGRAM_DATA = {
      "職涯課排進課表": {
       "v": "必修",
       "basis": "大一CS107必修0學分"
+     },
+     "資料／AI 專攻": {
+      "v": "沒有",
+      "basis": "沒有"
      }
     },
     "source": "Claude 起草"
@@ -1483,6 +1527,10 @@ window.PROGRAM_DATA = {
      "職涯課排進課表": {
       "v": "原文沒寫",
       "basis": "只有學校職涯團隊"
+     },
+     "資料／AI 專攻": {
+      "v": "沒有",
+      "basis": "沒有"
      }
     },
     "source": "Claude 起草"
@@ -1600,6 +1648,10 @@ window.PROGRAM_DATA = {
      "職涯課排進課表": {
       "v": "原文沒寫",
       "basis": "有就業經理、沒提課程"
+     },
+     "資料／AI 專攻": {
+      "v": "沒有",
+      "basis": "沒有"
      }
     },
     "source": "Claude 起草"
@@ -1719,6 +1771,10 @@ window.PROGRAM_DATA = {
      "職涯課排進課表": {
       "v": "原文沒寫",
       "basis": "沒寫職涯課程"
+     },
+     "資料／AI 專攻": {
+      "v": "有課程群組",
+      "basis": "必修：數位人文"
      }
     },
     "source": "Claude 起草"
@@ -1838,6 +1894,10 @@ window.PROGRAM_DATA = {
      "職涯課排進課表": {
       "v": "原文沒寫",
       "basis": "只有mentor、沒提課程"
+     },
+     "資料／AI 專攻": {
+      "v": "沒有",
+      "basis": "沒有"
      }
     },
     "source": "Claude 起草"
@@ -1960,6 +2020,10 @@ window.PROGRAM_DATA = {
      "職涯課排進課表": {
       "v": "原文沒寫",
       "basis": "職涯工作坊、非課程"
+     },
+     "資料／AI 專攻": {
+      "v": "有課程群組",
+      "basis": "共同核心含數位議題"
      }
     },
     "source": "Claude 起草"
@@ -2081,6 +2145,10 @@ window.PROGRAM_DATA = {
      "職涯課排進課表": {
       "v": "沒有",
       "basis": "修業規定沒有職涯課"
+     },
+     "資料／AI 專攻": {
+      "v": "沒有",
+      "basis": "沒有"
      }
     },
     "source": "Claude 起草"
@@ -2204,6 +2272,10 @@ window.PROGRAM_DATA = {
      "職涯課排進課表": {
       "v": "選修",
       "basis": "國際就業市場等選修"
+     },
+     "資料／AI 專攻": {
+      "v": "有課程群組",
+      "basis": "AI應用課程群"
      }
     },
     "source": "Claude 起草"
@@ -2324,6 +2396,10 @@ window.PROGRAM_DATA = {
      "職涯課排進課表": {
       "v": "原文沒寫",
       "basis": "沒有必修職涯課、選修沒提"
+     },
+     "資料／AI 專攻": {
+      "v": "有課程群組",
+      "basis": "統計和資料科學必修"
      }
     },
     "source": "Claude 起草"
@@ -2444,6 +2520,10 @@ window.PROGRAM_DATA = {
      "職涯課排進課表": {
       "v": "原文沒寫",
       "basis": "只有依職涯的修課模型"
+     },
+     "資料／AI 專攻": {
+      "v": "沒有",
+      "basis": "沒有"
      }
     },
     "source": "Claude 起草"
@@ -2564,6 +2644,10 @@ window.PROGRAM_DATA = {
      "職涯課排進課表": {
       "v": "選修",
       "basis": "Career Design 1、2選修"
+     },
+     "資料／AI 專攻": {
+      "v": "有課程群組",
+      "basis": "學科：資料科學與AI"
      }
     },
     "source": "Claude 起草"
@@ -2685,6 +2769,10 @@ window.PROGRAM_DATA = {
      "職涯課排進課表": {
       "v": "原文沒寫",
       "basis": "有職涯中心、沒提課程"
+     },
+     "資料／AI 專攻": {
+      "v": "正式方向",
+      "basis": "可加修AI Concentration"
      }
     },
     "source": "Claude 起草"
@@ -2808,6 +2896,10 @@ window.PROGRAM_DATA = {
      "職涯課排進課表": {
       "v": "原文沒寫",
       "basis": "有職涯中心和導師"
+     },
+     "資料／AI 專攻": {
+      "v": "正式方向",
+      "basis": "微學位：國際研究資料科學"
      }
     },
     "source": "Claude 起草"
@@ -2927,6 +3019,10 @@ window.PROGRAM_DATA = {
      "職涯課排進課表": {
       "v": "原文沒寫",
       "basis": "職涯頁沒有內文"
+     },
+     "資料／AI 專攻": {
+      "v": "有課程群組",
+      "basis": "群組：量化方法"
      }
     },
     "source": "Claude 起草"
@@ -3044,6 +3140,10 @@ window.PROGRAM_DATA = {
      "職涯課排進課表": {
       "v": "原文沒寫",
       "basis": "沒寫職涯課"
+     },
+     "資料／AI 專攻": {
+      "v": "沒有",
+      "basis": "沒有"
      }
     },
     "source": "Claude 起草"
@@ -3161,6 +3261,10 @@ window.PROGRAM_DATA = {
      "職涯課排進課表": {
       "v": "原文沒寫",
       "basis": "沒寫職涯課"
+     },
+     "資料／AI 專攻": {
+      "v": "正式方向",
+      "basis": "主題軌：健康環境科技"
      }
     },
     "source": "Claude 起草"
@@ -3276,6 +3380,10 @@ window.PROGRAM_DATA = {
      "職涯課排進課表": {
       "v": "原文沒寫",
       "basis": "沒寫職涯課"
+     },
+     "資料／AI 專攻": {
+      "v": "沒有",
+      "basis": "沒有"
      }
     },
     "source": "Claude 起草"
@@ -3390,6 +3498,10 @@ window.PROGRAM_DATA = {
      "職涯課排進課表": {
       "v": "原文沒寫",
       "basis": "沒寫職涯課"
+     },
+     "資料／AI 專攻": {
+      "v": "沒有",
+      "basis": "沒有"
      }
     },
     "source": "Claude 起草"
@@ -3511,6 +3623,10 @@ window.PROGRAM_DATA = {
      "職涯課排進課表": {
       "v": "必修",
       "basis": "Global Careers必修"
+     },
+     "資料／AI 專攻": {
+      "v": "有課程群組",
+      "basis": "必修：數位衝擊"
      }
     },
     "source": "Claude 起草"
@@ -3625,6 +3741,10 @@ window.PROGRAM_DATA = {
      "職涯課排進課表": {
       "v": "原文沒寫",
       "basis": "只列職業和職涯中心"
+     },
+     "資料／AI 專攻": {
+      "v": "沒有",
+      "basis": "沒有"
      }
     },
     "source": "Claude 起草"
@@ -3650,7 +3770,8 @@ window.PROGRAM_DATA = {
    "實習",
    "海外或田野",
    "總結專題或論文",
-   "職涯課排進課表"
+   "職涯課排進課表",
+   "資料／AI 專攻"
   ],
   "values": {
    "選方向": [
@@ -3692,6 +3813,11 @@ window.PROGRAM_DATA = {
     "選修",
     "沒有",
     "原文沒寫"
+   ],
+   "資料／AI 專攻": [
+    "正式方向",
+    "有課程群組",
+    "沒有"
    ]
   },
   "xTicks": {
@@ -3748,11 +3874,1005 @@ window.PROGRAM_DATA = {
      "職涯課排進課表": {
       "v": "沒有",
       "basis": "必修和學院選修都沒有"
+     },
+     "資料／AI 專攻": {
+      "v": "正式方向",
+      "basis": "DA軌＋AI微學程"
      }
     },
     "source": "使用者確認"
    }
   }
+ },
+ "issues": {
+  "topics": [
+   {
+    "id": "T1",
+    "name": "發展與永續",
+    "x": -0.1058,
+    "y": 0.3786
+   },
+   {
+    "id": "T2",
+    "name": "治理、安全與和平",
+    "x": 0.0131,
+    "y": 0.1273
+   },
+   {
+    "id": "T3",
+    "name": "人權、正義與法律",
+    "x": -0.4543,
+    "y": 0.0042
+   },
+   {
+    "id": "T4",
+    "name": "文化、社會與認同",
+    "x": -0.0938,
+    "y": 0.0671
+   },
+   {
+    "id": "T5",
+    "name": "經濟與商業",
+    "x": 0.1228,
+    "y": 0.0587
+   },
+   {
+    "id": "T6",
+    "name": "地區研究",
+    "x": -0.2885,
+    "y": -0.7806
+   },
+   {
+    "id": "T7",
+    "name": "科技、資料與 AI",
+    "x": 1.5299,
+    "y": -0.2272
+   }
+  ],
+  "schools": [
+   {
+    "id": "ICI",
+    "home": true,
+    "region": "ICI",
+    "school": "政治大學 創新國際學院（ICI）",
+    "name": "學士班（115 學年入學適用）",
+    "scores": {
+     "T1": 2,
+     "T2": 2,
+     "T3": 1,
+     "T4": 2,
+     "T5": 1,
+     "T6": 0,
+     "T7": 2
+    },
+    "basis": {
+     "T1": "SS軌＋永續轉型微學程",
+     "T2": "GG軌（政治學、行政學等）",
+     "T3": "GG有國際公法、人權法",
+     "T4": "SS軌（人類學、社會學等）",
+     "T5": "經濟學必修",
+     "T6": "沒有",
+     "T7": "DA軌＋AI微學程"
+    },
+    "x": 0.5465,
+    "y": 0.229,
+    "onMap": true,
+    "source": "使用者確認",
+    "sim": null
+   },
+   {
+    "id": "N01",
+    "home": false,
+    "region": "北美",
+    "school": "UC Santa Barbara",
+    "name": "Global Studies",
+    "scores": {
+     "T1": 1,
+     "T2": 1,
+     "T3": 1,
+     "T4": 1,
+     "T5": 1,
+     "T6": 2,
+     "T7": 0
+    },
+    "basis": {
+     "T1": "建議路徑：政經與永續發展",
+     "T2": "核心：意識形態與世界秩序",
+     "T3": "建議路徑：政治與人權",
+     "T4": "建議路徑：全球文化",
+     "T5": "核心：全球經濟與發展",
+     "T6": "地區7選1",
+     "T7": "沒有"
+    },
+    "x": -0.363,
+    "y": -0.4012,
+    "onMap": true,
+    "source": "Claude 起草",
+    "sim": 0.6285
+   },
+   {
+    "id": "N02",
+    "home": false,
+    "region": "北美",
+    "school": "UCLA",
+    "name": "Global Studies",
+    "scores": {
+     "T1": 0,
+     "T2": 1,
+     "T3": 0,
+     "T4": 1,
+     "T5": 1,
+     "T6": 0,
+     "T7": 0
+    },
+    "basis": {
+     "T1": "沒有",
+     "T2": "治理與衝突支柱（都要修）",
+     "T3": "沒有",
+     "T4": "文化與社會支柱（都要修）",
+     "T5": "市場與資源支柱（都要修）",
+     "T6": "沒有",
+     "T7": "沒有"
+    },
+    "x": 0.0325,
+    "y": 0.2561,
+    "onMap": true,
+    "source": "Claude 起草",
+    "sim": 0.6804
+   },
+   {
+    "id": "N03",
+    "home": false,
+    "region": "北美",
+    "school": "UC Berkeley",
+    "name": "Global Studies",
+    "scores": {
+     "T1": 2,
+     "T2": 2,
+     "T3": 2,
+     "T4": 2,
+     "T5": 1,
+     "T6": 2,
+     "T7": 0
+    },
+    "basis": {
+     "T1": "concentration：全球發展",
+     "T2": "concentration：和平與衝突",
+     "T3": "系上有人權輔系",
+     "T4": "concentration：社會與文化",
+     "T5": "經濟學必修",
+     "T6": "地區5選1",
+     "T7": "沒有"
+    },
+    "x": -0.3661,
+    "y": -0.096,
+    "onMap": true,
+    "source": "Claude 起草",
+    "sim": 0.7715
+   },
+   {
+    "id": "N04",
+    "home": false,
+    "region": "北美",
+    "school": "UNC Chapel Hill",
+    "name": "Global Studies",
+    "scores": {
+     "T1": 2,
+     "T2": 2,
+     "T3": 2,
+     "T4": 2,
+     "T5": 2,
+     "T6": 2,
+     "T7": 0
+    },
+    "basis": {
+     "T1": "主題：經濟發展、健康環境",
+     "T2": "主題：國際政治",
+     "T3": "主題：全球正義與解放",
+     "T4": "主題：跨國文化與認同",
+     "T5": "主題：全球經濟貿易發展",
+     "T6": "地區6選1",
+     "T7": "沒有"
+    },
+    "x": -0.3119,
+    "y": -0.0732,
+    "onMap": true,
+    "source": "Claude 起草",
+    "sim": 0.7698
+   },
+   {
+    "id": "N05",
+    "home": false,
+    "region": "北美",
+    "school": "UW–Madison",
+    "name": "International Studies",
+    "scores": {
+     "T1": 0,
+     "T2": 2,
+     "T3": 2,
+     "T4": 2,
+     "T5": 2,
+     "T6": 1,
+     "T7": 0
+    },
+    "basis": {
+     "T1": "沒有",
+     "T2": "option：全球安全、政策",
+     "T3": "option：人權與人道",
+     "T4": "option：全球化時代的文化",
+     "T5": "option：全球經濟的政策",
+     "T6": "區域基礎課2門必修",
+     "T7": "沒有"
+    },
+    "x": -0.2869,
+    "y": -0.0897,
+    "onMap": true,
+    "source": "Claude 起草",
+    "sim": 0.686
+   },
+   {
+    "id": "N06",
+    "home": false,
+    "region": "北美",
+    "school": "Indiana University Bloomington",
+    "name": "International Studies（Major in International Studies）",
+    "scores": {
+     "T1": 1,
+     "T2": 1,
+     "T3": 1,
+     "T4": 1,
+     "T5": 0,
+     "T6": 0,
+     "T7": 0
+    },
+    "basis": {
+     "T1": "主題：健康環境、發展",
+     "T2": "主題：和平衝突、外交安全",
+     "T3": "主題：人權與國際法",
+     "T4": "主題：文化與政治",
+     "T5": "沒有",
+     "T6": "沒有",
+     "T7": "沒有"
+    },
+    "x": -0.3717,
+    "y": 0.438,
+    "onMap": true,
+    "source": "Claude 起草",
+    "sim": 0.825
+   },
+   {
+    "id": "N08",
+    "home": false,
+    "region": "北美",
+    "school": "Yale University（Jackson School of Global Affairs）",
+    "name": "Global Affairs",
+    "scores": {
+     "T1": 2,
+     "T2": 2,
+     "T3": 2,
+     "T4": 0,
+     "T5": 1,
+     "T6": 0,
+     "T7": 0
+    },
+    "basis": {
+     "T1": "學院有全球健康證書",
+     "T2": "學院有Grand Strategy學程",
+     "T3": "學院有人權證書",
+     "T4": "沒有",
+     "T5": "個經、總經必修",
+     "T6": "沒有",
+     "T7": "沒有"
+    },
+    "x": -0.322,
+    "y": 0.4679,
+    "onMap": true,
+    "source": "Claude 起草",
+    "sim": 0.7191
+   },
+   {
+    "id": "N09",
+    "home": false,
+    "region": "北美",
+    "school": "University of Minnesota (Twin Cities)",
+    "name": "Global Studies",
+    "scores": {
+     "T1": 2,
+     "T2": 2,
+     "T3": 2,
+     "T4": 2,
+     "T5": 2,
+     "T6": 2,
+     "T7": 0
+    },
+    "basis": {
+     "T1": "方向：健康、環境正義",
+     "T2": "方向：革命與社會運動",
+     "T3": "方向：人權",
+     "T4": "方向：文化、移民等",
+     "T5": "方向：全球政經",
+     "T6": "地區7個concentration",
+     "T7": "沒有"
+    },
+    "x": -0.3119,
+    "y": -0.0732,
+    "onMap": true,
+    "source": "Claude 起草",
+    "sim": 0.7698
+   },
+   {
+    "id": "N13",
+    "home": false,
+    "region": "北美",
+    "school": "Carleton University",
+    "name": "Global and International Studies（BGInS）",
+    "scores": {
+     "T1": 2,
+     "T2": 2,
+     "T3": 2,
+     "T4": 2,
+     "T5": 2,
+     "T6": 2,
+     "T7": 0
+    },
+    "basis": {
+     "T1": "方向：發展、環境",
+     "T2": "方向：全球政治",
+     "T3": "方向：法律與正義",
+     "T4": "方向：文化、性別等",
+     "T5": "方向：國際經濟政策",
+     "T6": "非洲、歐俄、拉美方向",
+     "T7": "沒有"
+    },
+    "x": -0.3119,
+    "y": -0.0732,
+    "onMap": true,
+    "source": "Claude 起草",
+    "sim": 0.7698
+   },
+   {
+    "id": "N14",
+    "home": false,
+    "region": "北美",
+    "school": "Wilfrid Laurier University",
+    "name": "Global Studies",
+    "scores": {
+     "T1": 2,
+     "T2": 2,
+     "T3": 0,
+     "T4": 2,
+     "T5": 2,
+     "T6": 0,
+     "T7": 0
+    },
+    "basis": {
+     "T1": "concentration：發展與永續",
+     "T2": "concentration：和平與衝突",
+     "T3": "沒有",
+     "T4": "concentration：文化與認同",
+     "T5": "系上辦社會創業輔系",
+     "T6": "沒有",
+     "T7": "沒有"
+    },
+    "x": -0.037,
+    "y": 0.4794,
+    "onMap": true,
+    "source": "Claude 起草",
+    "sim": 0.825
+   },
+   {
+    "id": "U01",
+    "home": false,
+    "region": "英國",
+    "school": "University of Essex",
+    "name": "Global Studies（UCAS L903）",
+    "scores": {
+     "T1": 1,
+     "T2": 1,
+     "T3": 0,
+     "T4": 0,
+     "T5": 1,
+     "T6": 0,
+     "T7": 0
+    },
+    "basis": {
+     "T1": "必修：環境危機",
+     "T2": "必修：國際關係兩門",
+     "T3": "沒有",
+     "T4": "沒有",
+     "T5": "必修：社會企業",
+     "T6": "沒有",
+     "T7": "沒有"
+    },
+    "x": 0.0232,
+    "y": 0.5714,
+    "onMap": true,
+    "source": "Claude 起草",
+    "sim": 0.6804
+   },
+   {
+    "id": "U03",
+    "home": false,
+    "region": "英國",
+    "school": "University of Sussex",
+    "name": "International Relations and Development",
+    "scores": {
+     "T1": 2,
+     "T2": 2,
+     "T3": 1,
+     "T4": 0,
+     "T5": 1,
+     "T6": 0,
+     "T7": 0
+    },
+    "basis": {
+     "T1": "學位本身是發展研究",
+     "T2": "學位本身是國際關係",
+     "T3": "必修：社會正義與發展",
+     "T4": "沒有",
+     "T5": "必修：全球資本主義等",
+     "T6": "沒有",
+     "T7": "沒有"
+    },
+    "x": -0.1999,
+    "y": 0.5438,
+    "onMap": true,
+    "source": "Claude 起草",
+    "sim": 0.7454
+   },
+   {
+    "id": "U06",
+    "home": false,
+    "region": "英國",
+    "school": "University of Warwick",
+    "name": "Global Sustainable Development（單主修）",
+    "scores": {
+     "T1": 2,
+     "T2": 1,
+     "T3": 0,
+     "T4": 2,
+     "T5": 1,
+     "T6": 0,
+     "T7": 0
+    },
+    "basis": {
+     "T1": "學位本身是永續發展",
+     "T2": "核心：糧食系統的安全",
+     "T3": "沒有",
+     "T4": "議題核心：不平等",
+     "T5": "必修：永續經濟原理",
+     "T6": "沒有",
+     "T7": "沒有"
+    },
+    "x": -0.1018,
+    "y": 0.5451,
+    "onMap": true,
+    "source": "Claude 起草",
+    "sim": 0.8199
+   },
+   {
+    "id": "E01",
+    "home": false,
+    "region": "歐洲",
+    "school": "Leiden University",
+    "name": "International Studies",
+    "scores": {
+     "T1": 0,
+     "T2": 1,
+     "T3": 0,
+     "T4": 1,
+     "T5": 1,
+     "T6": 2,
+     "T7": 1
+    },
+    "basis": {
+     "T1": "沒有",
+     "T2": "必修：政治、國際關係",
+     "T3": "沒有",
+     "T4": "必修：文化研究",
+     "T5": "必修：經濟學、國際政經",
+     "T6": "地區8選1",
+     "T7": "必修：數位人文"
+    },
+    "x": 0.3848,
+    "y": -0.7767,
+    "onMap": true,
+    "source": "Claude 起草",
+    "sim": 0.5833
+   },
+   {
+    "id": "E02",
+    "home": false,
+    "region": "歐洲",
+    "school": "Maastricht University",
+    "name": "Global Studies",
+    "scores": {
+     "T1": 1,
+     "T2": 1,
+     "T3": 1,
+     "T4": 1,
+     "T5": 1,
+     "T6": 0,
+     "T7": 0
+    },
+    "basis": {
+     "T1": "主題學期：環境與經濟",
+     "T2": "主題學期：和平與正義",
+     "T3": "主題學期：和平與正義",
+     "T4": "主題學期：移民、信仰",
+     "T5": "主題學期：環境與經濟",
+     "T6": "沒有",
+     "T7": "沒有"
+    },
+    "x": -0.2404,
+    "y": 0.3861,
+    "onMap": true,
+    "source": "Claude 起草",
+    "sim": 0.8433
+   },
+   {
+    "id": "E03",
+    "home": false,
+    "region": "歐洲",
+    "school": "Sciences Po（Undergraduate College）",
+    "name": "Bachelor of Arts in the social sciences and humanities（Undergraduate College）",
+    "scores": {
+     "T1": 2,
+     "T2": 2,
+     "T3": 2,
+     "T4": 2,
+     "T5": 2,
+     "T6": 2,
+     "T7": 1
+    },
+    "basis": {
+     "T1": "主題認證：海洋",
+     "T2": "major：政治學",
+     "T3": "major：法律",
+     "T4": "major：社會學、歷史",
+     "T5": "major：經濟學",
+     "T6": "校區地區minor",
+     "T7": "共同核心含數位議題"
+    },
+    "x": -0.0149,
+    "y": -0.1206,
+    "onMap": true,
+    "source": "Claude 起草",
+    "sim": 0.8485
+   },
+   {
+    "id": "A01",
+    "home": false,
+    "region": "亞洲",
+    "school": "國立臺灣師範大學",
+    "name": "全球研究全英語學士學位學程（Undergraduate Program of Global Studies）",
+    "scores": {
+     "T1": 1,
+     "T2": 2,
+     "T3": 0,
+     "T4": 1,
+     "T5": 2,
+     "T6": 0,
+     "T7": 0
+    },
+    "basis": {
+     "T1": "領域：社會與永續",
+     "T2": "全球政經專業學分學程",
+     "T3": "沒有",
+     "T4": "領域：跨文化溝通",
+     "T5": "全球政經專業學分學程",
+     "T6": "沒有",
+     "T7": "沒有"
+    },
+    "x": 0.0279,
+    "y": 0.4138,
+    "onMap": true,
+    "source": "Claude 起草",
+    "sim": 0.7454
+   },
+   {
+    "id": "A03",
+    "home": false,
+    "region": "亞洲",
+    "school": "淡江大學",
+    "name": "全球政治經濟學系全英語學士班（Department of Global Political Economy）",
+    "scores": {
+     "T1": 0,
+     "T2": 1,
+     "T3": 1,
+     "T4": 0,
+     "T5": 1,
+     "T6": 1,
+     "T7": 1
+    },
+    "basis": {
+     "T1": "沒有",
+     "T2": "E群：國際關係與全球議題",
+     "T3": "D群：人權與全球化",
+     "T4": "沒有",
+     "T5": "B、C群：經濟理論與實務",
+     "T6": "A群、F群：區域研究",
+     "T7": "AI應用課程群"
+    },
+    "x": 0.4283,
+    "y": -0.4964,
+    "onMap": true,
+    "source": "Claude 起草",
+    "sim": 0.6325
+   },
+   {
+    "id": "A04",
+    "home": false,
+    "region": "亞洲",
+    "school": "Waseda University（早稻田大學）",
+    "name": "School of International Liberal Studies（SILS，國際教養學部）",
+    "scores": {
+     "T1": 2,
+     "T2": 2,
+     "T3": 1,
+     "T4": 2,
+     "T5": 2,
+     "T6": 2,
+     "T7": 1
+    },
+    "basis": {
+     "T1": "證書：國際發展",
+     "T2": "證書：全球治理、IR",
+     "T3": "cluster：治理和平人權IR",
+     "T4": "證書：歷史、文學",
+     "T5": "證書：國際發展政經",
+     "T6": "證書：歐洲研究",
+     "T7": "統計和資料科學必修"
+    },
+    "x": 0.0718,
+    "y": -0.1317,
+    "onMap": true,
+    "source": "Claude 起草",
+    "sim": 0.8543
+   },
+   {
+    "id": "A05",
+    "home": false,
+    "region": "亞洲",
+    "school": "Sophia University（上智大學）",
+    "name": "Faculty of Global Studies, Department of Global Studies（總合グローバル學部 總合グローバル學科；日文授課學程，不是英文的 SPSF）",
+    "scores": {
+     "T1": 2,
+     "T2": 2,
+     "T3": 0,
+     "T4": 0,
+     "T5": 0,
+     "T6": 2,
+     "T7": 0
+    },
+    "basis": {
+     "T1": "領域：市民社會與國際協力",
+     "T2": "領域：國際政治",
+     "T3": "沒有",
+     "T4": "沒有",
+     "T5": "沒有",
+     "T6": "領域：亞洲、中東非洲",
+     "T7": "沒有"
+    },
+    "x": -0.2948,
+    "y": -0.2779,
+    "onMap": true,
+    "source": "Claude 起草",
+    "sim": 0.5443
+   },
+   {
+    "id": "A06",
+    "home": false,
+    "region": "亞洲",
+    "school": "Ritsumeikan University（立命館大學）",
+    "name": "College of Global Liberal Arts（GLA，グローバル教養學部），與 Australian National University（ANU）College of Asia and the Pacific 合辦雙學位",
+    "scores": {
+     "T1": 0,
+     "T2": 1,
+     "T3": 0,
+     "T4": 1,
+     "T5": 1,
+     "T6": 2,
+     "T7": 1
+    },
+    "basis": {
+     "T1": "沒有（只零星2～3門）",
+     "T2": "學科：政治學、IR",
+     "T3": "沒有",
+     "T4": "學科：社會學、文化研究",
+     "T5": "學科：經濟、經營、行銷",
+     "T6": "雙學位是亞太事務學士",
+     "T7": "學科：資料科學與AI"
+    },
+    "x": 0.3848,
+    "y": -0.7767,
+    "onMap": true,
+    "source": "Claude 起草",
+    "sim": 0.5833
+   },
+   {
+    "id": "A07",
+    "home": false,
+    "region": "亞洲",
+    "school": "Yonsei University, Underwood International College (UIC)",
+    "name": "International Studies (IS) major（Underwood Division）",
+    "scores": {
+     "T1": 0,
+     "T2": 1,
+     "T3": 0,
+     "T4": 0,
+     "T5": 1,
+     "T6": 0,
+     "T7": 2
+    },
+    "basis": {
+     "T1": "沒有",
+     "T2": "必修：國際關係理論",
+     "T3": "沒有",
+     "T4": "沒有",
+     "T5": "必修：國際經濟",
+     "T6": "沒有",
+     "T7": "可加修AI Concentration"
+    },
+    "x": 1.8537,
+    "y": -0.2037,
+    "onMap": true,
+    "source": "Claude 起草",
+    "sim": 0.6736
+   },
+   {
+    "id": "A08",
+    "home": false,
+    "region": "亞洲",
+    "school": "Korea University, College of International Studies",
+    "name": "Division of International Studies (DIS) – Bachelor of International Studies",
+    "scores": {
+     "T1": 2,
+     "T2": 2,
+     "T3": 0,
+     "T4": 0,
+     "T5": 2,
+     "T6": 0,
+     "T7": 2
+    },
+    "basis": {
+     "T1": "concentration：國際發展合作",
+     "T2": "concentration：國際政治",
+     "T3": "沒有",
+     "T4": "沒有",
+     "T5": "concentration：國際商貿",
+     "T6": "沒有",
+     "T7": "微學位：國際研究資料科學"
+    },
+    "x": 0.9049,
+    "y": 0.2561,
+    "onMap": true,
+    "source": "Claude 起草",
+    "sim": 0.825
+   },
+   {
+    "id": "A10",
+    "home": false,
+    "region": "亞洲",
+    "school": "The Chinese University of Hong Kong (CUHK)",
+    "name": "Global Studies (GLSD)",
+    "scores": {
+     "T1": 1,
+     "T2": 1,
+     "T3": 0,
+     "T4": 1,
+     "T5": 1,
+     "T6": 0,
+     "T7": 1
+    },
+    "basis": {
+     "T1": "群組：行星健康",
+     "T2": "群組：世界政治",
+     "T3": "沒有",
+     "T4": "群組：媒體與流行文化",
+     "T5": "群組：全球經濟",
+     "T6": "沒有",
+     "T7": "群組：量化方法"
+    },
+    "x": 0.6804,
+    "y": 0.2456,
+    "onMap": true,
+    "source": "Claude 起草",
+    "sim": 0.9487
+   },
+   {
+    "id": "A11",
+    "home": false,
+    "region": "亞洲",
+    "school": "City University of Hong Kong (CityUHK)",
+    "name": "International Relations and Global Affairs（原 Asian and International Studies）",
+    "scores": {
+     "T1": 2,
+     "T2": 2,
+     "T3": 0,
+     "T4": 1,
+     "T5": 1,
+     "T6": 2,
+     "T7": 0
+    },
+    "basis": {
+     "T1": "stream：發展研究",
+     "T2": "stream：國際研究",
+     "T3": "沒有",
+     "T4": "核心：全球社會運動",
+     "T5": "核心：國際政治經濟",
+     "T6": "stream：亞洲研究",
+     "T7": "沒有"
+    },
+    "x": -0.2127,
+    "y": -0.1607,
+    "onMap": true,
+    "source": "Claude 起草",
+    "sim": 0.6929
+   },
+   {
+    "id": "A12",
+    "home": false,
+    "region": "亞洲",
+    "school": "National University of Singapore (NUS)",
+    "name": "Global Studies",
+    "scores": {
+     "T1": 2,
+     "T2": 2,
+     "T3": 0,
+     "T4": 2,
+     "T5": 2,
+     "T6": 0,
+     "T7": 2
+    },
+    "basis": {
+     "T1": "主題軌：健康環境科技",
+     "T2": "主題軌：殖民安全全球秩序",
+     "T3": "沒有",
+     "T4": "主題軌：人群文化全球化",
+     "T5": "主題軌：全球政治經濟",
+     "T6": "沒有",
+     "T7": "主題軌：健康環境科技"
+    },
+    "x": 0.6804,
+    "y": 0.2456,
+    "onMap": true,
+    "source": "Claude 起草",
+    "sim": 0.9487
+   },
+   {
+    "id": "P01",
+    "home": false,
+    "region": "澳紐",
+    "school": "University of Sydney",
+    "name": "Bachelor of International Studies",
+    "scores": {
+     "T1": 0,
+     "T2": 2,
+     "T3": 1,
+     "T4": 2,
+     "T5": 2,
+     "T6": 2,
+     "T7": 0
+    },
+    "basis": {
+     "T1": "沒有",
+     "T2": "第二主修：IR、政治",
+     "T3": "必修：全球和平與正義",
+     "T4": "第二主修：人類學、社會學",
+     "T5": "第二主修：政治經濟",
+     "T6": "第二主修：亞洲、歐美研究",
+     "T7": "沒有"
+    },
+    "x": -0.2442,
+    "y": -0.3544,
+    "onMap": true,
+    "source": "Claude 起草",
+    "sim": 0.6288
+   },
+   {
+    "id": "P02",
+    "home": false,
+    "region": "澳紐",
+    "school": "Monash University",
+    "name": "Bachelor of Global Studies (A2001)",
+    "scores": {
+     "T1": 1,
+     "T2": 1,
+     "T3": 1,
+     "T4": 1,
+     "T5": 0,
+     "T6": 0,
+     "T7": 0
+    },
+    "basis": {
+     "T1": "選修組：環境與氣候",
+     "T2": "選修組：權力與不平等",
+     "T3": "選修組：人權",
+     "T4": "選修組：文化移動認同",
+     "T5": "沒有",
+     "T6": "沒有",
+     "T7": "沒有"
+    },
+    "x": -0.3717,
+    "y": 0.438,
+    "onMap": true,
+    "source": "Claude 起草",
+    "sim": 0.825
+   },
+   {
+    "id": "P03",
+    "home": false,
+    "region": "澳紐",
+    "school": "RMIT University",
+    "name": "Bachelor of International Studies (BP332)",
+    "scores": {
+     "T1": 2,
+     "T2": 2,
+     "T3": 2,
+     "T4": 2,
+     "T5": 2,
+     "T6": 2,
+     "T7": 1
+    },
+    "basis": {
+     "T1": "major：發展與社會公平",
+     "T2": "major：全球政治",
+     "T3": "副修：法律、爭端解決",
+     "T4": "major：語言與跨文化",
+     "T5": "副修：社會影響（社企）",
+     "T6": "副修：亞洲媒體與文化",
+     "T7": "必修：數位衝擊"
+    },
+    "x": -0.0149,
+    "y": -0.1206,
+    "onMap": true,
+    "source": "Claude 起草",
+    "sim": 0.8485
+   },
+   {
+    "id": "P05",
+    "home": false,
+    "region": "澳紐",
+    "school": "University of Auckland",
+    "name": "Bachelor of Global Studies (BGlobalSt)",
+    "scores": {
+     "T1": 2,
+     "T2": 2,
+     "T3": 2,
+     "T4": 0,
+     "T5": 2,
+     "T6": 2,
+     "T7": 0
+    },
+    "basis": {
+     "T1": "major：環境與永續發展",
+     "T2": "major：政治與人權、IR",
+     "T3": "major：政治與人權",
+     "T4": "沒有",
+     "T5": "major：IR與商業",
+     "T6": "必修地區研究3門",
+     "T7": "沒有"
+    },
+    "x": -0.3308,
+    "y": -0.1285,
+    "onMap": true,
+    "source": "Claude 起草",
+    "sim": 0.6325
+   }
+  ],
+  "explained": [
+   0.4046,
+   0.2364
+  ],
+  "excluded": [],
+  "similar": [
+   "A10",
+   "A12",
+   "A04"
+  ],
+  "note": "S5 議題編碼（Claude 起草，未經使用者確認）。分數：2＝正式方向、1＝有課程群組或全體必修專門課、0＝沒有或原文沒寫。地圖座標由對應分析算出（對稱圖，學校和議題都用主座標），不是人定的。",
+  "date": "2026-12-18"
  },
  "ici": {
   "title": "三、和 ICI 三軌的對照",

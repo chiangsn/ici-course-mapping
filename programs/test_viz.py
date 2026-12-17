@@ -1,4 +1,4 @@
-"""學程比較頁兩張圖（第二十段，D-43）的檢查：用無頭 Chrome 打開網頁，讀定位圖的點和矩陣，跟 S5 的視覺化編碼比。
+"""學程比較頁的圖（第二十段 D-43 定位圖＋矩陣；第二十二段 D-46 議題地圖＋雷達圖＋矩陣「資料／AI 專攻」欄）的檢查：用無頭 Chrome 打開網頁，讀定位圖的點和矩陣，跟 S5 的視覺化編碼比。
 用法（在專案根目錄）：python -I -X utf8 S2_site/programs/test_viz.py
 需要本機有 Google Chrome（Windows 預設路徑）。
 """
@@ -15,7 +15,10 @@ ROOT = SITE.parent
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 SRC = json.loads((ROOT / "S5_programs" / "視覺化編碼.json").read_text(encoding="utf-8"))
 ENC = {p["編號"]: p for p in SRC["學程"]}
-COLS = list(SRC["meta"]["欄位"].keys())
+AI_COL = "資料／AI 專攻"
+COLS = list(SRC["meta"]["欄位"].keys()) + [AI_COL]   # 第二十二段：矩陣最後多一欄
+NC = len(COLS)
+ISS = json.loads((ROOT / "S5_programs" / "議題編碼.json").read_text(encoding="utf-8"))
 ok = True
 
 
@@ -56,6 +59,31 @@ document.getElementById("f").onload = function () { setTimeout(function () {
   if (hp) { hp.dispatchEvent(new w.MouseEvent("click", { bubbles: true, view: w })); R.hlIci = rows().filter(function (r) { return r.hl; }).map(function (r) { return r.id; }); }
   R.iciRowClass = (d.querySelector("#vizMatrix tr[data-row='ICI']") || { className: "" }).className;
   R.heads = [].map.call(d.querySelectorAll("#vizMatrix [data-sort]"), function (b) { return b.getAttribute("data-sort"); });
+  // 5. 議題地圖和雷達圖（第二十二段）
+  R.ipts = [].map.call(d.querySelectorAll("#issueMap .pt"), function (c) {
+    return { id: c.getAttribute("data-school"), ax: +c.getAttribute("data-ax"), ay: +c.getAttribute("data-ay"), cx: +c.getAttribute("data-cx"), cy: +c.getAttribute("data-cy"), tag: c.tagName, home: c.classList.contains("home") };
+  });
+  R.tmk = [].map.call(d.querySelectorAll("#issueMap .topic-mk"), function (c) { return { id: c.getAttribute("data-topic"), cx: +c.getAttribute("data-cx"), cy: +c.getAttribute("data-cy") }; });
+  R.tlabels = [].map.call(d.querySelectorAll("#issueMap text.topic-label"), function (t) { return [t.getAttribute("data-topic"), t.textContent]; });
+  R.imapHomeLabel = (d.querySelector("#issueMap text.home-label") || {}).textContent || "";
+  R.imapNote = d.querySelector("#vizC .note").textContent;
+  function radar() { return [].map.call(d.querySelectorAll("#radarChart .series"), function (p) { return { id: p.getAttribute("data-school"), scores: p.getAttribute("data-scores"), dash: p.getAttribute("stroke-dasharray") || "", color: p.getAttribute("stroke") }; }); }
+  R.radar0 = radar(); R.pick1 = d.getElementById("radarPick1").value; R.pick2 = d.getElementById("radarPick2").value;
+  R.radarLegend0 = d.getElementById("radarLegend").textContent;
+  var p1 = d.getElementById("radarPick1"), p2 = d.getElementById("radarPick2");
+  p1.value = "N03"; p1.dispatchEvent(new w.Event("change")); p2.value = "E01"; p2.dispatchEvent(new w.Event("change"));
+  R.radar2 = radar(); R.radarLegend2 = d.getElementById("radarLegend").textContent;
+  var up = d.querySelector("#issueMap .pt[data-school='U01']");
+  up.dispatchEvent(new w.MouseEvent("click", { bubbles: true, view: w }));
+  R.radar3 = radar(); R.pick1After = p1.value; R.itip = d.getElementById("issueTip").textContent;
+  var ih = d.querySelector("#issueMap .pt.home");
+  ih.dispatchEvent(new w.MouseEvent("click", { bubbles: true, view: w }));
+  R.radar4 = radar();
+  // 矩陣依「資料／AI 專攻」排序
+  d.querySelector("#vizMatrix [data-sort='資料／AI 專攻']").click();
+  R.sortAI = rows().map(function (r) { return [r.id, r.cells.filter(function (c) { return c.col === "資料／AI 專攻"; })[0].v]; });
+  d.querySelector("#vizMatrix [data-sort='資料／AI 專攻']").click();
+  R.notice = d.getElementById("notice").textContent;
   // 2. 點一個點（A12）→ 矩陣那列標亮
   var pt = d.querySelector("#vizChart .pt[data-prog='A12']");
   pt.dispatchEvent(new w.MouseEvent("click", { bubbles: true, view: w }));
@@ -109,7 +137,7 @@ check("ICI 最後畫（在最上層，不會被蓋住）", R.get("lastIsHome") i
 check("旁邊標「ICI（本院）」、圖例有 ICI", R.get("homeLabel") == "ICI（本院）" and "ICI（本院）" in R.get("legend", ""))
 check("圖下說明有「ICI 的分類依 115 學年學士班科目表，由 Claude 整理。」", "ICI 的分類依 115 學年學士班科目表，由 Claude 整理。" in R.get("note", ""))
 check("矩陣第一列是 ICI，樣式和其他列不同", R.get("rows") and R.get("rows")[0]["id"] == "ICI" and "home" in R.get("iciRowClass", ""))
-check("依每一欄排序後 ICI 都在第一列", R.get("firstAfterSort") == ["ICI"] * 7, R.get("firstAfterSort"))
+check("依每一欄（" + str(NC) + " 欄）排序後 ICI 都在第一列", R.get("firstAfterSort") == ["ICI"] * NC, R.get("firstAfterSort"))
 check("依地區、x、y 分群後 ICI 都在第一列", R.get("firstAfterGroup") == ["ICI"] * 3, R.get("firstAfterGroup"))
 check("點 ICI 的點 → 只有 ICI 那列標亮", R.get("hlIci") == ["ICI"], R.get("hlIci"))
 
@@ -117,12 +145,12 @@ print("2. 點一個點，矩陣裡那列被標亮")
 check("點 A12 → 只有 A12 那列標亮", R.get("hlAfterClick") == ["A12"], R.get("hlAfterClick"))
 check("顯示學校和學程名稱", "National University of Singapore" in R.get("tip", ""), R.get("tip"))
 
-print("3. 矩陣 " + str(N) + " 列 × 7 欄，每格的值和 json 一致，格子上有字或符號")
+print("3. 矩陣 " + str(N) + " 列 × " + str(NC) + " 欄，每格的值和 json 一致，格子上有字或符號")
 rows = R.get("rows", [])
 check(str(N) + " 列", len(rows) == N and sorted(r["id"] for r in rows) == sorted(ENC))
-check("7 欄，順序和 json 一樣", R.get("heads") == COLS, R.get("heads"))
+check(str(NC) + " 欄，順序和 json 一樣、「資料／AI 專攻」在最後一欄", R.get("heads") == COLS, R.get("heads"))
 bad = [(r["id"], c["col"]) for r in rows for c in r["cells"] if c["v"] != ENC[r["id"]]["分類"][c["col"]]["值"]]
-check("每格的值和 json 一致（" + str(N * 7) + " 格）", sum(len(r["cells"]) for r in rows) == N * 7 and not bad, bad)
+check("每格的值和 json 一致（" + str(N * NC) + " 格）", sum(len(r["cells"]) for r in rows) == N * NC and not bad, bad)
 check("每格都有符號和字（不只靠顏色）", all(c["sym"] and len(c["text"]) > len(c["sym"]) for r in rows for c in r["cells"]))
 check("每格滑過有依據（title）", all(c["title"] == ENC[r["id"]]["分類"][c["col"]]["依據"] for r in rows for c in r["cells"]))
 
@@ -131,6 +159,58 @@ order = SRC["meta"]["欄位"]["實習"]
 s = R.get("sortIntern", [])[1:]  # 第一列是固定的 ICI
 check("排序後的值依 必修→選修→沒有→原文沒寫", s and [order.index(v) for v in s] == sorted(order.index(v) for v in s), s)
 check("必修的（" + str(s.count("必修")) + " 個）都在最前面", s[:s.count("必修")] == ["必修"] * s.count("必修"))
+
+print("5. 矩陣的「資料／AI 專攻」（第二十二段）")
+SCH = {x["編號"]: x for x in ISS["學校"]}
+check("每所的值和議題編碼 T7 一致（2 正式方向、1 有課程群組、0 沒有）", all({"正式方向": 2, "有課程群組": 1, "沒有": 0}[c["v"]] == SCH[r["id"]]["分數"]["T7"] for r in rows for c in r["cells"] if c["col"] == AI_COL))
+syms = {c["v"]: (c["sym"], c["text"]) for r in rows for c in r["cells"] if c["col"] == AI_COL}
+check("三種值的樣式和「選方向」一樣是 ■ ▤ □，格子上有字", syms.get("正式方向", ("",))[0] == "■" and syms.get("有課程群組", ("",))[0] == "▤" and syms.get("沒有", ("",))[0] == "□" and all(len(t) > 1 for _, t in syms.values()), syms)
+sa = R.get("sortAI", [])
+ordai = ["正式方向", "有課程群組", "沒有"]
+check("依這欄排序：ICI 仍在第一列，其他依 正式方向→有課程群組→沒有", sa and sa[0][0] == "ICI" and [ordai.index(v) for _, v in sa[1:]] == sorted(ordai.index(v) for _, v in sa[1:]), sa[:5])
+
+print("6. 議題地圖（第二十二段）")
+onmap = [x for x in ISS["學校"] if any(x["分數"].values())]
+ipts = R.get("ipts", [])
+check(str(len(onmap)) + " 個點（全 0 的 " + str(len(ISS["學校"]) - len(onmap)) + " 所不畫），每所一個", sorted(p["id"] for p in ipts) == sorted(x["編號"] for x in onmap))
+check("7 個議題，每個有記號和文字標籤", sorted(t["id"] for t in R.get("tmk", [])) == sorted(t["代號"] for t in ISS["議題"]) and
+      sorted(R.get("tlabels", [])) == sorted([t["代號"], t["類別"]] for t in ISS["議題"]), R.get("tlabels"))
+# 座標換算（和 viz.js 一樣）：兩軸同比例
+W, pad = 680, 34
+allc = [(x["地圖x"], x["地圖y"]) for x in onmap] + [(t["地圖x"], t["地圖y"]) for t in ISS["議題"]]
+x0, x1 = min(a for a, _ in allc), max(a for a, _ in allc)
+y1 = max(b for _, b in allc)
+sc = (W - 2 * pad - 60) / (x1 - x0)
+px = lambda x: pad + 30 + (x - x0) * sc
+py = lambda y: pad + (y1 - y) * sc
+badc = [p["id"] for p in ipts if abs(p["ax"] - px(SCH[p["id"]]["地圖x"])) > 0.2 or abs(p["ay"] - py(SCH[p["id"]]["地圖y"])) > 0.2]
+TOP = {t["代號"]: t for t in ISS["議題"]}
+badc += [t["id"] for t in R.get("tmk", []) if abs(t["cx"] - px(TOP[t["id"]]["地圖x"])) > 0.2 or abs(t["cy"] - py(TOP[t["id"]]["地圖y"])) > 0.2]
+check("學校和議題的座標和 json 一致", not badc, badc)
+mv = max((((p["cx"] - p["ax"]) ** 2 + (p["cy"] - p["ay"]) ** 2) ** 0.5 for p in ipts), default=99)
+check("太近的點推開後，離原本位置最多 " + str(round(mv, 1)) + " 像素（≤ 20）", mv <= 20)
+dm = min(((a["cx"] - b["cx"]) ** 2 + (a["cy"] - b["cy"]) ** 2) ** 0.5 for i, a in enumerate(ipts) for b in ipts[i + 1:]) if ipts else 0
+check("點和點最近距離 " + str(round(dm, 1)) + " ≥ 16（點得到）", dm >= 16)
+ih = [p for p in ipts if p["home"]]
+check("ICI 用和定位圖一樣的星號，標「ICI（本院）」", len(ih) == 1 and ih[0]["id"] == "ICI" and ih[0]["tag"].lower() == "polygon" and R.get("imapHomeLabel") == "ICI（本院）")
+ex = ISS["meta"]["兩軸解釋比例"]
+check("說明寫出兩軸合計解釋比例（" + format((ex[0] + ex[1]) * 100, ".1f") + "%）", format((ex[0] + ex[1]) * 100, ".1f") + "%" in R.get("imapNote", ""))
+check("說明有「兩條軸沒有固定意義」「請以官網為準」", "兩條軸沒有固定意義" in R.get("imapNote", "") and "請以官網為準" in R.get("imapNote", ""))
+check("點學校顯示名稱和 7 類分數", SCH["U01"]["學校"] in R.get("itip", "") and all(t["類別"] + "：" + str(SCH["U01"]["分數"][t["代號"]]) in R.get("itip", "") for t in ISS["議題"]), R.get("itip"))
+check("頁首說明涵蓋新的圖（「上面幾張圖…可能有誤」）", "上面幾張圖" in R.get("notice", "") and "可能有誤" in R.get("notice", ""))
+
+print("7. 雷達圖（第二十二段）")
+def sc7(i): return ",".join(str(SCH[i]["分數"][t["代號"]]) for t in ISS["議題"])
+r0 = R.get("radar0", [])
+best = ISS["ICI最像的3所"][0]["編號"]
+check("預設：ICI＋最像的 " + best, [x["id"] for x in r0] == ["ICI", best] and R.get("pick1") == best and R.get("pick2") == "", r0)
+check("每個多邊形的分數和 json 一致", all(x["scores"] == sc7(x["id"]) for k in ("radar0", "radar2", "radar3", "radar4") for x in R.get(k, [])))
+r2 = R.get("radar2", [])
+check("選第二、第三所會出現（ICI、N03、E01）", [x["id"] for x in r2] == ["ICI", "N03", "E01"], [x["id"] for x in r2])
+check("三個多邊形顏色不同、線型不同（實線、虛線、點線）", len({x["color"] for x in r2}) == 3 and len({x["dash"] for x in r2}) == 3 and r2[0]["dash"] == "")
+check("圖例寫學校名", all(SCH[i]["學校"] in R.get("radarLegend2", "") for i in ("N03", "E01")) and "ICI（本院）" in R.get("radarLegend2", ""))
+check("從地圖點 U01 → 雷達圖換成 U01（ICI 還在）", [x["id"] for x in R.get("radar3", [])][:2] == ["ICI", "U01"] and R.get("pick1After") == "U01", R.get("radar3"))
+check("點地圖上的 ICI → 雷達圖不變、ICI 仍在", [x["id"] for x in R.get("radar4", [])] == [x["id"] for x in R.get("radar3", [])])
 
 print("其他")
 check("點格子顯示依據", "依據" in R.get("info", "") and ENC["N01"]["分類"]["實習"]["依據"] in R.get("info", ""), R.get("info"))

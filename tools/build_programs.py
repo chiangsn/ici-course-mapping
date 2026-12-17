@@ -162,6 +162,63 @@ def make_linker(alias):
     return link
 
 
+EXTRA_COL = "資料／AI 專攻"
+EXTRA_VALUES = {"正式方向": 2, "有課程群組": 1, "沒有": 0}
+
+
+def read_issues(path, programs, viz):
+    """S5 的議題編碼（第二十二段，D-46）：31 所在 7 個議題的分數（0／1／2）、對應分析座標、跟 ICI 最像的 3 所。"""
+    if not path.exists():
+        return None
+    src = json.loads(path.read_text(encoding="utf-8"))
+    meta = src.get("meta", {})
+    topics = []
+    for t in src.get("議題", []):
+        if not all(isinstance(t.get(k), (int, float)) for k in ("地圖x", "地圖y")):
+            fail(f"議題 {t.get('代號')} 的座標沒有值")
+        topics.append({"id": t["代號"], "name": t["類別"], "x": t["地圖x"], "y": t["地圖y"]})
+    if len(topics) != 7:
+        fail(f"議題應該是 7 個，現在是 {len(topics)} 個")
+    tids = [t["id"] for t in topics]
+    excluded = set(meta.get("不在地圖上的學校（分數全 0）") or [])
+    schools, seen = [], set()
+    for it in src.get("學校", []):
+        code = it.get("編號")
+        if code in seen:
+            fail(f"議題編碼的編號重複：{code}")
+        seen.add(code)
+        sc = it.get("分數") or {}
+        if sorted(sc) != sorted(tids) or any(sc[k] not in (0, 1, 2) for k in tids):
+            fail(f"{code} 的議題分數不對（要 7 類、只能 0／1／2）：{sc}")
+        allzero = not any(sc.values())
+        if allzero != (code in excluded):
+            fail(f"{code} 分數{'全 0 卻沒有' if allzero else '不是全 0 卻'}列在「不在地圖上的學校」")
+        x, y = it.get("地圖x"), it.get("地圖y")
+        if not allzero and not (isinstance(x, (int, float)) and isinstance(y, (int, float))):
+            fail(f"{code} 的地圖座標沒有值")
+        schools.append({"id": code, "home": bool(it.get("是本院")), "region": it.get("地區"), "school": it.get("學校"),
+                        "name": it.get("學程名稱"), "scores": sc, "basis": it.get("依據") or {}, "x": x, "y": y,
+                        "onMap": not allzero, "source": it.get("來源"), "sim": it.get("和ICI相似度")})
+    codes = {p["id"] for p in programs} | ({viz["home"]["id"]} if viz and viz.get("home") else set())
+    if seen != codes:
+        fail("議題編碼的學校和學程資料對不上：少了 " + "、".join(sorted(codes - seen)) + "；多了 " + "、".join(sorted(seen - codes)))
+    if sum(1 for s_ in schools if s_["home"]) != 1:
+        fail("議題編碼裡「是本院」的應該剛好一筆")
+    similar = [x["編號"] for x in src.get("ICI最像的3所", [])]
+    if not similar or any(c not in seen for c in similar):
+        fail(f"「ICI最像的3所」看不懂：{similar}")
+    # 矩陣的「資料／AI 專攻」要和議題 T7 一致
+    if viz and EXTRA_COL in viz["columns"]:
+        vcell = {p["id"]: p["viz"]["cells"][EXTRA_COL]["v"] for p in programs}
+        if viz.get("home"):
+            vcell[viz["home"]["id"]] = viz["home"]["viz"]["cells"][EXTRA_COL]["v"]
+        for s_ in schools:
+            if EXTRA_VALUES[vcell[s_["id"]]] != s_["scores"]["T7"]:
+                fail(f"{s_['id']} 的「{EXTRA_COL}」和議題 T7 分數對不上")
+    return {"topics": topics, "schools": schools, "explained": meta.get("兩軸解釋比例"), "excluded": sorted(excluded),
+            "similar": similar, "note": meta.get("說明"), "date": meta.get("建立日期")}
+
+
 def read_viz(path, programs):
     """S5 的視覺化編碼（第二十段，D-43）：每個學程 7 格分類＋x（方向結構化 0–3）、y（職涯連結 0–4）。"""
     if not path.exists():
@@ -171,6 +228,11 @@ def read_viz(path, programs):
     cols = list(meta.get("欄位", {}).keys())
     if len(cols) != 7:
         fail(f"視覺化編碼的欄位應該是 7 個，現在是 {len(cols)} 個")
+    values = dict(meta["欄位"])
+    # 第二十二段（D-46）：矩陣最後加一欄「資料／AI 專攻」（S5 直接用議題編碼 T7：2 正式方向、1 有課程群組、0 沒有）
+    if any(EXTRA_COL in ((it.get("分類") or {})) for it in items):
+        cols.append(EXTRA_COL)
+        values[EXTRA_COL] = list(EXTRA_VALUES)
     ycols = meta.get("y計算欄", [])
     by, home = {}, []
     for it in items:
@@ -185,8 +247,10 @@ def read_viz(path, programs):
         cells = {}
         for c in cols:
             cell = (it.get("分類") or {}).get(c)
-            if not cell or cell.get("值") not in meta["欄位"][c]:
+            if not cell or cell.get("值") not in values[c]:
                 fail(f"{code} 的「{c}」值看不懂：{cell and cell.get('值')!r}")
+            if c == EXTRA_COL and EXTRA_VALUES.get(cell["值"]) != cell.get("分數"):
+                fail(f"{code} 的「{c}」值和分數對不上：{cell['值']} / {cell.get('分數')!r}")
             cells[c] = {"v": cell["值"], "basis": cell.get("依據") or ""}
         if ycols and y != sum(1 for c in ycols if cells[c]["v"] == "必修"):
             fail(f"{code} 的 y={y}，但 {'、'.join(ycols)} 裡必修的有 {sum(1 for c in ycols if cells[c]['v'] == '必修')} 格")
@@ -203,7 +267,7 @@ def read_viz(path, programs):
         fail("視覺化編碼的學程和 xlsx 對不上：少了 " + "、".join(sorted(codes - set(by))) + "；多了 " + "、".join(sorted(set(by) - codes)))
     for p in programs:
         p["viz"] = by[p["id"]]
-    return {"columns": cols, "values": meta["欄位"], "xTicks": meta.get("x刻度", {}), "yColumns": ycols,
+    return {"columns": cols, "values": values, "xTicks": meta.get("x刻度", {}), "yColumns": ycols,
             "note": meta.get("說明"), "date": meta.get("建立日期"), "home": home[0] if home else None}
 
 
@@ -230,10 +294,11 @@ def main():
         p["method"] = method_of[p["id"]]
     summary = [{"title": sec[k][0], "html": md_to_html(sec[k][1], link)} for k in ("一", "二")]
     viz = read_viz(SRC_DIR / "視覺化編碼.json", programs)
+    issues = read_issues(SRC_DIR / "議題編碼.json", programs, viz)
     data = {
         "sourceDate": max(p["date"] for p in programs),
         "regions": [r for r, _ in Counter(p["region"] for p in programs).most_common()],
-        "methods": methods, "programs": programs, "summary": summary, "showIci": show_ici, "viz": viz,
+        "methods": methods, "programs": programs, "summary": summary, "showIci": show_ici, "viz": viz, "issues": issues,
     }
     if show_ici:
         if "三" not in sec:
@@ -244,7 +309,7 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("// 這個檔案由 tools/build_programs.py 從 S5_programs/ 自動產生，請不要手改。\n"
                    "window.PROGRAM_DATA = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
-    print(f"完成：{len(programs)} 個學程、{len(methods)} 種分法、視覺化編碼{'有' if viz else '沒有'}，「和 ICI 三軌的對照」{'有' if show_ici else '沒有'}寫進資料檔 → {out}")
+    print(f"完成：{len(programs)} 個學程、{len(methods)} 種分法、視覺化編碼{'有' if viz else '沒有'}（矩陣 {len(viz['columns']) if viz else 0} 欄）、議題編碼{'有 ' + str(len(issues['schools'])) + ' 所' if issues else '沒有'}，「和 ICI 三軌的對照」{'有' if show_ici else '沒有'}寫進資料檔 → {out}")
 
 
 if __name__ == "__main__":

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>各國 Global Studies 學程比較（同事參考）</title>
-<link rel="stylesheet" href="../style.css?v=20261217235827">
-<link rel="stylesheet" href="programs.css?v=20261217235827">
+<link rel="stylesheet" href="../style.css?v=20261218075108">
+<link rel="stylesheet" href="programs.css?v=20261218075108">
 </head>
 <body>
 <header class="top">
@@ -46,6 +46,30 @@
     <div class="matrix-wrap"><table class="vmatrix" id="vizMatrix"></table></div>
   </section>
 
+  <section class="summary viz" id="vizC" hidden>
+    <h2>C　議題地圖和雷達圖</h2>
+    <div class="issues-grid">
+      <div>
+        <div class="vlegend" id="issueLegend"></div>
+        <div class="chart-wrap">
+          <svg id="issueMap" role="img" aria-label="31 所學校和 7 個議題的議題地圖"></svg>
+          <div class="vtip" id="issueTip" hidden></div>
+        </div>
+        <p class="note">紅色字是 7 個議題，圓點是學校（顏色是地區）。學校越靠近某個議題，代表越重視這個議題；議題組合相近的學校會聚在一起。位置由程式從分數算出，兩條軸沒有固定意義；太近的點稍微推開了，才點得到。分數由 Claude 依各校官網整理（ICI 依 115 學年學士班科目表），請以官網為準。<span id="issueExplained"></span>滑過或點一個點看 7 類分數；點了，雷達圖會換成那所學校。</p>
+      </div>
+      <div class="radar-box">
+        <h3 class="sec">7 個議題的分數</h3>
+        <div class="vtools radar-tools">
+          <label>比較學校 1：<select id="radarPick1"></select></label>
+          <label>比較學校 2：<select id="radarPick2"></select></label>
+        </div>
+        <svg id="radarChart" role="img" aria-label="ICI 和比較學校在 7 個議題的分數雷達圖"></svg>
+        <div class="rlegend" id="radarLegend"></div>
+        <p class="note">刻度：0 沒有、1 有課程群組（或全體必修的專門課）、2 正式方向。ICI 一定在圖上。<span id="radarDefault"></span>選單照「跟 ICI 的相似度」排（用 7 類分數算，1 是完全一樣）。</p>
+      </div>
+    </div>
+  </section>
+
   <section class="summary">
     <h2 id="summaryTitle"></h2>
     <div id="summary"></div>
@@ -72,11 +96,11 @@
   <p id="langCredit" class="lang-credit" hidden></p>
 </footer>
 
-<script src="../js/i18n.js?v=20261217235827"></script>
-<script src="../js/text.js?v=20261217235827"></script>
-<script src="data/programs.js?v=20261217235827"></script>
-<script src="programs-logic.js?v=20261217235827"></script>
-<script src="viz.js?v=20261217235827"></script>
-<script src="programs.js?v=20261217235827"></script>
+<script src="../js/i18n.js?v=20261218075108"></script>
+<script src="../js/text.js?v=20261218075108"></script>
+<script src="data/programs.js?v=20261218075108"></script>
+<script src="programs-logic.js?v=20261218075108"></script>
+<script src="viz.js?v=20261218075108"></script>
+<script src="programs.js?v=20261218075108"></script>
 </body>
 </html>
