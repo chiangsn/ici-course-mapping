@@ -3,7 +3,7 @@
   var D = window.PROGRAM_DATA, T = window.TEXT, I18N = window.I18N, PL = window.ProgramLogic;
   var PT = {
     title: "各國 Global Studies 學程比較（同事參考）",
-    notice: function (ym) { return "這頁給老師和院辦參考：整理世界各地 " + D.programs.length + " 個 Global Studies 學士班，看它們怎麼分專業方向、怎麼接到職涯。資料由 Claude 從各校官網整理（" + ym + "），可能有遺漏或把部分情況寫成全部，請以各校官網為準。"; },
+    notice: function (ym) { return "這頁給老師和院辦參考：整理世界各地 " + D.programs.length + " 個 Global Studies 學士班，看它們怎麼分專業方向、怎麼接到職涯。資料由 Claude 從各校官網整理（" + ym + "），可能有遺漏或把部分情況寫成全部，請以各校官網為準。上面兩張圖的分類也是 Claude 做的，可能有誤。"; },
     enNote: "This page is for faculty and staff and is available in Chinese only for now.",
     backMain: "← 回到能力卡（主頁）",
     toCareers: "能力組合 × 職涯案例 →",
@@ -116,6 +116,39 @@
   });
 
   render();
+
+  // ---- 兩張圖（第二十段，D-43）：S5 的視覺化編碼有進資料檔才畫 ----
+  var vstate = { sort: null, group: "none", hl: null };
+  function drawMatrix() { Viz.matrix($("vizMatrix"), D, vstate); }
+  function selectProg(id) {
+    vstate.hl = id; drawMatrix();
+    var row = document.querySelector("#vizMatrix tr[data-row='" + id + "']");
+    if (row) {
+      var y0 = window.scrollY;
+      row.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(function () { if (window.scrollY === y0) row.scrollIntoView({ block: "center" }); }, 600);
+    }
+  }
+  if (D.viz) {
+    $("vizA").hidden = false; $("vizB").hidden = false;
+    Viz.legendRegions($("regionLegend"), D);
+    Viz.legendCells($("cellLegend"));
+    Viz.chart($("vizChart"), $("vizTip"), D, selectProg);
+    drawMatrix();
+    $("vizGroup").addEventListener("change", function () { vstate.group = this.value; drawMatrix(); });
+    $("vizMatrix").addEventListener("click", function (e) {
+      var s = e.target.closest("[data-sort]");
+      if (s) { var c = s.getAttribute("data-sort"); vstate.sort = vstate.sort === c ? null : c; drawMatrix(); return; }
+      var v = e.target.closest(".vc[data-prog]");
+      if (v) {
+        var p = byId[v.getAttribute("data-prog")], col = v.getAttribute("data-col");
+        $("vizInfo").hidden = false;
+        $("vizInfo").innerHTML = "<b>" + esc(p.short + "・" + col + "：" + v.getAttribute("data-v")) + "</b>　依據：" + esc(p.viz.cells[col].basis || "（沒有寫）") +
+          (col === "選方向" && p.viz.hard ? "<br><span class='note'>難分類說明：" + esc(p.viz.hard) + "</span>" : "");
+        vstate.hl = p.id; [].forEach.call(document.querySelectorAll("#vizMatrix tr[data-row]"), function (r) { r.classList.toggle("hl", r.getAttribute("data-row") === p.id); });
+      }
+    });
+  }
   // 示範用網址：#prog-A12（直接展開那個學程）、#region=亞洲、#method=不分方向
   var h = decodeURIComponent(location.hash), m;
   if ((m = /region=([^&]+)/.exec(h)) && D.regions.indexOf(m[1]) >= 0) { region = m[1]; render(); }

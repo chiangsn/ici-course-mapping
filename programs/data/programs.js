@@ -11,7 +11,7 @@ window.PROGRAM_DATA = {
  "methods": [
   {
    "name": "議題，要選一個",
-   "count": 8,
+   "count": 7,
    "how": "3–6 個議題方向，選一個修 12–27 學分；Korea U 規定至少完成一個、同一門課可以同時算進不同方向；Warwick 是三選二"
   },
   {
@@ -26,8 +26,8 @@ window.PROGRAM_DATA = {
   },
   {
    "name": "議題＋地區一起",
-   "count": 7,
-   "how": "最常見的是「議題選一個＋地區選一個」（Berkeley、UNC），語言要對應地區；Minnesota 是議題或地區二選一；Sophia 規定主修、副修必須一個議題、一個地區"
+   "count": 8,
+   "how": "最常見的是「議題選一個＋地區選一個」（Berkeley、UNC），語言要對應地區；Minnesota 是議題或地區二選一；Sophia 規定主修、副修必須一個議題、一個地區；Auckland 是議題 major＋必修地區研究 3 門"
   },
   {
    "name": "只按地區",
@@ -138,7 +138,44 @@ window.PROGRAM_DATA = {
     ]
    ],
    "short": "UCSB",
-   "method": "議題＋地區一起"
+   "method": "議題＋地區一起",
+   "viz": {
+    "x": 2,
+    "y": 0,
+    "xNote": "選一個方向",
+    "hard": "x：比較.md 歸「議題＋地區」，但議題是選修清單、正式只選地區，所以給 2",
+    "cells": {
+     "選方向": {
+      "v": "必選",
+      "basis": "正式只要求地區7選1"
+     },
+     "研究方法課": {
+      "v": "沒有",
+      "basis": "主修規定沒有方法課"
+     },
+     "語言要求": {
+      "v": "有",
+      "basis": "外語修到第6個quarter"
+     },
+     "實習": {
+      "v": "選修",
+      "basis": "可用199獨立研究抵實習"
+     },
+     "海外或田野": {
+      "v": "選修",
+      "basis": "鼓勵UCEAP交換"
+     },
+     "總結專題或論文": {
+      "v": "選修",
+      "basis": "受邀制Honors論文"
+     },
+     "職涯課排進課表": {
+      "v": "原文沒寫",
+      "basis": "只有職涯資源頁"
+     }
+    },
+    "source": "Claude 起草"
+   }
   },
   {
    "id": "N02",
@@ -224,7 +261,44 @@ window.PROGRAM_DATA = {
     ]
    ],
    "short": "UCLA",
-   "method": "議題，每個都要修"
+   "method": "議題，每個都要修",
+   "viz": {
+    "x": 1,
+    "y": 2,
+    "xNote": "分組不要求（或每個方向都要修）",
+    "hard": "選方向：每個方向都要修，照交接檔歸 x=1，但「分組不要求」字面不完全貼切",
+    "cells": {
+     "選方向": {
+      "v": "分組不要求",
+      "basis": "三個支柱都要修、不用選"
+     },
+     "研究方法課": {
+      "v": "必修",
+      "basis": "先修要選1門方法課"
+     },
+     "語言要求": {
+      "v": "有",
+      "basis": "外語修到第6級"
+     },
+     "實習": {
+      "v": "選修",
+      "basis": "195CE實習課可選"
+     },
+     "海外或田野": {
+      "v": "必修",
+      "basis": "暑期海外課2門必修"
+     },
+     "總結專題或論文": {
+      "v": "必修",
+      "basis": "大四研討課＋三選一"
+     },
+     "職涯課排進課表": {
+      "v": "原文沒寫",
+      "basis": "只有職涯資源頁"
+     }
+    },
+    "source": "Claude 起草"
+   }
   },
   {
    "id": "N03",
@@ -306,7 +380,44 @@ window.PROGRAM_DATA = {
     ]
    ],
    "short": "Berkeley",
-   "method": "議題＋地區一起"
+   "method": "議題＋地區一起",
+   "viz": {
+    "x": 3,
+    "y": 0,
+    "xNote": "要選兩種（議題＋地區、學科＋地區）",
+    "hard": "",
+    "cells": {
+     "選方向": {
+      "v": "必選",
+      "basis": "議題3選1＋地區5選1"
+     },
+     "研究方法課": {
+      "v": "必修",
+      "basis": "統計＋方法課各1門"
+     },
+     "語言要求": {
+      "v": "有",
+      "basis": "外語4學期且對應地區"
+     },
+     "實習": {
+      "v": "選修",
+      "basis": "197實習只能P/NP"
+     },
+     "海外或田野": {
+      "v": "選修",
+      "basis": "海外課最多抵3門"
+     },
+     "總結專題或論文": {
+      "v": "選修",
+      "basis": "Honors或論文選修"
+     },
+     "職涯課排進課表": {
+      "v": "原文沒寫",
+      "basis": "系網沒有職涯內容"
+     }
+    },
+    "source": "Claude 起草"
+   }
   },
   {
    "id": "N04",
@@ -387,7 +498,44 @@ window.PROGRAM_DATA = {
     ]
    ],
    "short": "UNC",
-   "method": "議題＋地區一起"
+   "method": "議題＋地區一起",
+   "viz": {
+    "x": 3,
+    "y": 0,
+    "xNote": "要選兩種（議題＋地區、學科＋地區）",
+    "hard": "",
+    "cells": {
+     "選方向": {
+      "v": "必選",
+      "basis": "議題5選1＋地區6選1"
+     },
+     "研究方法課": {
+      "v": "必修",
+      "basis": "2024秋起方法課1門"
+     },
+     "語言要求": {
+      "v": "有",
+      "basis": "外語6級且對應地區"
+     },
+     "實習": {
+      "v": "選修",
+      "basis": "GLBL193實習1學分"
+     },
+     "海外或田野": {
+      "v": "選修",
+      "basis": "強烈建議、不必修"
+     },
+     "總結專題或論文": {
+      "v": "選修",
+      "basis": "Honors論文選修"
+     },
+     "職涯課排進課表": {
+      "v": "原文沒寫",
+      "basis": "只有實習諮詢"
+     }
+    },
+    "source": "Claude 起草"
+   }
   },
   {
    "id": "N05",
@@ -471,7 +619,44 @@ window.PROGRAM_DATA = {
     ]
    ],
    "short": "Madison",
-   "method": "議題，要選一個"
+   "method": "議題，要選一個",
+   "viz": {
+    "x": 2,
+    "y": 0,
+    "xNote": "選一個方向",
+    "hard": "",
+    "cells": {
+     "選方向": {
+      "v": "必選",
+      "basis": "4個option選1"
+     },
+     "研究方法課": {
+      "v": "沒有",
+      "basis": "主修規定沒有方法課"
+     },
+     "語言要求": {
+      "v": "有",
+      "basis": "第5學期程度外語課1門"
+     },
+     "實習": {
+      "v": "選修",
+      "basis": "建議暑期實習、無學分課"
+     },
+     "海外或田野": {
+      "v": "選修",
+      "basis": "強烈鼓勵、可抵20學分"
+     },
+     "總結專題或論文": {
+      "v": "選修",
+      "basis": "Honors論文或研討課"
+     },
+     "職涯課排進課表": {
+      "v": "原文沒寫",
+      "basis": "有職涯顧問、沒提課程"
+     }
+    },
+    "source": "Claude 起草"
+   }
   },
   {
    "id": "N06",
@@ -553,7 +738,44 @@ window.PROGRAM_DATA = {
     ]
    ],
    "short": "Indiana",
-   "method": "議題，要選一個"
+   "method": "議題，要選一個",
+   "viz": {
+    "x": 1,
+    "y": 1,
+    "xNote": "分組不要求（或每個方向都要修）",
+    "hard": "x：修業規定沒有宣告方向的程序，但招生頁說選一個 concentration（比較.md 歸「選一個」）；海外：簡介說必修、修業規定清單沒有，填選修；抽查：進階寫作三選一含 I408 寫作課，可以不做 capstone，改選修",
+    "cells": {
+     "選方向": {
+      "v": "分組不要求",
+      "basis": "6主題核心選2門、未正式分軌"
+     },
+     "研究方法課": {
+      "v": "必修",
+      "basis": "I315研究設計必修"
+     },
+     "語言要求": {
+      "v": "有",
+      "basis": "外語6學期"
+     },
+     "實習": {
+      "v": "選修",
+      "basis": "X373可把實習轉學分"
+     },
+     "海外或田野": {
+      "v": "選修",
+      "basis": "規定未列；簡介說必修"
+     },
+     "總結專題或論文": {
+      "v": "選修",
+      "basis": "三選一含寫作課、可不做專題"
+     },
+     "職涯課排進課表": {
+      "v": "必修",
+      "basis": "全院職涯準備課2門"
+     }
+    },
+    "source": "Claude 起草"
+   }
   },
   {
    "id": "N08",
@@ -636,7 +858,44 @@ window.PROGRAM_DATA = {
     ]
    ],
    "short": "Yale",
-   "method": "不分方向"
+   "method": "不分方向",
+   "viz": {
+    "x": 0,
+    "y": 1,
+    "xNote": "不分方向",
+    "hard": "",
+    "cells": {
+     "選方向": {
+      "v": "不分",
+      "basis": "沒有正式方向"
+     },
+     "研究方法課": {
+      "v": "必修",
+      "basis": "量化分析兩門必修"
+     },
+     "語言要求": {
+      "v": "有",
+      "basis": "L4語言課1門"
+     },
+     "實習": {
+      "v": "選修",
+      "basis": "不必修、有暑期獎助"
+     },
+     "海外或田野": {
+      "v": "選修",
+      "basis": "不必修、可抵最多4門"
+     },
+     "總結專題或論文": {
+      "v": "必修",
+      "basis": "三選一含外部客戶專案"
+     },
+     "職涯課排進課表": {
+      "v": "沒有",
+      "basis": "主修規定沒有職涯課"
+     }
+    },
+    "source": "Claude 起草"
+   }
   },
   {
    "id": "N09",
@@ -715,7 +974,44 @@ window.PROGRAM_DATA = {
     ]
    ],
    "short": "Minnesota",
-   "method": "議題＋地區一起"
+   "method": "議題＋地區一起",
+   "viz": {
+    "x": 2,
+    "y": 3,
+    "xNote": "選一個方向",
+    "hard": "",
+    "cells": {
+     "選方向": {
+      "v": "必選",
+      "basis": "17個concentration選1"
+     },
+     "研究方法課": {
+      "v": "必修",
+      "basis": "跨系方法課選1門"
+     },
+     "語言要求": {
+      "v": "有",
+      "basis": "BA有第二語言要求"
+     },
+     "實習": {
+      "v": "必修",
+      "basis": "實習或海外二選一"
+     },
+     "海外或田野": {
+      "v": "必修",
+      "basis": "海外或實習二選一"
+     },
+     "總結專題或論文": {
+      "v": "必修",
+      "basis": "3981W研討課必修"
+     },
+     "職涯課排進課表": {
+      "v": "原文沒寫",
+      "basis": "只提職涯中心找實習"
+     }
+    },
+    "source": "Claude 起草"
+   }
   },
   {
    "id": "N13",
@@ -795,7 +1091,44 @@ window.PROGRAM_DATA = {
     ]
    ],
    "short": "Carleton",
-   "method": "議題＋地區一起"
+   "method": "議題＋地區一起",
+   "viz": {
+    "x": 2,
+    "y": 0,
+    "xNote": "選一個方向",
+    "hard": "x：方向清單混了議題和地區，但只選一個，給 2（比較.md 歸「議題＋地區」）；海外和總結專題只有 Honours 必修",
+    "cells": {
+     "選方向": {
+      "v": "必選",
+      "basis": "specialization選1"
+     },
+     "研究方法課": {
+      "v": "選修",
+      "basis": "核心無、多數方向有"
+     },
+     "語言要求": {
+      "v": "有",
+      "basis": "外語到中級"
+     },
+     "實習": {
+      "v": "選修",
+      "basis": "國際實習是選項之一"
+     },
+     "海外或田野": {
+      "v": "選修",
+      "basis": "Honours必修、一般學位可選"
+     },
+     "總結專題或論文": {
+      "v": "選修",
+      "basis": "Honours研討課寫論文"
+     },
+     "職涯課排進課表": {
+      "v": "沒有",
+      "basis": "主修規定沒有職涯課"
+     }
+    },
+    "source": "Claude 起草"
+   }
   },
   {
    "id": "N14",
@@ -879,7 +1212,44 @@ window.PROGRAM_DATA = {
     ]
    ],
    "short": "Laurier",
-   "method": "議題，要選一個"
+   "method": "議題，要選一個",
+   "viz": {
+    "x": 1,
+    "y": 0,
+    "xNote": "分組不要求（或每個方向都要修）",
+    "hard": "x：比較.md 歸「議題，要選一個（可不選）」；總結專題：沒有統一 capstone，填選修",
+    "cells": {
+     "選方向": {
+      "v": "分組不要求",
+      "basis": "3個concentration可不選"
+     },
+     "研究方法課": {
+      "v": "必修",
+      "basis": "GS202方法課必修"
+     },
+     "語言要求": {
+      "v": "有",
+      "basis": "語言1.0 credit"
+     },
+     "實習": {
+      "v": "選修",
+      "basis": "AGX海外實習可選"
+     },
+     "海外或田野": {
+      "v": "選修",
+      "basis": "海外田野課可選"
+     },
+     "總結專題或論文": {
+      "v": "選修",
+      "basis": "研究專長才要研討課"
+     },
+     "職涯課排進課表": {
+      "v": "沒有",
+      "basis": "主修規定沒有職涯課"
+     }
+    },
+    "source": "Claude 起草"
+   }
   },
   {
    "id": "U01",
@@ -962,7 +1332,44 @@ window.PROGRAM_DATA = {
     ]
    ],
    "short": "Essex",
-   "method": "不分方向"
+   "method": "不分方向",
+   "viz": {
+    "x": 0,
+    "y": 2,
+    "xNote": "不分方向",
+    "hard": "研究方法：CS111 是跨領域研究入門，算成方法課",
+    "cells": {
+     "選方向": {
+      "v": "不分",
+      "basis": "自由組合國際選修"
+     },
+     "研究方法課": {
+      "v": "必修",
+      "basis": "CS111研究入門必修"
+     },
+     "語言要求": {
+      "v": "沒有",
+      "basis": "無語言必修、可選修"
+     },
+     "實習": {
+      "v": "選修",
+      "basis": "可加一年placement"
+     },
+     "海外或田野": {
+      "v": "選修",
+      "basis": "可加一年海外"
+     },
+     "總結專題或論文": {
+      "v": "必修",
+      "basis": "第三年CS315必修"
+     },
+     "職涯課排進課表": {
+      "v": "必修",
+      "basis": "大一CS107必修0學分"
+     }
+    },
+    "source": "Claude 起草"
+   }
   },
   {
    "id": "U03",
@@ -1042,7 +1449,44 @@ window.PROGRAM_DATA = {
     ]
    ],
    "short": "Sussex",
-   "method": "不分方向"
+   "method": "不分方向",
+   "viz": {
+    "x": 0,
+    "y": 0,
+    "xNote": "不分方向",
+    "hard": "",
+    "cells": {
+     "選方向": {
+      "v": "不分",
+      "basis": "用選修自己組合"
+     },
+     "研究方法課": {
+      "v": "選修",
+      "basis": "方法課都在選修"
+     },
+     "語言要求": {
+      "v": "原文沒寫",
+      "basis": "頁面沒提語言"
+     },
+     "實習": {
+      "v": "選修",
+      "basis": "可加一年placement"
+     },
+     "海外或田野": {
+      "v": "選修",
+      "basis": "可申請出國"
+     },
+     "總結專題或論文": {
+      "v": "選修",
+      "basis": "第三年論文選修"
+     },
+     "職涯課排進課表": {
+      "v": "原文沒寫",
+      "basis": "只有學校職涯團隊"
+     }
+    },
+    "source": "Claude 起草"
+   }
   },
   {
    "id": "U06",
@@ -1122,7 +1566,44 @@ window.PROGRAM_DATA = {
     ]
    ],
    "short": "Warwick",
-   "method": "議題，要選一個"
+   "method": "議題，要選一個",
+   "viz": {
+    "x": 2,
+    "y": 1,
+    "xNote": "選一個方向",
+    "hard": "x：三選二，歸「選一個方向」那級",
+    "cells": {
+     "選方向": {
+      "v": "必選",
+      "basis": "議題核心3選2"
+     },
+     "研究方法課": {
+      "v": "選修",
+      "basis": "方法課都在選修"
+     },
+     "語言要求": {
+      "v": "原文沒寫",
+      "basis": "只有入學英文門檻"
+     },
+     "實習": {
+      "v": "選修",
+      "basis": "可選一年工作實習"
+     },
+     "海外或田野": {
+      "v": "選修",
+      "basis": "可選海外一學期或一年"
+     },
+     "總結專題或論文": {
+      "v": "必修",
+      "basis": "GD307論文必修"
+     },
+     "職涯課排進課表": {
+      "v": "原文沒寫",
+      "basis": "有就業經理、沒提課程"
+     }
+    },
+    "source": "Claude 起草"
+   }
   },
   {
    "id": "E01",
@@ -1204,7 +1685,44 @@ window.PROGRAM_DATA = {
     ]
    ],
    "short": "Leiden",
-   "method": "只按地區"
+   "method": "只按地區",
+   "viz": {
+    "x": 2,
+    "y": 1,
+    "xNote": "選一個方向",
+    "hard": "",
+    "cells": {
+     "選方向": {
+      "v": "必選",
+      "basis": "地區8選1"
+     },
+     "研究方法課": {
+      "v": "必修",
+      "basis": "第二年方法課1門"
+     },
+     "語言要求": {
+      "v": "有",
+      "basis": "地區語言3學期"
+     },
+     "實習": {
+      "v": "選修",
+      "basis": "第三年選修空間可實習"
+     },
+     "海外或田野": {
+      "v": "選修",
+      "basis": "第三年可出國一學期"
+     },
+     "總結專題或論文": {
+      "v": "必修",
+      "basis": "PRINS顧問專案＋論文"
+     },
+     "職涯課排進課表": {
+      "v": "原文沒寫",
+      "basis": "沒寫職涯課程"
+     }
+    },
+    "source": "Claude 起草"
+   }
   },
   {
    "id": "E02",
@@ -1286,7 +1804,44 @@ window.PROGRAM_DATA = {
     ]
    ],
    "short": "Maastricht",
-   "method": "不分方向"
+   "method": "不分方向",
+   "viz": {
+    "x": 0,
+    "y": 1,
+    "xNote": "不分方向",
+    "hard": "",
+    "cells": {
+     "選方向": {
+      "v": "不分",
+      "basis": "全體修同樣主題學期"
+     },
+     "研究方法課": {
+      "v": "必修",
+      "basis": "第1–4學期方法實作"
+     },
+     "語言要求": {
+      "v": "有",
+      "basis": "語言4學期12 ECTS"
+     },
+     "實習": {
+      "v": "沒有",
+      "basis": "EER寫實習not applicable"
+     },
+     "海外或田野": {
+      "v": "選修",
+      "basis": "field study選minor者不去"
+     },
+     "總結專題或論文": {
+      "v": "必修",
+      "basis": "學士論文20 ECTS"
+     },
+     "職涯課排進課表": {
+      "v": "原文沒寫",
+      "basis": "只有mentor、沒提課程"
+     }
+    },
+    "source": "Claude 起草"
+   }
   },
   {
    "id": "E03",
@@ -1371,7 +1926,44 @@ window.PROGRAM_DATA = {
     ]
    ],
    "short": "Sciences Po",
-   "method": "學科＋地區"
+   "method": "學科＋地區",
+   "viz": {
+    "x": 3,
+    "y": 3,
+    "xNote": "要選兩種（議題＋地區、學科＋地區）",
+    "hard": "x：地區 minor 是入學校區決定，不是另外選",
+    "cells": {
+     "選方向": {
+      "v": "必選",
+      "basis": "學科major＋校區地區minor"
+     },
+     "研究方法課": {
+      "v": "必修",
+      "basis": "數學、量化、方法工作坊"
+     },
+     "語言要求": {
+      "v": "有",
+      "basis": "一二年級語言課"
+     },
+     "實習": {
+      "v": "必修",
+      "basis": "公民實習140小時"
+     },
+     "海外或田野": {
+      "v": "必修",
+      "basis": "第三年整年出國"
+     },
+     "總結專題或論文": {
+      "v": "必修",
+      "basis": "第二年capstone論文"
+     },
+     "職涯課排進課表": {
+      "v": "原文沒寫",
+      "basis": "職涯工作坊、非課程"
+     }
+    },
+    "source": "Claude 起草"
+   }
   },
   {
    "id": "A01",
@@ -1455,7 +2047,44 @@ window.PROGRAM_DATA = {
     ]
    ],
    "short": "臺師大",
-   "method": "議題分組，但不要求選"
+   "method": "議題分組，但不要求選",
+   "viz": {
+    "x": 1,
+    "y": 0,
+    "xNote": "分組不要求（或每個方向都要修）",
+    "hard": "語言：只有校定英文，沒有另外的外語要求；這裡把英文算外語；抽查：完整修業規定 PDF 裡沒有總結專題，改沒有；抽查：必修「社會科學研究導論」英文名是 Introduction to Social Science Studies，不一定是方法課；改選修",
+    "cells": {
+     "選方向": {
+      "v": "分組不要求",
+      "basis": "4個領域、不要求選"
+     },
+     "研究方法課": {
+      "v": "選修",
+      "basis": "全球研究方法列選修"
+     },
+     "語言要求": {
+      "v": "有",
+      "basis": "校定英文6學分"
+     },
+     "實習": {
+      "v": "選修",
+      "basis": "簡介提到實習、無學分課"
+     },
+     "海外或田野": {
+      "v": "原文沒寫",
+      "basis": "沒提海外"
+     },
+     "總結專題或論文": {
+      "v": "沒有",
+      "basis": "完整修業規定沒有"
+     },
+     "職涯課排進課表": {
+      "v": "沒有",
+      "basis": "修業規定沒有職涯課"
+     }
+    },
+    "source": "Claude 起草"
+   }
   },
   {
    "id": "A03",
@@ -1541,7 +2170,44 @@ window.PROGRAM_DATA = {
     ]
    ],
    "short": "淡江",
-   "method": "議題、地區、實務混合分群"
+   "method": "議題、地區、實務混合分群",
+   "viz": {
+    "x": 1,
+    "y": 1,
+    "xNote": "分組不要求（或每個方向都要修）",
+    "hard": "語言：校定外語（英文）算外語",
+    "cells": {
+     "選方向": {
+      "v": "分組不要求",
+      "basis": "A～F群、不要求選群"
+     },
+     "研究方法課": {
+      "v": "必修",
+      "basis": "質化和量化方法必修"
+     },
+     "語言要求": {
+      "v": "有",
+      "basis": "校定外語8學分"
+     },
+     "實習": {
+      "v": "選修",
+      "basis": "NGO海外實習2學分"
+     },
+     "海外或田野": {
+      "v": "必修",
+      "basis": "大三出國一年必修"
+     },
+     "總結專題或論文": {
+      "v": "原文沒寫",
+      "basis": "四年級實作專題沒標總結"
+     },
+     "職涯課排進課表": {
+      "v": "選修",
+      "basis": "國際就業市場等選修"
+     }
+    },
+    "source": "Claude 起草"
+   }
   },
   {
    "id": "A04",
@@ -1624,7 +2290,44 @@ window.PROGRAM_DATA = {
     ]
    ],
    "short": "Waseda",
-   "method": "議題叢集×地區，不設主修"
+   "method": "議題叢集×地區，不設主修",
+   "viz": {
+    "x": 1,
+    "y": 0,
+    "xNote": "分組不要求（或每個方向都要修）",
+    "hard": "x：比較.md 另列「議題叢集×地區、不設主修」；總結專題：名義選修但「除特殊情況都要修」；海外：只有母語日語的學生原則必修",
+    "cells": {
+     "選方向": {
+      "v": "分組不要求",
+      "basis": "7個cluster、不設主修"
+     },
+     "研究方法課": {
+      "v": "必修",
+      "basis": "統計和資料科學必修"
+     },
+     "語言要求": {
+      "v": "有",
+      "basis": "依母語修日語或英文"
+     },
+     "實習": {
+      "v": "選修",
+      "basis": "實習最多4學分"
+     },
+     "海外或田野": {
+      "v": "選修",
+      "basis": "母語日語者原則出國"
+     },
+     "總結專題或論文": {
+      "v": "選修",
+      "basis": "名義選修、多數都修"
+     },
+     "職涯課排進課表": {
+      "v": "原文沒寫",
+      "basis": "沒有必修職涯課、選修沒提"
+     }
+    },
+    "source": "Claude 起草"
+   }
   },
   {
    "id": "A05",
@@ -1707,7 +2410,44 @@ window.PROGRAM_DATA = {
     ]
    ],
    "short": "Sophia",
-   "method": "議題＋地區一起"
+   "method": "議題＋地區一起",
+   "viz": {
+    "x": 3,
+    "y": 1,
+    "xNote": "要選兩種（議題＋地區、學科＋地區）",
+    "hard": "",
+    "cells": {
+     "選方向": {
+      "v": "必選",
+      "basis": "主副修各一議題一地區"
+     },
+     "研究方法課": {
+      "v": "原文沒寫",
+      "basis": "沒寫獨立方法必修"
+     },
+     "語言要求": {
+      "v": "原文沒寫",
+      "basis": "具體語言學分沒寫"
+     },
+     "實習": {
+      "v": "選修",
+      "basis": "可放進獨立研究課"
+     },
+     "海外或田野": {
+      "v": "選修",
+      "basis": "不強制、建議留學"
+     },
+     "總結專題或論文": {
+      "v": "必修",
+      "basis": "三年級研討＋畢業論文"
+     },
+     "職涯課排進課表": {
+      "v": "原文沒寫",
+      "basis": "只有依職涯的修課模型"
+     }
+    },
+    "source": "Claude 起草"
+   }
   },
   {
    "id": "A06",
@@ -1790,7 +2530,44 @@ window.PROGRAM_DATA = {
     ]
    ],
    "short": "Ritsumeikan",
-   "method": "不分方向"
+   "method": "不分方向",
+   "viz": {
+    "x": 0,
+    "y": 1,
+    "xNote": "不分方向",
+    "hard": "海外：雙學位生（多數學生）必去 ANU，但沒通過評核的轉單學位，填選修；總結專題：論文選修、研討課必修，填必修",
+    "cells": {
+     "選方向": {
+      "v": "不分",
+      "basis": "依興趣自己組課"
+     },
+     "研究方法課": {
+      "v": "選修",
+      "basis": "研究技巧課都是選修"
+     },
+     "語言要求": {
+      "v": "原文沒寫",
+      "basis": "沒寫日語或外語必修"
+     },
+     "實習": {
+      "v": "選修",
+      "basis": "Internship 1–3選修"
+     },
+     "海外或田野": {
+      "v": "選修",
+      "basis": "雙學位生要到ANU一年"
+     },
+     "總結專題或論文": {
+      "v": "必修",
+      "basis": "Research Seminar必修"
+     },
+     "職涯課排進課表": {
+      "v": "選修",
+      "basis": "Career Design 1、2選修"
+     }
+    },
+    "source": "Claude 起草"
+   }
   },
   {
    "id": "A07",
@@ -1874,7 +2651,44 @@ window.PROGRAM_DATA = {
     ]
    ],
    "short": "Yonsei",
-   "method": "不分方向"
+   "method": "不分方向",
+   "viz": {
+    "x": 0,
+    "y": 0,
+    "xNote": "不分方向",
+    "hard": "研究方法：共同核心「研究設計與量化方法」和科學素養二選一，填選修",
+    "cells": {
+     "選方向": {
+      "v": "不分",
+      "basis": "主修沒有方向"
+     },
+     "研究方法課": {
+      "v": "選修",
+      "basis": "研究設計與科學素養二選一"
+     },
+     "語言要求": {
+      "v": "有",
+      "basis": "語言課1門、可檢定免修"
+     },
+     "實習": {
+      "v": "選修",
+      "basis": "職涯中心公告、無實習課"
+     },
+     "海外或田野": {
+      "v": "選修",
+      "basis": "鼓勵交換"
+     },
+     "總結專題或論文": {
+      "v": "選修",
+      "basis": "Senior Thesis選修"
+     },
+     "職涯課排進課表": {
+      "v": "原文沒寫",
+      "basis": "有職涯中心、沒提課程"
+     }
+    },
+    "source": "Claude 起草"
+   }
   },
   {
    "id": "A08",
@@ -1960,7 +2774,44 @@ window.PROGRAM_DATA = {
     ]
    ],
    "short": "Korea U",
-   "method": "議題，要選一個"
+   "method": "議題，要選一個",
+   "viz": {
+    "x": 2,
+    "y": 0,
+    "xNote": "選一個方向",
+    "hard": "職涯課：必修 Freshman Seminar 有導師談職涯，沒算成職涯課",
+    "cells": {
+     "選方向": {
+      "v": "必選",
+      "basis": "至少完成1個concentration"
+     },
+     "研究方法課": {
+      "v": "選修",
+      "basis": "方法、資料分析課選修"
+     },
+     "語言要求": {
+      "v": "有",
+      "basis": "第二外語6學分"
+     },
+     "實習": {
+      "v": "選修",
+      "basis": "鼓勵並公告、無學分課"
+     },
+     "海外或田野": {
+      "v": "選修",
+      "basis": "可參加交換"
+     },
+     "總結專題或論文": {
+      "v": "原文沒寫",
+      "basis": "沒提總結專題"
+     },
+     "職涯課排進課表": {
+      "v": "原文沒寫",
+      "basis": "有職涯中心和導師"
+     }
+    },
+    "source": "Claude 起草"
+   }
   },
   {
    "id": "A10",
@@ -2042,7 +2893,44 @@ window.PROGRAM_DATA = {
     ]
    ],
    "short": "CUHK",
-   "method": "議題分組，但不要求選"
+   "method": "議題分組，但不要求選",
+   "viz": {
+    "x": 1,
+    "y": 3,
+    "xNote": "分組不要求（或每個方向都要修）",
+    "hard": "",
+    "cells": {
+     "選方向": {
+      "v": "分組不要求",
+      "basis": "5個選修群組自己組"
+     },
+     "研究方法課": {
+      "v": "必修",
+      "basis": "研究方法課必修"
+     },
+     "語言要求": {
+      "v": "有",
+      "basis": "語言課6 units"
+     },
+     "實習": {
+      "v": "必修",
+      "basis": "實習3 units必修"
+     },
+     "海外或田野": {
+      "v": "必修",
+      "basis": "海外交換一學期必修"
+     },
+     "總結專題或論文": {
+      "v": "必修",
+      "basis": "Capstone 6 units必修"
+     },
+     "職涯課排進課表": {
+      "v": "原文沒寫",
+      "basis": "職涯頁沒有內文"
+     }
+    },
+    "source": "Claude 起草"
+   }
   },
   {
    "id": "A11",
@@ -2122,7 +3010,44 @@ window.PROGRAM_DATA = {
     ]
    ],
    "short": "CityU",
-   "method": "議題＋地區一起"
+   "method": "議題＋地區一起",
+   "viz": {
+    "x": 1,
+    "y": 2,
+    "xNote": "分組不要求（或每個方向都要修）",
+    "hard": "x：比較.md 歸「議題＋地區」（stream 有地區有議題），但可以不選，給 1",
+    "cells": {
+     "選方向": {
+      "v": "分組不要求",
+      "basis": "3個stream可不選"
+     },
+     "研究方法課": {
+      "v": "必修",
+      "basis": "社會研究方法必修"
+     },
+     "語言要求": {
+      "v": "有",
+      "basis": "外語兩門、可改程式語言"
+     },
+     "實習": {
+      "v": "必修",
+      "basis": "專業實習是核心課"
+     },
+     "海外或田野": {
+      "v": "必修",
+      "basis": "國際經驗0學分核心課"
+     },
+     "總結專題或論文": {
+      "v": "選修",
+      "basis": "研究專題選修、要GPA"
+     },
+     "職涯課排進課表": {
+      "v": "原文沒寫",
+      "basis": "沒寫職涯課"
+     }
+    },
+    "source": "Claude 起草"
+   }
   },
   {
    "id": "A12",
@@ -2202,7 +3127,44 @@ window.PROGRAM_DATA = {
     ]
    ],
    "short": "NUS",
-   "method": "議題，要選一個"
+   "method": "議題，要選一個",
+   "viz": {
+    "x": 2,
+    "y": 1,
+    "xNote": "選一個方向",
+    "hard": "總結專題：Task Force 是 Honours 要求；學位是 BA (Hons)，填必修",
+    "cells": {
+     "選方向": {
+      "v": "必選",
+      "basis": "4個主題軌必選1"
+     },
+     "研究方法課": {
+      "v": "必修",
+      "basis": "基礎和進階方法各1門"
+     },
+     "語言要求": {
+      "v": "沒有",
+      "basis": "主修完整清單沒有語言"
+     },
+     "實習": {
+      "v": "選修",
+      "basis": "GL3550實習選修"
+     },
+     "海外或田野": {
+      "v": "原文沒寫",
+      "basis": "修業規定沒提海外"
+     },
+     "總結專題或論文": {
+      "v": "必修",
+      "basis": "Honours年Task Force"
+     },
+     "職涯課排進課表": {
+      "v": "原文沒寫",
+      "basis": "沒寫職涯課"
+     }
+    },
+    "source": "Claude 起草"
+   }
   },
   {
    "id": "P01",
@@ -2280,7 +3242,44 @@ window.PROGRAM_DATA = {
     ]
    ],
    "short": "Sydney",
-   "method": "學科＋地區"
+   "method": "學科＋地區",
+   "viz": {
+    "x": 2,
+    "y": 1,
+    "xNote": "選一個方向",
+    "hard": "x：第二主修可選學科、地區或語言，只選一個，給 2（比較.md 歸「學科＋地區」）",
+    "cells": {
+     "選方向": {
+      "v": "必選",
+      "basis": "另選第二主修或副修"
+     },
+     "研究方法課": {
+      "v": "原文沒寫",
+      "basis": "沒寫方法課"
+     },
+     "語言要求": {
+      "v": "有",
+      "basis": "第二主修非語言要另修語言"
+     },
+     "實習": {
+      "v": "選修",
+      "basis": "業界社區專題可選"
+     },
+     "海外或田野": {
+      "v": "原文沒寫",
+      "basis": "handbook沒提交換"
+     },
+     "總結專題或論文": {
+      "v": "必修",
+      "basis": "跨領域專題6點必修"
+     },
+     "職涯課排進課表": {
+      "v": "原文沒寫",
+      "basis": "沒寫職涯課"
+     }
+    },
+    "source": "Claude 起草"
+   }
   },
   {
    "id": "P02",
@@ -2357,7 +3356,44 @@ window.PROGRAM_DATA = {
     ]
    ],
    "short": "Monash",
-   "method": "議題分組，但不要求選"
+   "method": "議題分組，但不要求選",
+   "viz": {
+    "x": 1,
+    "y": 2,
+    "xNote": "分組不要求（或每個方向都要修）",
+    "hard": "",
+    "cells": {
+     "選方向": {
+      "v": "分組不要求",
+      "basis": "選修分主題組、可混選"
+     },
+     "研究方法課": {
+      "v": "選修",
+      "basis": "研究素養課推薦選修"
+     },
+     "語言要求": {
+      "v": "有",
+      "basis": "語言12點"
+     },
+     "實習": {
+      "v": "選修",
+      "basis": "實習課6–12點選修"
+     },
+     "海外或田野": {
+      "v": "必修",
+      "basis": "全球移動18點必修"
+     },
+     "總結專題或論文": {
+      "v": "必修",
+      "basis": "全球學習專題必修"
+     },
+     "職涯課排進課表": {
+      "v": "原文沒寫",
+      "basis": "沒寫職涯課"
+     }
+    },
+    "source": "Claude 起草"
+   }
   },
   {
    "id": "P03",
@@ -2441,7 +3477,44 @@ window.PROGRAM_DATA = {
     ]
    ],
    "short": "RMIT",
-   "method": "議題，要選一個"
+   "method": "議題，要選一個",
+   "viz": {
+    "x": 2,
+    "y": 2,
+    "xNote": "選一個方向",
+    "hard": "",
+    "cells": {
+     "選方向": {
+      "v": "必選",
+      "basis": "3個主修選1"
+     },
+     "研究方法課": {
+      "v": "必修",
+      "basis": "社會研究方法必修"
+     },
+     "語言要求": {
+      "v": "有",
+      "basis": "語言副修48點必修"
+     },
+     "實習": {
+      "v": "選修",
+      "basis": "Global Internship選修"
+     },
+     "海外或田野": {
+      "v": "選修",
+      "basis": "鼓勵交換、海外研習"
+     },
+     "總結專題或論文": {
+      "v": "必修",
+      "basis": "Global Challenges必修"
+     },
+     "職涯課排進課表": {
+      "v": "必修",
+      "basis": "Global Careers必修"
+     }
+    },
+    "source": "Claude 起草"
+   }
   },
   {
    "id": "P05",
@@ -2518,22 +3591,126 @@ window.PROGRAM_DATA = {
     ]
    ],
    "short": "Auckland",
-   "method": "議題，要選一個"
+   "method": "議題＋地區一起",
+   "viz": {
+    "x": 3,
+    "y": 0,
+    "xNote": "要選兩種（議題＋地區、學科＋地區）",
+    "hard": "x：使用者決定給 3（主修＋必修地區研究，2026-12-17）",
+    "cells": {
+     "選方向": {
+      "v": "必選",
+      "basis": "3個major選1＋地區研究3門"
+     },
+     "研究方法課": {
+      "v": "原文沒寫",
+      "basis": "沒寫方法課"
+     },
+     "語言要求": {
+      "v": "有",
+      "basis": "語言4門必修"
+     },
+     "實習": {
+      "v": "選修",
+      "basis": "只說有實習機會"
+     },
+     "海外或田野": {
+      "v": "選修",
+      "basis": "鼓勵出國、不必修"
+     },
+     "總結專題或論文": {
+      "v": "原文沒寫",
+      "basis": "GLOBAL 300內容沒寫"
+     },
+     "職涯課排進課表": {
+      "v": "原文沒寫",
+      "basis": "只列職業和職涯中心"
+     }
+    },
+    "source": "Claude 起草"
+   }
   }
  ],
  "summary": [
   {
    "title": "一、專業方向的幾種分法",
-   "html": "<div class='tbl-wrap'><table><thead><tr><th>分法</th><th>學校數</th><th>學校</th><th>怎麼做</th></tr></thead><tbody><tr><td><strong>議題，要選一個</strong></td><td>8</td><td><a class='prog-link' href='#prog-N05' data-prog='N05'>N05 Madison</a>、<a class='prog-link' href='#prog-N06' data-prog='N06'>N06 Indiana</a>、<a class='prog-link' href='#prog-U06' data-prog='U06'>U06 Warwick</a>、<a class='prog-link' href='#prog-A08' data-prog='A08'>A08 Korea U</a>、<a class='prog-link' href='#prog-A12' data-prog='A12'>A12 NUS</a>、<a class='prog-link' href='#prog-P03' data-prog='P03'>P03 RMIT</a>、<a class='prog-link' href='#prog-P05' data-prog='P05'>P05 Auckland</a>、<a class='prog-link' href='#prog-N14' data-prog='N14'>N14 Laurier</a>（可不選）</td><td>3–6 個議題方向，選一個修 12–27 學分；<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a> 規定至少完成一個、同一門課可以同時算進不同方向；<a class='prog-link' href='#prog-U06' data-prog='U06'>Warwick</a> 是三選二</td></tr><tr><td><strong>議題，每個都要修</strong></td><td>1</td><td><a class='prog-link' href='#prog-N02' data-prog='N02'>N02 UCLA</a></td><td>三個議題支柱各修 2 門，是平均分布的要求，不是專攻</td></tr><tr><td><strong>議題分組，但不要求選</strong></td><td>3</td><td><a class='prog-link' href='#prog-A01' data-prog='A01'>A01 臺師大</a>、<a class='prog-link' href='#prog-A10' data-prog='A10'>A10 CUHK</a>、<a class='prog-link' href='#prog-P02' data-prog='P02'>P02 Monash</a></td><td>選修分成幾組主題，學生自己混選、自己組成專長</td></tr><tr><td><strong>議題＋地區一起</strong></td><td>7</td><td><a class='prog-link' href='#prog-N01' data-prog='N01'>N01 UCSB</a>、<a class='prog-link' href='#prog-N03' data-prog='N03'>N03 Berkeley</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>N04 UNC</a>、<a class='prog-link' href='#prog-N09' data-prog='N09'>N09 Minnesota</a>、<a class='prog-link' href='#prog-N13' data-prog='N13'>N13 Carleton</a>、<a class='prog-link' href='#prog-A05' data-prog='A05'>A05 Sophia</a>、<a class='prog-link' href='#prog-A11' data-prog='A11'>A11 CityU</a></td><td>最常見的是「議題選一個＋地區選一個」（<a class='prog-link' href='#prog-N03' data-prog='N03'>Berkeley</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>UNC</a>），語言要對應地區；<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a> 是議題或地區二選一；<a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a> 規定主修、副修必須一個議題、一個地區</td></tr><tr><td><strong>只按地區</strong></td><td>1</td><td><a class='prog-link' href='#prog-E01' data-prog='E01'>E01 Leiden</a></td><td>8 區選 1，每區修文化、歷史、經濟、政治＋該區語言</td></tr><tr><td><strong>學科＋地區</strong></td><td>2</td><td><a class='prog-link' href='#prog-E03' data-prog='E03'>E03 Sciences Po</a>、<a class='prog-link' href='#prog-P01' data-prog='P01'>P01 Sydney</a></td><td>選學科 major（經濟、政治、法律、歷史、社會學等）；<a class='prog-link' href='#prog-P01' data-prog='P01'>Sydney</a> 是共同主修再加一個學科、地區或語言的第二主修</td></tr><tr><td><strong>議題叢集×地區，不設主修</strong></td><td>1</td><td><a class='prog-link' href='#prog-A04' data-prog='A04'>A04 Waseda</a></td><td>7 個議題叢集×地區研究，自己組；另有選修的 Concentration 證書（至少 24 學分）</td></tr><tr><td><strong>議題、地區、實務混合分群</strong></td><td>1</td><td><a class='prog-link' href='#prog-A03' data-prog='A03'>A03 淡江</a></td><td>A～F 六群＋AI 應用課程，不要求選群</td></tr><tr><td><strong>不分方向</strong></td><td>6</td><td><a class='prog-link' href='#prog-N08' data-prog='N08'>N08 Yale</a>、<a class='prog-link' href='#prog-U01' data-prog='U01'>U01 Essex</a>、<a class='prog-link' href='#prog-U03' data-prog='U03'>U03 Sussex</a>、<a class='prog-link' href='#prog-E02' data-prog='E02'>E02 Maastricht</a>、<a class='prog-link' href='#prog-A06' data-prog='A06'>A06 Ritsumeikan</a>、<a class='prog-link' href='#prog-A07' data-prog='A07'>A07 Yonsei</a></td><td>用選修自由組合（<a class='prog-link' href='#prog-U01' data-prog='U01'>Essex</a>、<a class='prog-link' href='#prog-U03' data-prog='U03'>Sussex</a>、<a class='prog-link' href='#prog-A06' data-prog='A06'>Ritsumeikan</a>、<a class='prog-link' href='#prog-A07' data-prog='A07'>Yonsei</a>），或全體依序修同樣的主題學期（<a class='prog-link' href='#prog-E02' data-prog='E02'>Maastricht</a>）；<a class='prog-link' href='#prog-N08' data-prog='N08'>Yale</a> 只舉學生常自己聚焦的主題</td></tr></tbody></table></div>\n<h3>議題方向常見的名稱</h3>\n<p>各校的議題方向，大致都落在這幾類（一個學校通常有 3–6 類）：</p>\n<div class='tbl-wrap'><table><thead><tr><th>類別</th><th>出現在</th></tr></thead><tbody><tr><td>發展、永續、環境、健康</td><td><a class='prog-link' href='#prog-N01' data-prog='N01'>UCSB</a>、<a class='prog-link' href='#prog-N03' data-prog='N03'>Berkeley</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>UNC</a>、<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>、<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a>、<a class='prog-link' href='#prog-N13' data-prog='N13'>Carleton</a>、<a class='prog-link' href='#prog-N14' data-prog='N14'>Laurier</a>、<a class='prog-link' href='#prog-U06' data-prog='U06'>Warwick</a>（整個學程）、<a class='prog-link' href='#prog-A01' data-prog='A01'>臺師大</a>、<a class='prog-link' href='#prog-A10' data-prog='A10'>CUHK</a>、<a class='prog-link' href='#prog-A11' data-prog='A11'>CityU</a>、<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a>、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>、<a class='prog-link' href='#prog-P02' data-prog='P02'>Monash</a>、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a>、<a class='prog-link' href='#prog-P05' data-prog='P05'>Auckland</a></td></tr><tr><td>政治、治理、安全、和平與衝突</td><td><a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a>、<a class='prog-link' href='#prog-N03' data-prog='N03'>Berkeley</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>UNC</a>、<a class='prog-link' href='#prog-N05' data-prog='N05'>Madison</a>、<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>、<a class='prog-link' href='#prog-N13' data-prog='N13'>Carleton</a>、<a class='prog-link' href='#prog-N14' data-prog='N14'>Laurier</a>、<a class='prog-link' href='#prog-A01' data-prog='A01'>臺師大</a>、<a class='prog-link' href='#prog-A03' data-prog='A03'>淡江</a>、<a class='prog-link' href='#prog-A10' data-prog='A10'>CUHK</a>、<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a>、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a>、<a class='prog-link' href='#prog-P05' data-prog='P05'>Auckland</a></td></tr><tr><td>人權、正義、法律</td><td><a class='prog-link' href='#prog-N01' data-prog='N01'>UCSB</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>UNC</a>、<a class='prog-link' href='#prog-N05' data-prog='N05'>Madison</a>、<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>、<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a>、<a class='prog-link' href='#prog-N13' data-prog='N13'>Carleton</a>、<a class='prog-link' href='#prog-A03' data-prog='A03'>淡江</a>、<a class='prog-link' href='#prog-P02' data-prog='P02'>Monash</a>、<a class='prog-link' href='#prog-P05' data-prog='P05'>Auckland</a></td></tr><tr><td>文化、社會、認同、跨文化溝通</td><td><a class='prog-link' href='#prog-N01' data-prog='N01'>UCSB</a>、<a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a>、<a class='prog-link' href='#prog-N03' data-prog='N03'>Berkeley</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>UNC</a>、<a class='prog-link' href='#prog-N05' data-prog='N05'>Madison</a>、<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>、<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a>、<a class='prog-link' href='#prog-N14' data-prog='N14'>Laurier</a>、<a class='prog-link' href='#prog-A01' data-prog='A01'>臺師大</a>、<a class='prog-link' href='#prog-A10' data-prog='A10'>CUHK</a>、<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a>、<a class='prog-link' href='#prog-P02' data-prog='P02'>Monash</a>、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a></td></tr><tr><td>經濟、政治經濟、商業</td><td><a class='prog-link' href='#prog-N01' data-prog='N01'>UCSB</a>、<a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>UNC</a>、<a class='prog-link' href='#prog-N05' data-prog='N05'>Madison</a>、<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a>、<a class='prog-link' href='#prog-A01' data-prog='A01'>臺師大</a>、<a class='prog-link' href='#prog-A03' data-prog='A03'>淡江</a>、<a class='prog-link' href='#prog-A10' data-prog='A10'>CUHK</a>、<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a>、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>、<a class='prog-link' href='#prog-P05' data-prog='P05'>Auckland</a></td></tr></tbody></table></div>\n<h3>資料、量化、AI 相關的安排</h3>\n<p>30 個學程裡，<strong>沒有一個把「資料分析」設成和議題並列的正式方向</strong>。比較接近的有：</p>\n<ul><li><a class='prog-link' href='#prog-A10' data-prog='A10'>A10 CUHK</a>：五個選修群組之一是「全球研究的量化方法」。</li><li><a class='prog-link' href='#prog-A03' data-prog='A03'>A03 淡江</a>：系選修除了 A～F 群，另列「AI 應用課程」，還有統計軟體、資料視覺化等選修。</li><li><a class='prog-link' href='#prog-A08' data-prog='A08'>A08 Korea U</a>：「國際研究資料科學」是微學位（修滿 12 學分發證書），不是 concentration。</li><li><a class='prog-link' href='#prog-A07' data-prog='A07'>A07 Yonsei</a>：可以另外加修 AI Concentration major。</li><li><a class='prog-link' href='#prog-A04' data-prog='A04'>A04 Waseda</a>：統計和資料科學入門列為全體必修（2025 年起）。</li><li><a class='prog-link' href='#prog-N08' data-prog='N08'>N08 Yale</a>：量化分析兩門必修。</li><li><a class='prog-link' href='#prog-E02' data-prog='E02'>E02 Maastricht</a>：每個主題學期都有方法實作，質化、量化都有。</li></ul>\n<p><strong>研究方法必修</strong>的有 18 個：<a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a>、<a class='prog-link' href='#prog-N03' data-prog='N03'>Berkeley</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>UNC</a>、<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>、<a class='prog-link' href='#prog-N08' data-prog='N08'>Yale</a>、<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a>、<a class='prog-link' href='#prog-N14' data-prog='N14'>Laurier</a>、<a class='prog-link' href='#prog-U01' data-prog='U01'>Essex</a>（研究入門）、<a class='prog-link' href='#prog-E01' data-prog='E01'>Leiden</a>、<a class='prog-link' href='#prog-E02' data-prog='E02'>Maastricht</a>、<a class='prog-link' href='#prog-E03' data-prog='E03'>Sciences Po</a>、<a class='prog-link' href='#prog-A01' data-prog='A01'>臺師大</a>、<a class='prog-link' href='#prog-A03' data-prog='A03'>淡江</a>、<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a>、<a class='prog-link' href='#prog-A10' data-prog='A10'>CUHK</a>、<a class='prog-link' href='#prog-A11' data-prog='A11'>CityU</a>、<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a>、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a>。 沒有必修方法課，或原文沒寫的有 12 個：<a class='prog-link' href='#prog-N01' data-prog='N01'>UCSB</a>、<a class='prog-link' href='#prog-N05' data-prog='N05'>Madison</a>、<a class='prog-link' href='#prog-N13' data-prog='N13'>Carleton</a>（各 specialization 自己規定）、<a class='prog-link' href='#prog-U03' data-prog='U03'>Sussex</a>、<a class='prog-link' href='#prog-U06' data-prog='U06'>Warwick</a>、<a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a>、<a class='prog-link' href='#prog-A06' data-prog='A06'>Ritsumeikan</a>、<a class='prog-link' href='#prog-A07' data-prog='A07'>Yonsei</a>（共同核心裡二選一）、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>、<a class='prog-link' href='#prog-P01' data-prog='P01'>Sydney</a>、<a class='prog-link' href='#prog-P02' data-prog='P02'>Monash</a>、<a class='prog-link' href='#prog-P05' data-prog='P05'>Auckland</a>。</p>\n<h3>方向什麼時候選、選了算什麼</h3>\n<ul><li><strong>入學就選</strong>：<a class='prog-link' href='#prog-N13' data-prog='N13'>Carleton</a>、<a class='prog-link' href='#prog-P05' data-prog='P05'>Auckland</a>、<a class='prog-link' href='#prog-E01' data-prog='E01'>Leiden</a>（第一年）、<a class='prog-link' href='#prog-E03' data-prog='E03'>Sciences Po</a>（地區由入學校區決定）。</li><li><strong>大二、大三選</strong>：<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a>（第五學期前）、<a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a>（二年級秋季）、<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>（多數大二）、<a class='prog-link' href='#prog-N14' data-prog='N14'>Laurier</a>（大二起申請）。</li><li><strong>方向會寫在畢業證書或成績單上</strong>：<a class='prog-link' href='#prog-A11' data-prog='A11'>CityU</a>（stream 標在畢業資格上）、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>（申請 concentration 證書）、<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a>（Concentration 證書）、<a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a>（依主修授不同學位名稱）。</li></ul>"
+   "html": "<div class='tbl-wrap'><table><thead><tr><th>分法</th><th>學校數</th><th>學校</th><th>怎麼做</th></tr></thead><tbody><tr><td><strong>議題，要選一個</strong></td><td>7</td><td><a class='prog-link' href='#prog-N05' data-prog='N05'>N05 Madison</a>、<a class='prog-link' href='#prog-N06' data-prog='N06'>N06 Indiana</a>、<a class='prog-link' href='#prog-U06' data-prog='U06'>U06 Warwick</a>、<a class='prog-link' href='#prog-A08' data-prog='A08'>A08 Korea U</a>、<a class='prog-link' href='#prog-A12' data-prog='A12'>A12 NUS</a>、<a class='prog-link' href='#prog-P03' data-prog='P03'>P03 RMIT</a>、<a class='prog-link' href='#prog-N14' data-prog='N14'>N14 Laurier</a>（可不選）</td><td>3–6 個議題方向，選一個修 12–27 學分；<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a> 規定至少完成一個、同一門課可以同時算進不同方向；<a class='prog-link' href='#prog-U06' data-prog='U06'>Warwick</a> 是三選二</td></tr><tr><td><strong>議題，每個都要修</strong></td><td>1</td><td><a class='prog-link' href='#prog-N02' data-prog='N02'>N02 UCLA</a></td><td>三個議題支柱各修 2 門，是平均分布的要求，不是專攻</td></tr><tr><td><strong>議題分組，但不要求選</strong></td><td>3</td><td><a class='prog-link' href='#prog-A01' data-prog='A01'>A01 臺師大</a>、<a class='prog-link' href='#prog-A10' data-prog='A10'>A10 CUHK</a>、<a class='prog-link' href='#prog-P02' data-prog='P02'>P02 Monash</a></td><td>選修分成幾組主題，學生自己混選、自己組成專長</td></tr><tr><td><strong>議題＋地區一起</strong></td><td>8</td><td><a class='prog-link' href='#prog-N01' data-prog='N01'>N01 UCSB</a>、<a class='prog-link' href='#prog-N03' data-prog='N03'>N03 Berkeley</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>N04 UNC</a>、<a class='prog-link' href='#prog-N09' data-prog='N09'>N09 Minnesota</a>、<a class='prog-link' href='#prog-N13' data-prog='N13'>N13 Carleton</a>、<a class='prog-link' href='#prog-A05' data-prog='A05'>A05 Sophia</a>、<a class='prog-link' href='#prog-A11' data-prog='A11'>A11 CityU</a>、<a class='prog-link' href='#prog-P05' data-prog='P05'>P05 Auckland</a></td><td>最常見的是「議題選一個＋地區選一個」（<a class='prog-link' href='#prog-N03' data-prog='N03'>Berkeley</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>UNC</a>），語言要對應地區；<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a> 是議題或地區二選一；<a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a> 規定主修、副修必須一個議題、一個地區；<a class='prog-link' href='#prog-P05' data-prog='P05'>Auckland</a> 是議題 major＋必修地區研究 3 門</td></tr><tr><td><strong>只按地區</strong></td><td>1</td><td><a class='prog-link' href='#prog-E01' data-prog='E01'>E01 Leiden</a></td><td>8 區選 1，每區修文化、歷史、經濟、政治＋該區語言</td></tr><tr><td><strong>學科＋地區</strong></td><td>2</td><td><a class='prog-link' href='#prog-E03' data-prog='E03'>E03 Sciences Po</a>、<a class='prog-link' href='#prog-P01' data-prog='P01'>P01 Sydney</a></td><td>選學科 major（經濟、政治、法律、歷史、社會學等）；<a class='prog-link' href='#prog-P01' data-prog='P01'>Sydney</a> 是共同主修再加一個學科、地區或語言的第二主修</td></tr><tr><td><strong>議題叢集×地區，不設主修</strong></td><td>1</td><td><a class='prog-link' href='#prog-A04' data-prog='A04'>A04 Waseda</a></td><td>7 個議題叢集×地區研究，自己組；另有選修的 Concentration 證書（至少 24 學分）</td></tr><tr><td><strong>議題、地區、實務混合分群</strong></td><td>1</td><td><a class='prog-link' href='#prog-A03' data-prog='A03'>A03 淡江</a></td><td>A～F 六群＋AI 應用課程，不要求選群</td></tr><tr><td><strong>不分方向</strong></td><td>6</td><td><a class='prog-link' href='#prog-N08' data-prog='N08'>N08 Yale</a>、<a class='prog-link' href='#prog-U01' data-prog='U01'>U01 Essex</a>、<a class='prog-link' href='#prog-U03' data-prog='U03'>U03 Sussex</a>、<a class='prog-link' href='#prog-E02' data-prog='E02'>E02 Maastricht</a>、<a class='prog-link' href='#prog-A06' data-prog='A06'>A06 Ritsumeikan</a>、<a class='prog-link' href='#prog-A07' data-prog='A07'>A07 Yonsei</a></td><td>用選修自由組合（<a class='prog-link' href='#prog-U01' data-prog='U01'>Essex</a>、<a class='prog-link' href='#prog-U03' data-prog='U03'>Sussex</a>、<a class='prog-link' href='#prog-A06' data-prog='A06'>Ritsumeikan</a>、<a class='prog-link' href='#prog-A07' data-prog='A07'>Yonsei</a>），或全體依序修同樣的主題學期（<a class='prog-link' href='#prog-E02' data-prog='E02'>Maastricht</a>）；<a class='prog-link' href='#prog-N08' data-prog='N08'>Yale</a> 只舉學生常自己聚焦的主題</td></tr></tbody></table></div>\n<h3>議題方向常見的名稱</h3>\n<p>各校的議題方向，大致都落在這幾類（一個學校通常有 3–6 類）：</p>\n<div class='tbl-wrap'><table><thead><tr><th>類別</th><th>出現在</th></tr></thead><tbody><tr><td>發展、永續、環境、健康</td><td><a class='prog-link' href='#prog-N01' data-prog='N01'>UCSB</a>、<a class='prog-link' href='#prog-N03' data-prog='N03'>Berkeley</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>UNC</a>、<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>、<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a>、<a class='prog-link' href='#prog-N13' data-prog='N13'>Carleton</a>、<a class='prog-link' href='#prog-N14' data-prog='N14'>Laurier</a>、<a class='prog-link' href='#prog-U06' data-prog='U06'>Warwick</a>（整個學程）、<a class='prog-link' href='#prog-A01' data-prog='A01'>臺師大</a>、<a class='prog-link' href='#prog-A10' data-prog='A10'>CUHK</a>、<a class='prog-link' href='#prog-A11' data-prog='A11'>CityU</a>、<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a>、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>、<a class='prog-link' href='#prog-P02' data-prog='P02'>Monash</a>、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a>、<a class='prog-link' href='#prog-P05' data-prog='P05'>Auckland</a></td></tr><tr><td>政治、治理、安全、和平與衝突</td><td><a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a>、<a class='prog-link' href='#prog-N03' data-prog='N03'>Berkeley</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>UNC</a>、<a class='prog-link' href='#prog-N05' data-prog='N05'>Madison</a>、<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>、<a class='prog-link' href='#prog-N13' data-prog='N13'>Carleton</a>、<a class='prog-link' href='#prog-N14' data-prog='N14'>Laurier</a>、<a class='prog-link' href='#prog-A01' data-prog='A01'>臺師大</a>、<a class='prog-link' href='#prog-A03' data-prog='A03'>淡江</a>、<a class='prog-link' href='#prog-A10' data-prog='A10'>CUHK</a>、<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a>、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a>、<a class='prog-link' href='#prog-P05' data-prog='P05'>Auckland</a></td></tr><tr><td>人權、正義、法律</td><td><a class='prog-link' href='#prog-N01' data-prog='N01'>UCSB</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>UNC</a>、<a class='prog-link' href='#prog-N05' data-prog='N05'>Madison</a>、<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>、<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a>、<a class='prog-link' href='#prog-N13' data-prog='N13'>Carleton</a>、<a class='prog-link' href='#prog-A03' data-prog='A03'>淡江</a>、<a class='prog-link' href='#prog-P02' data-prog='P02'>Monash</a>、<a class='prog-link' href='#prog-P05' data-prog='P05'>Auckland</a></td></tr><tr><td>文化、社會、認同、跨文化溝通</td><td><a class='prog-link' href='#prog-N01' data-prog='N01'>UCSB</a>、<a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a>、<a class='prog-link' href='#prog-N03' data-prog='N03'>Berkeley</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>UNC</a>、<a class='prog-link' href='#prog-N05' data-prog='N05'>Madison</a>、<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>、<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a>、<a class='prog-link' href='#prog-N14' data-prog='N14'>Laurier</a>、<a class='prog-link' href='#prog-A01' data-prog='A01'>臺師大</a>、<a class='prog-link' href='#prog-A10' data-prog='A10'>CUHK</a>、<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a>、<a class='prog-link' href='#prog-P02' data-prog='P02'>Monash</a>、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a></td></tr><tr><td>經濟、政治經濟、商業</td><td><a class='prog-link' href='#prog-N01' data-prog='N01'>UCSB</a>、<a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>UNC</a>、<a class='prog-link' href='#prog-N05' data-prog='N05'>Madison</a>、<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a>、<a class='prog-link' href='#prog-A01' data-prog='A01'>臺師大</a>、<a class='prog-link' href='#prog-A03' data-prog='A03'>淡江</a>、<a class='prog-link' href='#prog-A10' data-prog='A10'>CUHK</a>、<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a>、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>、<a class='prog-link' href='#prog-P05' data-prog='P05'>Auckland</a></td></tr></tbody></table></div>\n<h3>資料、量化、AI 相關的安排</h3>\n<p>30 個學程裡，<strong>沒有一個把「資料分析」設成和議題並列的正式方向</strong>。比較接近的有：</p>\n<ul><li><a class='prog-link' href='#prog-A10' data-prog='A10'>A10 CUHK</a>：五個選修群組之一是「全球研究的量化方法」。</li><li><a class='prog-link' href='#prog-A03' data-prog='A03'>A03 淡江</a>：系選修除了 A～F 群，另列「AI 應用課程」，還有統計軟體、資料視覺化等選修。</li><li><a class='prog-link' href='#prog-A08' data-prog='A08'>A08 Korea U</a>：「國際研究資料科學」是微學位（修滿 12 學分發證書），不是 concentration。</li><li><a class='prog-link' href='#prog-A07' data-prog='A07'>A07 Yonsei</a>：可以另外加修 AI Concentration major。</li><li><a class='prog-link' href='#prog-A04' data-prog='A04'>A04 Waseda</a>：統計和資料科學入門列為全體必修（2025 年起）。</li><li><a class='prog-link' href='#prog-N08' data-prog='N08'>N08 Yale</a>：量化分析兩門必修。</li><li><a class='prog-link' href='#prog-E02' data-prog='E02'>E02 Maastricht</a>：每個主題學期都有方法實作，質化、量化都有。</li></ul>\n<p><strong>研究方法必修</strong>的有 17 個：<a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a>、<a class='prog-link' href='#prog-N03' data-prog='N03'>Berkeley</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>UNC</a>、<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>、<a class='prog-link' href='#prog-N08' data-prog='N08'>Yale</a>、<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a>、<a class='prog-link' href='#prog-N14' data-prog='N14'>Laurier</a>、<a class='prog-link' href='#prog-U01' data-prog='U01'>Essex</a>（研究入門）、<a class='prog-link' href='#prog-E01' data-prog='E01'>Leiden</a>、<a class='prog-link' href='#prog-E02' data-prog='E02'>Maastricht</a>、<a class='prog-link' href='#prog-E03' data-prog='E03'>Sciences Po</a>、<a class='prog-link' href='#prog-A03' data-prog='A03'>淡江</a>、<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a>、<a class='prog-link' href='#prog-A10' data-prog='A10'>CUHK</a>、<a class='prog-link' href='#prog-A11' data-prog='A11'>CityU</a>、<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a>、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a>。 沒有必修方法課，或原文沒寫的有 13 個：<a class='prog-link' href='#prog-A01' data-prog='A01'>臺師大</a>（必修的「社會科學研究導論」英文名是 Introduction to Social Science Studies，方法課「全球研究方法」是選修）、<a class='prog-link' href='#prog-N01' data-prog='N01'>UCSB</a>、<a class='prog-link' href='#prog-N05' data-prog='N05'>Madison</a>、<a class='prog-link' href='#prog-N13' data-prog='N13'>Carleton</a>（各 specialization 自己規定）、<a class='prog-link' href='#prog-U03' data-prog='U03'>Sussex</a>、<a class='prog-link' href='#prog-U06' data-prog='U06'>Warwick</a>、<a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a>、<a class='prog-link' href='#prog-A06' data-prog='A06'>Ritsumeikan</a>、<a class='prog-link' href='#prog-A07' data-prog='A07'>Yonsei</a>（共同核心裡二選一）、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>、<a class='prog-link' href='#prog-P01' data-prog='P01'>Sydney</a>、<a class='prog-link' href='#prog-P02' data-prog='P02'>Monash</a>、<a class='prog-link' href='#prog-P05' data-prog='P05'>Auckland</a>。</p>\n<h3>方向什麼時候選、選了算什麼</h3>\n<ul><li><strong>入學就選</strong>：<a class='prog-link' href='#prog-N13' data-prog='N13'>Carleton</a>、<a class='prog-link' href='#prog-P05' data-prog='P05'>Auckland</a>、<a class='prog-link' href='#prog-E01' data-prog='E01'>Leiden</a>（第一年）、<a class='prog-link' href='#prog-E03' data-prog='E03'>Sciences Po</a>（地區由入學校區決定）。</li><li><strong>大二、大三選</strong>：<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a>（第五學期前）、<a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a>（二年級秋季）、<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>（多數大二）、<a class='prog-link' href='#prog-N14' data-prog='N14'>Laurier</a>（大二起申請）。</li><li><strong>方向會寫在畢業證書或成績單上</strong>：<a class='prog-link' href='#prog-A11' data-prog='A11'>CityU</a>（stream 標在畢業資格上）、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>（申請 concentration 證書）、<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a>（Concentration 證書）、<a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a>（依主修授不同學位名稱）。</li></ul>"
   },
   {
    "title": "二、職涯連結常見的做法",
-   "html": "<div class='tbl-wrap'><table><thead><tr><th>做法</th><th>必修的學校</th><th>選修或鼓勵的學校</th></tr></thead><tbody><tr><td><strong>實習</strong></td><td><a class='prog-link' href='#prog-A10' data-prog='A10'>CUHK</a>（3 units）、<a class='prog-link' href='#prog-A11' data-prog='A11'>CityU</a>（核心課）、<a class='prog-link' href='#prog-E03' data-prog='E03'>Sciences Po</a>（140 小時公民實習）、<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a>（實習或海外二選一）</td><td>多數學校有實習學分課（<a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a>、<a class='prog-link' href='#prog-N03' data-prog='N03'>Berkeley</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>UNC</a>、<a class='prog-link' href='#prog-N13' data-prog='N13'>Carleton</a>、<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a>、<a class='prog-link' href='#prog-A06' data-prog='A06'>Ritsumeikan</a>、<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a>、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a>、<a class='prog-link' href='#prog-P02' data-prog='P02'>Monash</a>、<a class='prog-link' href='#prog-A03' data-prog='A03'>淡江</a>等），也有加一年的 placement 或 co-op（<a class='prog-link' href='#prog-U01' data-prog='U01'>Essex</a>、<a class='prog-link' href='#prog-U03' data-prog='U03'>Sussex</a>、<a class='prog-link' href='#prog-U06' data-prog='U06'>Warwick</a>、<a class='prog-link' href='#prog-N13' data-prog='N13'>Carleton</a>、<a class='prog-link' href='#prog-N14' data-prog='N14'>Laurier</a>）</td></tr><tr><td><strong>海外經驗</strong></td><td><a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a>（暑期海外課 2 門）、<a class='prog-link' href='#prog-N13' data-prog='N13'>Carleton</a> Honours（五種方式擇一）、<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a>（或實習）、<a class='prog-link' href='#prog-E03' data-prog='E03'>Sciences Po</a>（第三年整年）、<a class='prog-link' href='#prog-A03' data-prog='A03'>淡江</a>（大三整年）、<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a>（母語日語者）、<a class='prog-link' href='#prog-A06' data-prog='A06'>Ritsumeikan</a> 雙學位（ANU 一年）、<a class='prog-link' href='#prog-A10' data-prog='A10'>CUHK</a>（一學期）、<a class='prog-link' href='#prog-A11' data-prog='A11'>CityU</a>、<a class='prog-link' href='#prog-P02' data-prog='P02'>Monash</a>（可線上）</td><td>其他多數學校鼓勵出國；<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a> 的簡介說必須有海外經驗，但修業規定清單裡沒有</td></tr><tr><td><strong>替真實對象做的專案</strong></td><td><a class='prog-link' href='#prog-N08' data-prog='N08'>Yale</a> capstone（小組替外部客戶做政策專案）、<a class='prog-link' href='#prog-E01' data-prog='E01'>Leiden</a> PRINS（12 週顧問專案）、<a class='prog-link' href='#prog-E02' data-prog='E02'>Maastricht</a> 第六學期（外部 challenge owner）、<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a> Task Force（政策研究報告）、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a> Global Challenges（業界、社區夥伴）、<a class='prog-link' href='#prog-U06' data-prog='U06'>Warwick</a> 一年級社區專案、<a class='prog-link' href='#prog-U01' data-prog='U01'>Essex</a> capstone（真實全球挑戰）</td><td><a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>（Diplomacy Lab、替客戶做顧問專案）、<a class='prog-link' href='#prog-P01' data-prog='P01'>Sydney</a>（業界與社區專題）、<a class='prog-link' href='#prog-U03' data-prog='U03'>Sussex</a>（學生顧問專案）</td></tr><tr><td><strong>總結專題或論文</strong></td><td>約 18 個（<a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a>、<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a>、<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>、<a class='prog-link' href='#prog-N08' data-prog='N08'>Yale</a>、<a class='prog-link' href='#prog-N13' data-prog='N13'>Carleton</a> Honours、<a class='prog-link' href='#prog-U01' data-prog='U01'>Essex</a>、<a class='prog-link' href='#prog-U06' data-prog='U06'>Warwick</a>、<a class='prog-link' href='#prog-E01' data-prog='E01'>Leiden</a>、<a class='prog-link' href='#prog-E02' data-prog='E02'>Maastricht</a>、<a class='prog-link' href='#prog-E03' data-prog='E03'>Sciences Po</a>、<a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a>、<a class='prog-link' href='#prog-A06' data-prog='A06'>Ritsumeikan</a> 研討課、<a class='prog-link' href='#prog-A10' data-prog='A10'>CUHK</a>、<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a> Honours、<a class='prog-link' href='#prog-P01' data-prog='P01'>Sydney</a>、<a class='prog-link' href='#prog-P02' data-prog='P02'>Monash</a>、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a>；<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a> 名義選修、實際上都修）</td><td><a class='prog-link' href='#prog-N01' data-prog='N01'>UCSB</a>、<a class='prog-link' href='#prog-N03' data-prog='N03'>Berkeley</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>UNC</a>、<a class='prog-link' href='#prog-N05' data-prog='N05'>Madison</a>、<a class='prog-link' href='#prog-N14' data-prog='N14'>Laurier</a>、<a class='prog-link' href='#prog-U03' data-prog='U03'>Sussex</a>、<a class='prog-link' href='#prog-A07' data-prog='A07'>Yonsei</a> 只有選修的論文或 Honours</td></tr><tr><td><strong>職涯課排進課表</strong></td><td><a class='prog-link' href='#prog-U01' data-prog='U01'>Essex</a>（大一 Beyond the BA）、<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>（全院職涯準備課 2 門）、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a>（二年級 Global Careers）</td><td><a class='prog-link' href='#prog-U01' data-prog='U01'>Essex</a> 大二、大三職涯課；<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>「成為國際發展專業者」；<a class='prog-link' href='#prog-A06' data-prog='A06'>Ritsumeikan</a> Career Design 1、2；<a class='prog-link' href='#prog-A03' data-prog='A03'>淡江</a>國際就業市場、駐外人員國考準備</td></tr><tr><td><strong>依職涯排好的修課路徑</strong></td><td>—</td><td><a class='prog-link' href='#prog-N01' data-prog='N01'>UCSB</a>（3 條路徑，各附技能、出路、課單）、<a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a>（4 個依職涯的修課模型）、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>（三個方向的建議修課圖）、<a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a>（8 項職涯能力自我檢核，依領域列資源）</td></tr><tr><td><strong>系上專屬的職涯人員</strong></td><td>—</td><td><a class='prog-link' href='#prog-N05' data-prog='N05'>Madison</a>（主修專職職涯顧問）、<a class='prog-link' href='#prog-U06' data-prog='U06'>Warwick</a>（專任就業與實習經理）、<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a>、<a class='prog-link' href='#prog-A07' data-prog='A07'>Yonsei</a>、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>（學院職涯中心）；<a class='prog-link' href='#prog-E02' data-prog='E02'>Maastricht</a>、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a> 每人配導師</td></tr><tr><td><strong>證書、微學位、加修</strong></td><td><a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>（一定要另修輔系、證書或第二主修）</td><td><a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a> 微學位 5 種、<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a> Concentration 證書、<a class='prog-link' href='#prog-E03' data-prog='E03'>Sciences Po</a> 主題認證、<a class='prog-link' href='#prog-U06' data-prog='U06'>Warwick</a> 專業學會認證和課外證書、<a class='prog-link' href='#prog-N05' data-prog='N05'>Madison</a> 證書學程、<a class='prog-link' href='#prog-A01' data-prog='A01'>臺師大</a>專業學分學程</td></tr><tr><td><strong>公布畢業生去向數據</strong></td><td>—</td><td><a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>（93.5% 六個月內有去向）、<a class='prog-link' href='#prog-E01' data-prog='E01'>Leiden</a>（84% 六個月內就業）、<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a>、<a class='prog-link' href='#prog-A06' data-prog='A06'>Ritsumeikan</a>、<a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a></td></tr></tbody></table></div>"
+   "html": "<div class='tbl-wrap'><table><thead><tr><th>做法</th><th>必修的學校</th><th>選修或鼓勵的學校</th></tr></thead><tbody><tr><td><strong>實習</strong></td><td><a class='prog-link' href='#prog-A10' data-prog='A10'>CUHK</a>（3 units）、<a class='prog-link' href='#prog-A11' data-prog='A11'>CityU</a>（核心課）、<a class='prog-link' href='#prog-E03' data-prog='E03'>Sciences Po</a>（140 小時公民實習）、<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a>（實習或海外二選一）</td><td>多數學校有實習學分課（<a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a>、<a class='prog-link' href='#prog-N03' data-prog='N03'>Berkeley</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>UNC</a>、<a class='prog-link' href='#prog-N13' data-prog='N13'>Carleton</a>、<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a>、<a class='prog-link' href='#prog-A06' data-prog='A06'>Ritsumeikan</a>、<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a>、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a>、<a class='prog-link' href='#prog-P02' data-prog='P02'>Monash</a>、<a class='prog-link' href='#prog-A03' data-prog='A03'>淡江</a>等），也有加一年的 placement 或 co-op（<a class='prog-link' href='#prog-U01' data-prog='U01'>Essex</a>、<a class='prog-link' href='#prog-U03' data-prog='U03'>Sussex</a>、<a class='prog-link' href='#prog-U06' data-prog='U06'>Warwick</a>、<a class='prog-link' href='#prog-N13' data-prog='N13'>Carleton</a>、<a class='prog-link' href='#prog-N14' data-prog='N14'>Laurier</a>）</td></tr><tr><td><strong>海外經驗</strong></td><td><a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a>（暑期海外課 2 門）、<a class='prog-link' href='#prog-N13' data-prog='N13'>Carleton</a> Honours（五種方式擇一）、<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a>（或實習）、<a class='prog-link' href='#prog-E03' data-prog='E03'>Sciences Po</a>（第三年整年）、<a class='prog-link' href='#prog-A03' data-prog='A03'>淡江</a>（大三整年）、<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a>（母語日語者）、<a class='prog-link' href='#prog-A06' data-prog='A06'>Ritsumeikan</a> 雙學位（ANU 一年）、<a class='prog-link' href='#prog-A10' data-prog='A10'>CUHK</a>（一學期）、<a class='prog-link' href='#prog-A11' data-prog='A11'>CityU</a>、<a class='prog-link' href='#prog-P02' data-prog='P02'>Monash</a>（可線上）</td><td>其他多數學校鼓勵出國；<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a> 的簡介說必須有海外經驗，但修業規定清單裡沒有</td></tr><tr><td><strong>替真實對象做的專案</strong></td><td><a class='prog-link' href='#prog-N08' data-prog='N08'>Yale</a> capstone（小組替外部客戶做政策專案）、<a class='prog-link' href='#prog-E01' data-prog='E01'>Leiden</a> PRINS（12 週顧問專案）、<a class='prog-link' href='#prog-E02' data-prog='E02'>Maastricht</a> 第六學期（外部 challenge owner）、<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a> Task Force（政策研究報告）、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a> Global Challenges（業界、社區夥伴）、<a class='prog-link' href='#prog-U06' data-prog='U06'>Warwick</a> 一年級社區專案、<a class='prog-link' href='#prog-U01' data-prog='U01'>Essex</a> capstone（真實全球挑戰）</td><td><a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>（Diplomacy Lab、替客戶做顧問專案）、<a class='prog-link' href='#prog-P01' data-prog='P01'>Sydney</a>（業界與社區專題）、<a class='prog-link' href='#prog-U03' data-prog='U03'>Sussex</a>（學生顧問專案）</td></tr><tr><td><strong>總結專題或論文</strong></td><td>約 17 個（<a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a>、<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a>、<a class='prog-link' href='#prog-N08' data-prog='N08'>Yale</a>、<a class='prog-link' href='#prog-N13' data-prog='N13'>Carleton</a> Honours、<a class='prog-link' href='#prog-U01' data-prog='U01'>Essex</a>、<a class='prog-link' href='#prog-U06' data-prog='U06'>Warwick</a>、<a class='prog-link' href='#prog-E01' data-prog='E01'>Leiden</a>、<a class='prog-link' href='#prog-E02' data-prog='E02'>Maastricht</a>、<a class='prog-link' href='#prog-E03' data-prog='E03'>Sciences Po</a>、<a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a>、<a class='prog-link' href='#prog-A06' data-prog='A06'>Ritsumeikan</a> 研討課、<a class='prog-link' href='#prog-A10' data-prog='A10'>CUHK</a>、<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a> Honours、<a class='prog-link' href='#prog-P01' data-prog='P01'>Sydney</a>、<a class='prog-link' href='#prog-P02' data-prog='P02'>Monash</a>、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a>；<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a> 名義選修、實際上都修）</td><td><a class='prog-link' href='#prog-N01' data-prog='N01'>UCSB</a>、<a class='prog-link' href='#prog-N03' data-prog='N03'>Berkeley</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>UNC</a>、<a class='prog-link' href='#prog-N05' data-prog='N05'>Madison</a>、<a class='prog-link' href='#prog-N14' data-prog='N14'>Laurier</a>、<a class='prog-link' href='#prog-U03' data-prog='U03'>Sussex</a>、<a class='prog-link' href='#prog-A07' data-prog='A07'>Yonsei</a> 只有選修的論文或 Honours；<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a> 進階寫作三選一，其中一項是寫作課，可以不做專題</td></tr><tr><td><strong>職涯課排進課表</strong></td><td><a class='prog-link' href='#prog-U01' data-prog='U01'>Essex</a>（大一 Beyond the BA）、<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>（全院職涯準備課 2 門）、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a>（二年級 Global Careers）</td><td><a class='prog-link' href='#prog-U01' data-prog='U01'>Essex</a> 大二、大三職涯課；<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>「成為國際發展專業者」；<a class='prog-link' href='#prog-A06' data-prog='A06'>Ritsumeikan</a> Career Design 1、2；<a class='prog-link' href='#prog-A03' data-prog='A03'>淡江</a>國際就業市場、駐外人員國考準備</td></tr><tr><td><strong>依職涯排好的修課路徑</strong></td><td>—</td><td><a class='prog-link' href='#prog-N01' data-prog='N01'>UCSB</a>（3 條路徑，各附技能、出路、課單）、<a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a>（4 個依職涯的修課模型）、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>（三個方向的建議修課圖）、<a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a>（8 項職涯能力自我檢核，依領域列資源）</td></tr><tr><td><strong>系上專屬的職涯人員</strong></td><td>—</td><td><a class='prog-link' href='#prog-N05' data-prog='N05'>Madison</a>（主修專職職涯顧問）、<a class='prog-link' href='#prog-U06' data-prog='U06'>Warwick</a>（專任就業與實習經理）、<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a>、<a class='prog-link' href='#prog-A07' data-prog='A07'>Yonsei</a>、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>（學院職涯中心）；<a class='prog-link' href='#prog-E02' data-prog='E02'>Maastricht</a>、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a> 每人配導師</td></tr><tr><td><strong>證書、微學位、加修</strong></td><td><a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>（一定要另修輔系、證書或第二主修）</td><td><a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a> 微學位 5 種、<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a> Concentration 證書、<a class='prog-link' href='#prog-E03' data-prog='E03'>Sciences Po</a> 主題認證、<a class='prog-link' href='#prog-U06' data-prog='U06'>Warwick</a> 專業學會認證和課外證書、<a class='prog-link' href='#prog-N05' data-prog='N05'>Madison</a> 證書學程、<a class='prog-link' href='#prog-A01' data-prog='A01'>臺師大</a>專業學分學程</td></tr><tr><td><strong>公布畢業生去向數據</strong></td><td>—</td><td><a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>（93.5% 六個月內有去向）、<a class='prog-link' href='#prog-E01' data-prog='E01'>Leiden</a>（84% 六個月內就業）、<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a>、<a class='prog-link' href='#prog-A06' data-prog='A06'>Ritsumeikan</a>、<a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a></td></tr></tbody></table></div>"
   }
  ],
  "showIci": true,
+ "viz": {
+  "columns": [
+   "選方向",
+   "研究方法課",
+   "語言要求",
+   "實習",
+   "海外或田野",
+   "總結專題或論文",
+   "職涯課排進課表"
+  ],
+  "values": {
+   "選方向": [
+    "必選",
+    "分組不要求",
+    "不分"
+   ],
+   "研究方法課": [
+    "必修",
+    "選修",
+    "沒有",
+    "原文沒寫"
+   ],
+   "語言要求": [
+    "有",
+    "沒有",
+    "原文沒寫"
+   ],
+   "實習": [
+    "必修",
+    "選修",
+    "沒有",
+    "原文沒寫"
+   ],
+   "海外或田野": [
+    "必修",
+    "選修",
+    "沒有",
+    "原文沒寫"
+   ],
+   "總結專題或論文": [
+    "必修",
+    "選修",
+    "沒有",
+    "原文沒寫"
+   ],
+   "職涯課排進課表": [
+    "必修",
+    "選修",
+    "沒有",
+    "原文沒寫"
+   ]
+  },
+  "xTicks": {
+   "0": "不分方向",
+   "1": "分組不要求（或每個方向都要修）",
+   "2": "選一個方向",
+   "3": "要選兩種（議題＋地區、學科＋地區）"
+  },
+  "yColumns": [
+   "實習",
+   "海外或田野",
+   "總結專題或論文",
+   "職涯課排進課表"
+  ],
+  "note": "S5 視覺化編碼（Claude 起草，未經使用者確認）。x＝方向結構化程度 0–3；y＝實習、海外或田野、總結專題或論文、職涯課排進課表 4 格中「必修」的數量 0–4（程式算）。",
+  "date": "2026-12-17"
+ },
  "ici": {
   "title": "三、和 ICI 三軌的對照",
-  "html": "<p>ICI 的資料來自 S1 的課程資料表（115 學年學士班科目表、兩個微學程）。ICI 的結構是：</p>\n<ul><li>必修 21 學分（含研究方法）。</li><li>群A 十選六（18 學分）。</li><li>群B 15 學分，從 SS（永續與社會）、GG（全球治理）、DA（資料分析）三軌挑兩軌修。</li><li><strong>同一軌群A 6 學分＋群B 9 學分，就取得該軌專業</strong>；沒有取得任何一軌不能畢業；取得兩軌時，選一軌登在學位證書上。</li><li>另有兩個全英語微學程（AI 創新應用、全球治理下的永續轉型）。</li></ul>\n<h3>ICI 和其他學程有類似做法的地方</h3>\n<div class='tbl-wrap'><table><thead><tr><th>ICI 的做法</th><th>其他學程類似的</th></tr></thead><tbody><tr><td>依議題分方向（SS、GG）</td><td>「議題，要選一個」那 8 校；SS 接近各校的「發展、永續」類，GG 接近「政治、治理」類，這兩類是 30 校裡最常出現的兩類</td></tr><tr><td>一定要取得一軌才能畢業</td><td><a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a>（必選一個主題軌）、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>（2023 起至少完成一個 concentration）、<a class='prog-link' href='#prog-N05' data-prog='N05'>Madison</a>（必選一個 option）</td></tr><tr><td>方向登在學位證書上</td><td><a class='prog-link' href='#prog-A11' data-prog='A11'>CityU</a>（stream 標在畢業資格上）、<a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a>（依主修授不同學位名稱）、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>（concentration 證書）</td></tr><tr><td>標兩軌的課兩軌都算（D-10）</td><td><a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>（同一門課可以同時算進不同 concentration）</td></tr><tr><td>研究方法必修</td><td>18 校有方法必修（見第一節）</td></tr><tr><td>微學程（AI、永續轉型）</td><td><a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a> 微學位、<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a> Concentration 證書、<a class='prog-link' href='#prog-A01' data-prog='A01'>臺師大</a>專業學分學程</td></tr><tr><td>課名有 Capstone 的課（例如移民工研究實作、社會創新設計實作、兩門 AI 實作）</td><td>在 ICI 是學院選修或微學程課；其他學程的 capstone 多數是必修（見第二節）</td></tr></tbody></table></div>\n<h3>有幾個地方 ICI 和其他學程不一樣</h3>\n<ul><li><strong>把方法設成一軌（DA）</strong>：30 校沒有一個把資料分析設成和議題並列的正式方向；比較接近的是 <a class='prog-link' href='#prog-A10' data-prog='A10'>CUHK</a> 的量化方法群組、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a> 的資料科學微學位、<a class='prog-link' href='#prog-A07' data-prog='A07'>Yonsei</a> 的 AI Concentration（見第一節）。</li><li><strong>不分地區</strong>：30 校裡有 11 校的方向包含地區（議題＋地區 7 校、只按地區 1 校、學科＋地區 2 校、<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a> 1 校），常常還要求語言對應地區；ICI 三軌都按議題或方法分。</li><li><strong>群B 是「三軌選兩軌」</strong>：其他學程多數是選一個方向；要求修兩個方向的只有 <a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a>（三個支柱都要修）、<a class='prog-link' href='#prog-U06' data-prog='U06'>Warwick</a>（三選二），以及 <a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a>（議題、地區各一，一主一副）。</li></ul>\n<h3>S1 資料表裡沒看到、這 30 個學程常見的做法</h3>\n<p>S1 的資料表只整理科目表和微學程，不代表 ICI 實際上沒有這些做法。</p>\n<ul><li>必修實習或海外經驗（第二節列的 10 多校）</li><li>必修的總結專題或論文</li><li>職涯課排進課表（<a class='prog-link' href='#prog-U01' data-prog='U01'>Essex</a>、<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a>）</li><li>依職涯排好的修課路徑或修課模型（<a class='prog-link' href='#prog-N01' data-prog='N01'>UCSB</a>、<a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a>、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>）。ICI 網站的「配方卡」和職涯頁做的是類似的事，但它不是學程的正式規定</li><li>替真實對象做的專案（<a class='prog-link' href='#prog-N08' data-prog='N08'>Yale</a>、<a class='prog-link' href='#prog-E01' data-prog='E01'>Leiden</a>、<a class='prog-link' href='#prog-E02' data-prog='E02'>Maastricht</a>、<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a>、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a>）</li><li>語言要求（30 校中 22 校有某種外語要求）</li></ul>"
+  "html": "<p>ICI 的資料來自 S1 的課程資料表（115 學年學士班科目表、兩個微學程）。ICI 的結構是：</p>\n<ul><li>必修 21 學分（含研究方法）。</li><li>群A 十選六（18 學分）。</li><li>群B 15 學分，從 SS（永續與社會）、GG（全球治理）、DA（資料分析）三軌挑兩軌修。</li><li><strong>同一軌群A 6 學分＋群B 9 學分，就取得該軌專業</strong>；沒有取得任何一軌不能畢業；取得兩軌時，選一軌登在學位證書上。</li><li>另有兩個全英語微學程（AI 創新應用、全球治理下的永續轉型）。</li></ul>\n<h3>ICI 和其他學程有類似做法的地方</h3>\n<div class='tbl-wrap'><table><thead><tr><th>ICI 的做法</th><th>其他學程類似的</th></tr></thead><tbody><tr><td>依議題分方向（SS、GG）</td><td>「議題，要選一個」那 7 校；SS 接近各校的「發展、永續」類，GG 接近「政治、治理」類，這兩類是 30 校裡最常出現的兩類</td></tr><tr><td>一定要取得一軌才能畢業</td><td><a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a>（必選一個主題軌）、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>（2023 起至少完成一個 concentration）、<a class='prog-link' href='#prog-N05' data-prog='N05'>Madison</a>（必選一個 option）</td></tr><tr><td>方向登在學位證書上</td><td><a class='prog-link' href='#prog-A11' data-prog='A11'>CityU</a>（stream 標在畢業資格上）、<a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a>（依主修授不同學位名稱）、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>（concentration 證書）</td></tr><tr><td>標兩軌的課兩軌都算（D-10）</td><td><a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>（同一門課可以同時算進不同 concentration）</td></tr><tr><td>研究方法必修</td><td>17 校有方法必修（見第一節）</td></tr><tr><td>微學程（AI、永續轉型）</td><td><a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a> 微學位、<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a> Concentration 證書、<a class='prog-link' href='#prog-A01' data-prog='A01'>臺師大</a>專業學分學程</td></tr><tr><td>課名有 Capstone 的課（例如移民工研究實作、社會創新設計實作、兩門 AI 實作）</td><td>在 ICI 是學院選修或微學程課；其他學程的 capstone 多數是必修（見第二節）</td></tr></tbody></table></div>\n<h3>有幾個地方 ICI 和其他學程不一樣</h3>\n<ul><li><strong>把方法設成一軌（DA）</strong>：30 校沒有一個把資料分析設成和議題並列的正式方向；比較接近的是 <a class='prog-link' href='#prog-A10' data-prog='A10'>CUHK</a> 的量化方法群組、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a> 的資料科學微學位、<a class='prog-link' href='#prog-A07' data-prog='A07'>Yonsei</a> 的 AI Concentration（見第一節）。</li><li><strong>不分地區</strong>：30 校裡有 12 校的方向包含地區（議題＋地區 8 校、只按地區 1 校、學科＋地區 2 校、<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a> 1 校），常常還要求語言對應地區；ICI 三軌都按議題或方法分。</li><li><strong>群B 是「三軌選兩軌」</strong>：其他學程多數是選一個方向；要求修兩個方向的只有 <a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a>（三個支柱都要修）、<a class='prog-link' href='#prog-U06' data-prog='U06'>Warwick</a>（三選二），以及 <a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a>（議題、地區各一，一主一副）。</li></ul>\n<h3>S1 資料表裡沒看到、這 30 個學程常見的做法</h3>\n<p>S1 的資料表只整理科目表和微學程，不代表 ICI 實際上沒有這些做法。</p>\n<ul><li>必修實習或海外經驗（第二節列的 10 多校）</li><li>必修的總結專題或論文</li><li>職涯課排進課表（<a class='prog-link' href='#prog-U01' data-prog='U01'>Essex</a>、<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a>）</li><li>依職涯排好的修課路徑或修課模型（<a class='prog-link' href='#prog-N01' data-prog='N01'>UCSB</a>、<a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a>、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>）。ICI 網站的「配方卡」和職涯頁做的是類似的事，但它不是學程的正式規定</li><li>替真實對象做的專案（<a class='prog-link' href='#prog-N08' data-prog='N08'>Yale</a>、<a class='prog-link' href='#prog-E01' data-prog='E01'>Leiden</a>、<a class='prog-link' href='#prog-E02' data-prog='E02'>Maastricht</a>、<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a>、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a>）</li><li>語言要求（30 校中 24 校有；<a class='prog-link' href='#prog-A01' data-prog='A01'>臺師大</a>、<a class='prog-link' href='#prog-A03' data-prog='A03'>淡江</a>只有校定英文，也算在內）</li></ul>"
  }
 };

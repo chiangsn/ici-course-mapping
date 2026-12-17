@@ -38,7 +38,49 @@
 .rcard.prog .src a { color: var(--accent); }
 .card-toggle { position: absolute; top: 10px; right: 10px; border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 1px 9px; font-size: 12px; color: var(--muted); cursor: pointer; }
 .ici { border-color: #f2c94c; }
+/* ---- 第二十段：A 二軸定位圖、B 特色矩陣 ---- */
+.vlegend { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 13px; color: var(--muted); margin: 4px 0 8px; }
+.rdot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+.chart-wrap { position: relative; max-width: 820px; }
+#vizChart { width: 100%; height: auto; display: block; }
+#vizChart .cellbg { fill: #fafaf8; stroke: #e6e6e2; }
+#vizChart .cellbg.alt { fill: #f3f3ef; }
+#vizChart .tick { font-size: 12px; fill: #5f6670; }
+#vizChart .axis { font-size: 14px; font-weight: 700; fill: #1f2328; }
+#vizChart .axis-sub { font-size: 11px; fill: #5f6670; }
+#vizChart .pt { stroke: #fff; stroke-width: 2; cursor: pointer; }
+#vizChart .pt:hover, #vizChart .pt:focus { stroke: #1f2328; stroke-width: 3; outline: none; }
+.vtip { position: absolute; z-index: 5; max-width: 220px; background: #1f2328; color: #fff; font-size: 13px; padding: 6px 9px; border-radius: 6px; pointer-events: none; line-height: 1.4; }
+.vtip span { color: #b9c0c8; font-size: 12px; }
+.vtools { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; font-size: 13px; margin-bottom: 6px; }
+.vtools select { font: inherit; padding: 2px 6px; border: 1px solid var(--line); border-radius: 6px; }
+.vinfo { background: #f6fbf8; border: 1px solid #9fd5bd; border-radius: 8px; padding: 6px 10px; font-size: 13.5px; margin: 0 0 8px; }
+.matrix-wrap { overflow-x: auto; max-height: 75vh; overflow-y: auto; border: 1px solid var(--line); border-radius: 8px; }
+.vmatrix { border-collapse: separate; border-spacing: 0; font-size: 13px; min-width: 760px; width: 100%; }
+.vmatrix th, .vmatrix td { border-bottom: 1px solid var(--line); padding: 3px 5px; text-align: left; background: #fff; }
+.vmatrix thead th { position: sticky; top: 0; z-index: 2; background: #f3f3ef; }
+.vmatrix .sch { position: sticky; left: 0; z-index: 1; background: #fff; white-space: nowrap; border-right: 1px solid var(--line); }
+.vmatrix thead .sch { z-index: 3; background: #f3f3ef; }
+.vmatrix tr.grp td { background: #f3f3ef; font-weight: 600; color: var(--muted); }
+.vmatrix tr.hl td, .vmatrix tr.hl .sch { background: #fff4d6; }
+.vmatrix .rg { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-left: 5px; vertical-align: 1px; }
+.sort { border: none; background: none; font: inherit; font-weight: 700; cursor: pointer; padding: 2px 0; color: var(--ink); text-align: left; }
+.sort.on { color: var(--accent); }
+.vc { display: inline-flex; align-items: center; gap: 3px; border: 1.5px solid; border-radius: 6px; padding: 1px 6px; font: inherit; font-size: 12.5px; cursor: pointer; white-space: nowrap; }
+.vc.lg { cursor: default; }
+.vc .sym { font-weight: 700; }
+.vc.req, .vc.dreq { background: #1a7f5a; border-color: #1a7f5a; color: #fff; }
+.vc.opt, .vc.dgrp { background: #e3f4ec; border-color: #7cc4a3; color: #135c41; }
+.vc.no, .vc.dnone { background: #ececea; border-color: #c9ccc6; color: #5f6670; }
+.vc.unk { background: repeating-linear-gradient(45deg, #fff, #fff 4px, #f1f1ee 4px, #f1f1ee 8px); border-color: #c9ccc6; border-style: dashed; color: #5f6670; }
+.vc.dreq { background: #2b6cb0; border-color: #2b6cb0; }
+.vc.dgrp { background: #e8f0fb; border-color: #8fb3e0; color: #1d4f91; }
+.lg-t { font-weight: 600; }
 @media (max-width: 860px) {
+  .chart-wrap { max-width: 100%; overflow-x: auto; }
+  #vizChart { min-width: 600px; }  /* 手機：圖不縮得太小，點才點得到；可以左右捲 */
+  .matrix-wrap { max-height: none; }
+
   .ppage { padding: 10px; }
   .summary { padding: 4px 10px 10px; }
   .summary table { min-width: 640px; }  /* 手機：表格不擠成一兩個字一行，在框內左右捲 */

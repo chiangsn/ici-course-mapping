@@ -162,6 +162,44 @@ def make_linker(alias):
     return link
 
 
+def read_viz(path, programs):
+    """S5 的視覺化編碼（第二十段，D-43）：每個學程 7 格分類＋x（方向結構化 0–3）、y（職涯連結 0–4）。"""
+    if not path.exists():
+        return None
+    src = json.loads(path.read_text(encoding="utf-8"))
+    meta, items = src.get("meta", {}), src.get("學程", [])
+    cols = list(meta.get("欄位", {}).keys())
+    if len(cols) != 7:
+        fail(f"視覺化編碼的欄位應該是 7 個，現在是 {len(cols)} 個")
+    ycols = meta.get("y計算欄", [])
+    by = {}
+    for it in items:
+        code = it.get("編號")
+        if code in by:
+            fail(f"視覺化編碼的編號重複：{code}")
+        x, y = it.get("x"), it.get("y")
+        if not isinstance(x, int) or not 0 <= x <= 3:
+            fail(f"{code} 的 x 不在 0–3：{x!r}")
+        if not isinstance(y, int) or not 0 <= y <= 4:
+            fail(f"{code} 的 y 不在 0–4：{y!r}")
+        cells = {}
+        for c in cols:
+            cell = (it.get("分類") or {}).get(c)
+            if not cell or cell.get("值") not in meta["欄位"][c]:
+                fail(f"{code} 的「{c}」值看不懂：{cell and cell.get('值')!r}")
+            cells[c] = {"v": cell["值"], "basis": cell.get("依據") or ""}
+        if ycols and y != sum(1 for c in ycols if cells[c]["v"] == "必修"):
+            fail(f"{code} 的 y={y}，但 {'、'.join(ycols)} 裡必修的有 {sum(1 for c in ycols if cells[c]['v'] == '必修')} 格")
+        by[code] = {"x": x, "y": y, "xNote": it.get("x說明"), "hard": it.get("難分類說明"), "cells": cells, "source": it.get("來源")}
+    codes = {p["id"] for p in programs}
+    if set(by) != codes:
+        fail("視覺化編碼的學程和 xlsx 對不上：少了 " + "、".join(sorted(codes - set(by))) + "；多了 " + "、".join(sorted(set(by) - codes)))
+    for p in programs:
+        p["viz"] = by[p["id"]]
+    return {"columns": cols, "values": meta["欄位"], "xTicks": meta.get("x刻度", {}), "yColumns": ycols,
+            "note": meta.get("說明"), "date": meta.get("建立日期")}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(DEFAULT_OUT))
@@ -184,10 +222,11 @@ def main():
         p["short"] = alias[p["id"]]
         p["method"] = method_of[p["id"]]
     summary = [{"title": sec[k][0], "html": md_to_html(sec[k][1], link)} for k in ("一", "二")]
+    viz = read_viz(SRC_DIR / "視覺化編碼.json", programs)
     data = {
         "sourceDate": max(p["date"] for p in programs),
         "regions": [r for r, _ in Counter(p["region"] for p in programs).most_common()],
-        "methods": methods, "programs": programs, "summary": summary, "showIci": show_ici,
+        "methods": methods, "programs": programs, "summary": summary, "showIci": show_ici, "viz": viz,
     }
     if show_ici:
         if "三" not in sec:
@@ -198,7 +237,7 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("// 這個檔案由 tools/build_programs.py 從 S5_programs/ 自動產生，請不要手改。\n"
                    "window.PROGRAM_DATA = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
-    print(f"完成：{len(programs)} 個學程、{len(methods)} 種分法，「和 ICI 三軌的對照」{'有' if show_ici else '沒有'}寫進資料檔 → {out}")
+    print(f"完成：{len(programs)} 個學程、{len(methods)} 種分法、視覺化編碼{'有' if viz else '沒有'}，「和 ICI 三軌的對照」{'有' if show_ici else '沒有'}寫進資料檔 → {out}")
 
 
 if __name__ == "__main__":

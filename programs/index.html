@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>各國 Global Studies 學程比較（同事參考）</title>
-<link rel="stylesheet" href="../style.css?v=20261217231137">
-<link rel="stylesheet" href="programs.css?v=20261217231137">
+<link rel="stylesheet" href="../style.css?v=20261217234015">
+<link rel="stylesheet" href="programs.css?v=20261217234015">
 </head>
 <body>
 <header class="top">
@@ -23,6 +23,29 @@
 </header>
 
 <main class="ppage">
+  <section class="summary viz" id="vizA" hidden>
+    <h2>A　二軸定位圖</h2>
+    <div class="vlegend" id="regionLegend"></div>
+    <div class="chart-wrap">
+      <svg id="vizChart" role="img" aria-label="30 個學程的二軸定位圖"></svg>
+      <div class="vtip" id="vizTip" hidden></div>
+    </div>
+    <p class="note">位置由 Claude 依各校官網資料分類，是概略的比較，請以各校官網為準。點一個點，會在下面的矩陣標出那個學程。</p>
+  </section>
+
+  <section class="summary viz" id="vizB" hidden>
+    <h2>B　特色矩陣</h2>
+    <div class="vlegend" id="cellLegend"></div>
+    <div class="vtools">
+      <label>分群：<select id="vizGroup">
+        <option value="none">不分群</option><option value="region">依地區</option><option value="x">依方向（A 圖的橫軸）</option><option value="y">依職涯連結（A 圖的縱軸）</option>
+      </select></label>
+      <span class="note">點欄名排序（必修排前面）；點格子看依據；點學校名跳到下面的學程卡。</span>
+    </div>
+    <p class="vinfo" id="vizInfo" hidden></p>
+    <div class="matrix-wrap"><table class="vmatrix" id="vizMatrix"></table></div>
+  </section>
+
   <section class="summary">
     <h2 id="summaryTitle"></h2>
     <div id="summary"></div>
@@ -49,10 +72,11 @@
   <p id="langCredit" class="lang-credit" hidden></p>
 </footer>
 
-<script src="../js/i18n.js?v=20261217231137"></script>
-<script src="../js/text.js?v=20261217231137"></script>
-<script src="data/programs.js?v=20261217231137"></script>
-<script src="programs-logic.js?v=20261217231137"></script>
-<script src="programs.js?v=20261217231137"></script>
+<script src="../js/i18n.js?v=20261217234015"></script>
+<script src="../js/text.js?v=20261217234015"></script>
+<script src="data/programs.js?v=20261217234015"></script>
+<script src="programs-logic.js?v=20261217234015"></script>
+<script src="viz.js?v=20261217234015"></script>
+<script src="programs.js?v=20261217234015"></script>
 </body>
 </html>
