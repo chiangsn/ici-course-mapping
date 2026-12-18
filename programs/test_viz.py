@@ -79,6 +79,19 @@ document.getElementById("f").onload = function () { setTimeout(function () {
   R.homeR = hs && hs.getBBox().width;
   R.homeLabelFill = (d.querySelector("#issueMap text.home-label") ? w.getComputedStyle(d.querySelector("#issueMap text.home-label")).fill : "");
   R.homeLabelInBadge = !!d.querySelector("#issueMap .topic-badge text.home-label");
+  // 第二十四段：標籤牌的方框、學校點、ICI 星號、引線、菱形；滑過標籤牌
+  R.bboxes = [].map.call(d.querySelectorAll("#issueMap .topic-badge rect"), function (r) { var b = r.getBBox(); return [r.parentNode.getAttribute("data-topic"), b.x, b.y, b.x + b.width, b.y + b.height]; });
+  R.circles = [].map.call(d.querySelectorAll("#issueMap circle.pt"), function (c) { return [+c.getAttribute("cx"), +c.getAttribute("cy"), +c.getAttribute("r")]; });
+  var hsb = d.querySelector("#issueMap .pt.home").getBBox(); R.starBox = [hsb.x, hsb.y, hsb.x + hsb.width, hsb.y + hsb.height];
+  R.leaders = [].map.call(d.querySelectorAll("#issueMap line.leader"), function (l) { return [l.getAttribute("data-topic"), +l.getAttribute("x1"), +l.getAttribute("y1"), +l.getAttribute("x2"), +l.getAttribute("y2")]; });
+  R.diamonds = [].map.call(d.querySelectorAll("#issueMap polygon.topic-mk"), function (m) { var b = m.getBBox(); return [m.getAttribute("data-topic"), b.width, w.getComputedStyle(m).fill]; });
+  var bg = d.querySelector("#issueMap .topic-badge[data-topic='T2']");
+  bg.dispatchEvent(new w.MouseEvent("mouseenter", { view: w }));
+  R.hoverOn = [].map.call(d.querySelectorAll("#issueMap .on"), function (e) { return e.tagName.toLowerCase() + ":" + e.getAttribute("data-topic"); }).sort();
+  R.hoverLeaderW = w.getComputedStyle(d.querySelector("#issueMap line.leader[data-topic='T2']")).strokeWidth;
+  bg.dispatchEvent(new w.MouseEvent("mouseleave", { view: w }));
+  R.hoverOff = d.querySelectorAll("#issueMap .on").length;
+  R.ilegendDia = !!d.querySelector("#issueLegend .lg-dia polygon");
   R.ilegendBadge = !!d.querySelector("#issueLegend .lg-badge"); R.ilegendStar = !!d.querySelector("#issueLegend .lg-star polygon");
   R.ilegend = d.getElementById("issueLegend").textContent;
   R.spokes = d.querySelectorAll("#radarChart .spoke").length;
@@ -238,7 +251,7 @@ stale = [m for m in _re.findall(r"(\d+) (?:個議題|類分數|類)", R.get("viz
 check("C 區寫的議題數都是 " + str(NT) + "（沒有寫死的舊數字）", not stale, stale)
 check("aria-label 的數字跟著資料", all(str(NT) in a for a in R.get("aria", [])[:2]) and str(N) in R.get("aria", ["", "", ""])[2], R.get("aria"))
 nn = R.get("notes", [])
-check("原本那段開頭改成「紅底白字的標籤是 " + str(NT) + " 個議題，黑色星號是 ICI」", nn and nn[0].startswith("紅底白字的標籤是 " + str(NT) + " 個議題，黑色星號是 ICI"), nn[:1])
+check("原本那段開頭是「紅色菱形是 " + str(NT) + " 個議題的位置（旁邊的紅底標籤是名稱，用細線連起來…」（第二十四段）", nn and nn[0].startswith("紅色菱形是 " + str(NT) + " 個議題的位置（旁邊的紅底標籤是名稱，用細線連起來"), nn[:1])
 check("下面另外兩段：先「怎麼看中心和邊緣」，再「ICI 的分數怎麼來的」", len(nn) == 3 and nn[1].startswith("怎麼看中心和邊緣") and nn[2].startswith("ICI 的分數怎麼來的"), [x[:12] for x in nn])
 names = {t["類別"] for t in ISS["議題"]}
 ex_names = _re.findall(r"「([^」]+)」", nn[1]) if len(nn) > 1 else []
@@ -250,9 +263,32 @@ bd = R.get("badges", [])
 check("議題是標籤牌：" + str(NT) + " 個，深紅底、白色粗字、圓角、約 15px", len(bd) == NT and all(b["rect"] and b["fill"] == "rgb(155, 44, 44)" and b["text"] == "rgb(255, 255, 255)" and b["size"] == "15px" and b["rx"] for b in bd), bd[:2])
 check("標籤牌畫在學校點的上層", R.get("badgesAbovePts") is True)
 check("ICI：放大的星號＋金黃色外框 #f2c94c；標籤是深色字、不是標籤牌", R.get("homeStroke") == "rgb(242, 201, 76)" and (R.get("homeR") or 0) >= 34 and R.get("homeLabelFill") == "rgb(31, 35, 40)" and not R.get("homeLabelInBadge"), (R.get("homeStroke"), R.get("homeR")))
-check("圖例有「議題」標籤牌和「ICI（本院）」星號", R.get("ilegendBadge") and R.get("ilegendStar") and "議題" in R.get("ilegend", "") and "ICI（本院）" in R.get("ilegend", ""))
+check("圖例有「議題位置」菱形、「議題名稱」標籤牌和「ICI（本院）」星號", R.get("ilegendDia") and "議題位置" in R.get("ilegend", "") and R.get("ilegendBadge") and R.get("ilegendStar") and "議題" in R.get("ilegend", "") and "ICI（本院）" in R.get("ilegend", ""))
 xn = ENC["ICI"].get("x說明")
 check("ICI 的橫軸說明「" + str(xn) + "」頁面上看得到（定位圖提示、矩陣選方向依據）", xn and xn in R.get("iciTipA", "") and xn in R.get("iciInfo", ""), (R.get("iciTipA"), R.get("iciInfo")))
+
+print("9. 第二十四段：議題標籤不重疊")
+bb = R.get("bboxes", [])
+def ov(a, b): return min(a[2], b[2]) - max(a[0], b[0]) > 0 and min(a[3], b[3]) - max(a[1], b[1]) > 0
+pairs_ = [(a[0], b[0]) for i, a in enumerate(bb) for b in bb[i + 1:] if ov(a[1:], b[1:])]
+check(str(len(bb)) + " 張標籤牌的方框彼此不重疊", len(bb) == NT and not pairs_, pairs_)
+def circ_hits(b, c): nx, ny = max(b[0], min(c[0], b[2])), max(b[1], min(c[1], b[3])); return ((nx - c[0]) ** 2 + (ny - c[1]) ** 2) ** 0.5 < c[2]
+hits = [(b[0], c[:2]) for b in bb for c in R.get("circles", []) if circ_hits(b[1:], c)]
+check("標籤牌不蓋到學校的點（" + str(len(R.get("circles", []))) + " 個）", R.get("circles") and not hits, hits[:5])
+check("標籤牌不蓋到 ICI 星號", not [b[0] for b in bb if ov(b[1:], R.get("starBox", [0, 0, 0, 0]))])
+dia = R.get("diamonds", [])
+check("每個議題的座標上有深紅小菱形（約 8–10px）", sorted(x[0] for x in dia) == sorted(t["代號"] for t in ISS["議題"]) and all(8 <= x[1] <= 12 and x[2] == "rgb(155, 44, 44)" for x in dia), dia[:2])
+mk = {t["id"]: (t["cx"], t["cy"]) for t in R.get("tmk", [])}
+ld = R.get("leaders", [])
+def touches(b, x, y): return b[0] - 0.6 <= x <= b[2] + 0.6 and b[1] - 0.6 <= y <= b[3] + 0.6
+bbd = {b[0]: b[1:] for b in bb}
+check("每張標籤牌有一條引線，從自己的菱形連到自己的標籤牌", sorted(l[0] for l in ld) == sorted(bbd) and all(abs(l[1] - mk[l[0]][0]) < 0.2 and abs(l[2] - mk[l[0]][1]) < 0.2 and touches(bbd[l[0]], l[3], l[4]) for l in ld))
+def cross(p1, p2, p3, p4):
+    def o(a, b, c): return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+    return o(p1, p2, p3) * o(p1, p2, p4) < 0 and o(p3, p4, p1) * o(p3, p4, p2) < 0
+xs_ = [(a[0], b[0]) for i, a in enumerate(ld) for b in ld[i + 1:] if cross(a[1:3], a[3:5], b[1:3], b[3:5])]
+check("引線彼此不交叉", not xs_, xs_)
+check("滑過標籤牌 → 它的菱形、引線、標籤牌變粗（只有那一個議題）；移開就恢復", R.get("hoverOn") == ["g:T2", "line:T2", "polygon:T2", "text:T2"] and R.get("hoverLeaderW") == "3px" and R.get("hoverOff") == 0, (R.get("hoverOn"), R.get("hoverLeaderW")))
 
 print("其他")
 check("點格子顯示依據", "依據" in R.get("info", "") and ENC["N01"]["分類"]["實習"]["依據"] in R.get("info", ""), R.get("info"))

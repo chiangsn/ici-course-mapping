@@ -136,3 +136,12 @@
 .vlegend .lg-star polygon { fill: #1f2328; stroke: #f2c94c; stroke-width: 2; stroke-linejoin: round; }
 .radar-tools label { display: flex; flex-direction: column; gap: 2px; width: 100%; }
 .radar-tools select { width: 100%; }
+/* 第二十四段：議題位置＝小菱形，標籤牌移開、用引線連回；滑過標籤牌時對應的菱形和引線變粗 */
+#issueMap .leader { stroke-width: 1.2; opacity: .75; }
+#issueMap .leader.on { stroke-width: 3; opacity: 1; }
+#issueMap .topic-mk { stroke: #fff; stroke-width: 1; }
+#issueMap .topic-mk.on { stroke: #1f2328; stroke-width: 2; transform-box: fill-box; transform-origin: center; transform: scale(1.8); }
+#issueMap .topic-badge { cursor: pointer; outline: none; }
+#issueMap .topic-badge.on rect, #issueMap .topic-badge:focus rect { stroke: #1f2328; stroke-width: 2.5; }
+.vlegend .lg-dia { vertical-align: -1px; margin-right: 3px; }
+.vlegend .lg-dia polygon { fill: #9b2c2c; }
