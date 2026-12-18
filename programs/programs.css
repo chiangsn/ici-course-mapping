@@ -106,12 +106,6 @@
 #issueMap .tick { font-size: 11px; fill: #5f6670; }
 #issueMap .pt { stroke: #fff; stroke-width: 2; cursor: pointer; }
 #issueMap .pt:hover, #issueMap .pt:focus { stroke: #1f2328; stroke-width: 3; outline: none; }
-#issueMap .pt.home { fill: #1f2328; }
-#issueMap .pt.home:hover, #issueMap .pt.home:focus { stroke: #f2c94c; }
-#issueMap .topic-mk { fill: #9b2c2c; }
-#issueMap .leader { stroke: #9b2c2c; stroke-width: 1.3; }
-#issueMap .leader.home-label { stroke: #1f2328; }
-#issueMap .topic-label { font-size: 14px; font-weight: 700; fill: #9b2c2c; paint-order: stroke; stroke: #fff; stroke-width: 4px; pointer-events: none; }
 #issueMap .home-label { font-size: 13px; font-weight: 700; fill: #1f2328; paint-order: stroke; stroke: #fff; stroke-width: 4px; pointer-events: none; }
 .radar-box .sec { margin-top: 0; }
 .radar-tools { flex-direction: column; align-items: flex-start; gap: 6px; }
@@ -129,3 +123,16 @@
   .issues-grid { grid-template-columns: 1fr; }
   #issueMap { min-width: 600px; }
 }
+/* 第二十三段：議題＝標籤牌（深紅底白字圓角）；ICI＝放大的星號＋金黃色外框 */
+#issueMap .topic-mk { fill: #9b2c2c; }
+#issueMap .leader { stroke: #9b2c2c; stroke-width: 1.5; }
+#issueMap .topic-badge rect { fill: #9b2c2c; stroke: #fff; stroke-width: 1.5; }
+#issueMap .topic-label { font-size: 15px; font-weight: 700; fill: #fff; pointer-events: none; }
+#issueMap .topic-badge { cursor: default; }
+#issueMap .pt.home { fill: #1f2328; stroke: #f2c94c; stroke-width: 3; stroke-linejoin: round; }
+#issueMap .pt.home:hover, #issueMap .pt.home:focus { stroke: #f2c94c; stroke-width: 4.5; }
+.vlegend .lg-badge { display: inline-block; background: #9b2c2c; color: #fff; font-size: 12px; font-weight: 700; border-radius: 5px; padding: 0 6px; margin-right: 4px; line-height: 1.6; }
+.vlegend .lg-star { vertical-align: -5px; margin-right: 3px; }
+.vlegend .lg-star polygon { fill: #1f2328; stroke: #f2c94c; stroke-width: 2; stroke-linejoin: round; }
+.radar-tools label { display: flex; flex-direction: column; gap: 2px; width: 100%; }
+.radar-tools select { width: 100%; }

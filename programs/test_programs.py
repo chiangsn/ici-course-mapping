@@ -3,6 +3,7 @@
 需要本機有 Google Chrome（Windows 預設路徑）。情境 4 會把網站複製到暫存資料夾、用 --show-ici 另外轉一份資料，不動網站本身的檔案。
 """
 import json
+import openpyxl
 import re
 import shutil
 import subprocess
@@ -96,15 +97,18 @@ with tempfile.TemporaryDirectory() as d:
     d = Path(d)
     raw, data = load_js(SITE / "programs" / "data" / "programs.js")
     print("資料")
-    check("30 個學程", len(data["programs"]) == 30, len(data["programs"]))
+    NP = len(data["programs"])   # 第二十三段：學程數跟著資料（S5 第七段 30 → 32）
+    xl = openpyxl.load_workbook(ROOT / "S5_programs" / "全球研究學程.xlsx", read_only=True)
+    nx = sum(1 for r in list(xl["學程"].iter_rows(values_only=True))[1:] if r[0])
+    check(str(nx) + " 個學程（和 S5 的 xlsx 一樣）", NP == nx, NP)
     check("每個學程都有出處網址和擷取日期", all(p["urls"] and all(u.startswith("http") for u in p["urls"]) and p["date"] for p in data["programs"]))
     check("沒有原文（只有 S5 整理的欄位和網址）", "原文/" not in raw)
 
     R = run_harness((SITE / "programs" / "index.html").as_uri(), d, "zh")
     check("網頁跑得完", R is not None)
     R = R or {}
-    print("情境 1：30 張卡都在，每張都有出處網址和擷取日期")
-    check("30 張卡", R.get("cards") == 30, R.get("cards"))
+    print("情境 1：" + str(NP) + " 張卡都在，每張都有出處網址和擷取日期")
+    check(str(NP) + " 張卡", R.get("cards") == NP, R.get("cards"))
     check("卡片編號和資料一樣", sorted(R.get("cardIds", [])) == sorted(p["id"] for p in data["programs"]))
     check("展開的卡有出處連結、擷取日期、依據的年度、Claude 整理",
           R.get("openHasLinks", 0) >= 1 and "擷取日期" in R.get("openText", "") and "依據的年度" in R.get("openText", "") and "Claude 整理" in R.get("openText", ""))
@@ -114,9 +118,10 @@ with tempfile.TemporaryDirectory() as d:
     check("專業方向分法篩「不分方向」剩 " + str(nd) + " 張", R.get("methodNone") == nd, R.get("methodNone"))
     print("情境 3：比較摘要裡的學校名都連得到下面的卡")
     check("摘要裡有學校連結（" + str(R.get("links")) + " 個）", (R.get("links") or 0) > 30)
-    check("30 個學校都有被連到", sorted(R.get("linkCodes", [])) == sorted(p["id"] for p in data["programs"]))
+    listed = [p["id"] for p in data["programs"] if p["method"] != "比較摘要還沒分類"]   # 比較.md 分法表還沒列的學校，摘要裡本來就沒有
+    check(str(len(listed)) + " 個（比較.md 分法表有列的）學校都有被連到", sorted(R.get("linkCodes", [])) == sorted(listed))
     check("每個連結都指到存在的卡", R.get("badLinks") == [], R.get("badLinks"))
-    check("篩成北美後點 NUS：篩選清掉、NUS 那張卡展開", R.get("jumpOpen") and R.get("jumpAll") == 30)
+    check("篩成北美後點 NUS：篩選清掉、NUS 那張卡展開", R.get("jumpOpen") and R.get("jumpAll") == NP)
     print("情境 4：和 ICI 三軌的對照")
     # 使用者 2026-12-17 決定公開（build_programs.py 的 SHOW_ICI = True）；這裡檢查網站資料和頁面跟著設定走
     src = (SITE / "tools" / "build_programs.py").read_text(encoding="utf-8")
@@ -142,7 +147,7 @@ with tempfile.TemporaryDirectory() as d:
     print("其他")
     check("選取展開後的字、放開滑鼠，卡片還是展開的，選的字還在", R.get("selectStaysOpen") and R.get("selected"))
     R3 = run_harness((SITE / "programs" / "index.html").as_uri() + "?lang=en", d, "en") or {}
-    check("英文模式：多一行英文說明，30 張卡照常顯示", R3.get("enNote") is True and R3.get("cards") == 30, R3.get("cards"))
+    check("英文模式：多一行英文說明，" + str(NP) + " 張卡照常顯示", R3.get("enNote") is True and R3.get("cards") == NP, R3.get("cards"))
 
 print("結果：" + ("全部通過" if ok else "有失敗"))
 sys.exit(0 if ok else 1)

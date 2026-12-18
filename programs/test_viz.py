@@ -67,6 +67,24 @@ document.getElementById("f").onload = function () { setTimeout(function () {
   R.tlabels = [].map.call(d.querySelectorAll("#issueMap text.topic-label"), function (t) { return [t.getAttribute("data-topic"), t.textContent]; });
   R.imapHomeLabel = (d.querySelector("#issueMap text.home-label") || {}).textContent || "";
   R.imapNote = d.querySelector("#vizC .note").textContent;
+  R.vizCText = d.getElementById("vizC").textContent;
+  R.notes = [].map.call(d.querySelectorAll("#vizC .issues-grid > div:first-child .note"), function (p) { return p.textContent; });
+  // 第二十三段：議題標籤牌、ICI 星號
+  var kids = [].slice.call(d.querySelector("#issueMap > g").children), lastPt = -1, topicsAt = -1;
+  kids.forEach(function (k, i) { if (k.classList && k.classList.contains("pt")) lastPt = i; if (k.classList && k.classList.contains("topics")) topicsAt = i; });
+  R.badgesAbovePts = topicsAt > lastPt;
+  R.badges = [].map.call(d.querySelectorAll("#issueMap .topic-badge"), function (b) { var r = b.querySelector("rect"); return { id: b.getAttribute("data-topic"), rect: !!r, fill: r && w.getComputedStyle(r).fill, text: w.getComputedStyle(b.querySelector("text")).fill, size: w.getComputedStyle(b.querySelector("text")).fontSize, rx: r && r.getAttribute("rx") }; });
+  var hs = d.querySelector("#issueMap .pt.home");
+  R.homeStroke = hs && w.getComputedStyle(hs).stroke;
+  R.homeR = hs && hs.getBBox().width;
+  R.homeLabelFill = (d.querySelector("#issueMap text.home-label") ? w.getComputedStyle(d.querySelector("#issueMap text.home-label")).fill : "");
+  R.homeLabelInBadge = !!d.querySelector("#issueMap .topic-badge text.home-label");
+  R.ilegendBadge = !!d.querySelector("#issueLegend .lg-badge"); R.ilegendStar = !!d.querySelector("#issueLegend .lg-star polygon");
+  R.ilegend = d.getElementById("issueLegend").textContent;
+  R.spokes = d.querySelectorAll("#radarChart .spoke").length;
+  R.aria = [d.getElementById("issueMap").getAttribute("aria-label"), d.getElementById("radarChart").getAttribute("aria-label"), d.getElementById("vizChart").getAttribute("aria-label")];
+  var ip = d.querySelector("#vizChart .pt.home"); ip.dispatchEvent(new w.MouseEvent("mouseenter", { bubbles: true, view: w })); R.iciTipA = d.getElementById("vizTip").textContent;
+  d.querySelector("#vizMatrix tr[data-row='ICI'] .vc[data-col='選方向']").click(); R.iciInfo = d.getElementById("vizInfo").textContent;
   function radar() { return [].map.call(d.querySelectorAll("#radarChart .series"), function (p) { return { id: p.getAttribute("data-school"), scores: p.getAttribute("data-scores"), dash: p.getAttribute("stroke-dasharray") || "", color: p.getAttribute("stroke") }; }); }
   R.radar0 = radar(); R.pick1 = d.getElementById("radarPick1").value; R.pick2 = d.getElementById("radarPick2").value;
   R.radarLegend0 = d.getElementById("radarLegend").textContent;
@@ -211,6 +229,30 @@ check("三個多邊形顏色不同、線型不同（實線、虛線、點線）"
 check("圖例寫學校名", all(SCH[i]["學校"] in R.get("radarLegend2", "") for i in ("N03", "E01")) and "ICI（本院）" in R.get("radarLegend2", ""))
 check("從地圖點 U01 → 雷達圖換成 U01（ICI 還在）", [x["id"] for x in R.get("radar3", [])][:2] == ["ICI", "U01"] and R.get("pick1After") == "U01", R.get("radar3"))
 check("點地圖上的 ICI → 雷達圖不變、ICI 仍在", [x["id"] for x in R.get("radar4", [])] == [x["id"] for x in R.get("radar3", [])])
+
+print("8. 第二十三段：新資料（議題 " + str(len(ISS["議題"])) + " 類、學校 " + str(len(ISS["學校"])) + " 所）、說明、標示")
+NT = len(ISS["議題"])
+check("雷達圖 " + str(NT) + " 條軸", R.get("spokes") == NT, R.get("spokes"))
+import re as _re
+stale = [m for m in _re.findall(r"(\d+) (?:個議題|類分數|類)", R.get("vizCText", "")) if int(m) != NT]
+check("C 區寫的議題數都是 " + str(NT) + "（沒有寫死的舊數字）", not stale, stale)
+check("aria-label 的數字跟著資料", all(str(NT) in a for a in R.get("aria", [])[:2]) and str(N) in R.get("aria", ["", "", ""])[2], R.get("aria"))
+nn = R.get("notes", [])
+check("原本那段開頭改成「紅底白字的標籤是 " + str(NT) + " 個議題，黑色星號是 ICI」", nn and nn[0].startswith("紅底白字的標籤是 " + str(NT) + " 個議題，黑色星號是 ICI"), nn[:1])
+check("下面另外兩段：先「怎麼看中心和邊緣」，再「ICI 的分數怎麼來的」", len(nn) == 3 and nn[1].startswith("怎麼看中心和邊緣") and nn[2].startswith("ICI 的分數怎麼來的"), [x[:12] for x in nn])
+names = {t["類別"] for t in ISS["議題"]}
+ex_names = _re.findall(r"「([^」]+)」", nn[1]) if len(nn) > 1 else []
+check("說明裡舉例的議題名稱和圖上一致", ex_names and all(x in names for x in ex_names), ex_names)
+import math as _m
+dist = {t["類別"]: _m.hypot(t["地圖x"], t["地圖y"]) for t in ISS["議題"]}
+check("舉例和資料相符：最遠的是「創新與社會創業」，「治理、安全與和平」「文化、社會與認同」最靠中心", max(dist, key=dist.get) == "創新與社會創業" and set(sorted(dist, key=dist.get)[:2]) == {"治理、安全與和平", "文化、社會與認同"}, sorted(dist, key=dist.get))
+bd = R.get("badges", [])
+check("議題是標籤牌：" + str(NT) + " 個，深紅底、白色粗字、圓角、約 15px", len(bd) == NT and all(b["rect"] and b["fill"] == "rgb(155, 44, 44)" and b["text"] == "rgb(255, 255, 255)" and b["size"] == "15px" and b["rx"] for b in bd), bd[:2])
+check("標籤牌畫在學校點的上層", R.get("badgesAbovePts") is True)
+check("ICI：放大的星號＋金黃色外框 #f2c94c；標籤是深色字、不是標籤牌", R.get("homeStroke") == "rgb(242, 201, 76)" and (R.get("homeR") or 0) >= 34 and R.get("homeLabelFill") == "rgb(31, 35, 40)" and not R.get("homeLabelInBadge"), (R.get("homeStroke"), R.get("homeR")))
+check("圖例有「議題」標籤牌和「ICI（本院）」星號", R.get("ilegendBadge") and R.get("ilegendStar") and "議題" in R.get("ilegend", "") and "ICI（本院）" in R.get("ilegend", ""))
+xn = ENC["ICI"].get("x說明")
+check("ICI 的橫軸說明「" + str(xn) + "」頁面上看得到（定位圖提示、矩陣選方向依據）", xn and xn in R.get("iciTipA", "") and xn in R.get("iciInfo", ""), (R.get("iciTipA"), R.get("iciInfo")))
 
 print("其他")
 check("點格子顯示依據", "依據" in R.get("info", "") and ENC["N01"]["分類"]["實習"]["依據"] in R.get("info", ""), R.get("info"))

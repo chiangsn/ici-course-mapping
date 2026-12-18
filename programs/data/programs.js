@@ -1,6 +1,6 @@
 // 這個檔案由 tools/build_programs.py 從 S5_programs/ 自動產生，請不要手改。
 window.PROGRAM_DATA = {
- "sourceDate": "2026-12-17",
+ "sourceDate": "2026-12-18",
  "regions": [
   "北美",
   "亞洲",
@@ -53,6 +53,11 @@ window.PROGRAM_DATA = {
    "name": "不分方向",
    "count": 6,
    "how": "用選修自由組合（Essex、Sussex、Ritsumeikan、Yonsei），或全體依序修同樣的主題學期（Maastricht）；Yale 只舉學生常自己聚焦的主題"
+  },
+  {
+   "name": "比較摘要還沒分類",
+   "count": 2,
+   "how": "S5 的比較.md 還沒把這些學程放進分法表"
   }
  ],
  "programs": [
@@ -174,8 +179,8 @@ window.PROGRAM_DATA = {
       "basis": "只有職涯資源頁"
      },
      "資料／AI 專攻": {
-      "v": "沒有",
-      "basis": "沒有"
+      "v": "有課程群組",
+      "basis": "建議路徑課單有 4 門科技與社會課"
      }
     },
     "source": "Claude 起草"
@@ -424,8 +429,8 @@ window.PROGRAM_DATA = {
       "basis": "系網沒有職涯內容"
      },
      "資料／AI 專攻": {
-      "v": "沒有",
-      "basis": "沒有"
+      "v": "有課程群組",
+      "basis": "社會與文化課單有 6 門科技媒體課"
      }
     },
     "source": "Claude 起草"
@@ -671,8 +676,8 @@ window.PROGRAM_DATA = {
       "basis": "有職涯顧問、沒提課程"
      },
      "資料／AI 專攻": {
-      "v": "沒有",
-      "basis": "沒有"
+      "v": "有課程群組",
+      "basis": "文化 option 選修有 4 門科技課"
      }
     },
     "source": "Claude 起草"
@@ -918,8 +923,8 @@ window.PROGRAM_DATA = {
       "basis": "主修規定沒有職涯課"
      },
      "資料／AI 專攻": {
-      "v": "沒有",
-      "basis": "沒有"
+      "v": "有課程群組",
+      "basis": "選修有AI、科技與戰爭課"
      }
     },
     "source": "Claude 起草"
@@ -1046,6 +1051,131 @@ window.PROGRAM_DATA = {
    }
   },
   {
+   "id": "N10",
+   "region": "北美",
+   "school": "Arizona State University",
+   "country": "美國",
+   "name": "Global Studies",
+   "year": "2026-27（Curriculum Checksheet）；major map 用 2024-25 版",
+   "date": "2026-12-18",
+   "source": "Claude 整理",
+   "urls": [
+    "https://degrees.apps.asu.edu/major-map/ASU00/LASGSBA/null/ALL/2024",
+    "https://degrees.apps.asu.edu/checksheet/2026/CLA/LASGSBA/null",
+    "https://spgs.asu.edu/sgs-484",
+    "https://spgs.asu.edu/why-spgs",
+    "https://spgs.asu.edu/node/2248",
+    "https://degrees.apps.asu.edu/bachelors/major/ASU00/LASGSBA/global-studies",
+    "https://asuonline.asu.edu/online-degree-programs/undergraduate/bachelor-arts-global-studies",
+    "https://eadvs-cscc-catalog-api.apps.asu.edu/catalog-microservices/api/v1/search/courses?refine=Y&subject=SGS&term=2271&campusOrOnlineSelection=A"
+   ],
+   "fields": [
+    [
+     "學位",
+     "BA"
+    ],
+    [
+     "修業年限",
+     "4 年（major map 以 8 學期排）"
+    ],
+    [
+     "總學分",
+     "畢業 120 credit hours（至少 45 高年級）；主修 SGS 課 30 credit hours（必修 12＋兩個 track 各 6＋SGS 選修 6）＋Related Area 12 credit hours；另有文理學院外語要求（16 credit hours）"
+    ],
+    [
+     "共同核心",
+     "SGS 101 Thinking Globally（轉學生可用 SGS 301 代）、SGS 204 Professional Global Career Development、SGS 303 Global Trends、SGS 484 Internship 或 SGS 484 Global Experience（國際經驗）"
+    ],
+    [
+     "研究方法要求",
+     "2026-27 主修要求沒有方法課。2024-25 major map 還有 SGS 305 Empirical Political Inquiry 和 SGS 401 Political Statistics（必要課），2026-27 已不在清單裡"
+    ],
+    [
+     "語言要求",
+     "文理學院 BA 要求第二外語到中級（202 或同等程度），課表上排 16 credit hours；有程度的人要考分級測驗"
+    ],
+    [
+     "專業方向分法",
+     "議題（兩個 track，但兩個都要修，不能只選一個）"
+    ],
+    [
+     "方向清單",
+     "Conflict, Cooperation and Human Rights Track；Environment, Development and Migration Track"
+    ],
+    [
+     "每個方向要修多少",
+     "兩個 track 各修 6 credit hours（各 2 門高年級課，從該 track 清單選），另外 SGS 選修 6 credit hours（SGS 484 最多抵 3）。Related Area 12 credit hours（6 高年級）從 AFR、ECN、GPH、HST、POS、PUP、REL、SOS、語言等學科代碼任選"
+    ],
+    [
+     "實習",
+     "SGS 484 Internship 或 SGS 484 Global Experience 二選一必修（3 credit hours），統稱「國際經驗」，要先經 SPGS 實習協調人核准；學院另有 Arizona Legislative Internship、Washington DC 的 Capital Scholars、McCain Institute 等實習計畫"
+    ],
+    [
+     "海外或田野",
+     "必修國際經驗：可用海外研習（faculty-led 短期至少 3 高年級學分、學期或學年交換）或海外實習滿足 SGS 484；SPGS 自辦團如 Ireland、Macedonia、Costa Rica、Montenegro；有 SPGS 旅行補助"
+    ],
+    [
+     "總結專題或論文",
+     "沒有論文或專題必修課。ASU Online 頁把 SGS 484 實習或國際經驗稱為 capstone；SGS 課號裡有 Honors Thesis（SGS 493），不在主修要求裡"
+    ],
+    [
+     "職涯課程或輔導",
+     "SGS 204 Professional Global Career Development 必修（大一下）；major map 每學期附職涯步驟（Handshake、履歷、模擬面試、找全職）。學程頁列的出路：政府、外交、國際組織、立法助理、遊說倡議、媒體、非營利、跨國企業、顧問、研究機構，或升學法律、新聞、政治學等"
+    ],
+    [
+     "其他特色",
+     "學程頁說學生要修兩門學期制外交模擬課；可接 Global Security（含 Cybersecurity、Irregular Warfare）、International Affairs and Leadership、Political Science 加速碩士；有 Model UN 社團；可全線上修讀"
+    ],
+    [
+     "備註",
+     "主修要求以 2026-27 checksheet 為準。major map 的 2025、2026 年版顯示 Unavailable，只能用 2024-25 版，2024 版和 2026 版不同（2024 有 SGS 305、SGS 401 方法課，2026 改成 SGS 303 Global Trends＋兩個 track）。兩個 track 都要修，所以不算「選方向」。課號清單（courses_SGS_*.json）是 ASU 課程目錄 API 的 SGS 全部課號，不代表有開課。"
+    ]
+   ],
+   "short": "ASU Global Studies",
+   "method": "比較摘要還沒分類",
+   "viz": {
+    "x": 1,
+    "y": 3,
+    "xNote": "分組不要求（或每個方向都要修）",
+    "hard": "兩個 track 名稱是 track，但每人都要修，所以算每個方向都要修（x=1）。方法課：2024 major map 有 SGS 305、SGS 401，2026 checksheet 已刪，依 2026 填沒有。總結：沒有論文或專題課，只有線上頁把 SGS 484 叫 capstone，所以填原文沒寫。",
+    "cells": {
+     "選方向": {
+      "v": "分組不要求",
+      "basis": "兩個track都要各修6學分"
+     },
+     "研究方法課": {
+      "v": "沒有",
+      "basis": "2026主修要求無方法課"
+     },
+     "語言要求": {
+      "v": "有",
+      "basis": "第二外語到202程度"
+     },
+     "實習": {
+      "v": "必修",
+      "basis": "SGS484實習或國際經驗二選一"
+     },
+     "海外或田野": {
+      "v": "必修",
+      "basis": "SGS484國際經驗或實習二選一"
+     },
+     "總結專題或論文": {
+      "v": "原文沒寫",
+      "basis": "線上頁稱SGS484為capstone"
+     },
+     "職涯課排進課表": {
+      "v": "必修",
+      "basis": "SGS 204職涯發展必修"
+     },
+     "資料／AI 專攻": {
+      "v": "沒有",
+      "basis": "沒有（SGS 401統計屬方法）"
+     }
+    },
+    "source": "Claude 起草"
+   }
+  },
+  {
    "id": "N13",
    "region": "北美",
    "school": "Carleton University",
@@ -1159,8 +1289,8 @@ window.PROGRAM_DATA = {
       "basis": "主修規定沒有職涯課"
      },
      "資料／AI 專攻": {
-      "v": "沒有",
-      "basis": "沒有"
+      "v": "有課程群組",
+      "basis": "媒體方向進階核心有 3 門數位網路課"
      }
     },
     "source": "Claude 起草"
@@ -1292,6 +1422,130 @@ window.PROGRAM_DATA = {
    }
   },
   {
+   "id": "N15",
+   "region": "北美",
+   "school": "Arizona State University",
+   "country": "美國",
+   "name": "Creative Foresight and Futures（原名 Innovation in Society）",
+   "year": "2026-27（Curriculum Checksheet）；major map 用 2024-25 版",
+   "date": "2026-12-18",
+   "source": "Claude 整理",
+   "urls": [
+    "https://degrees.apps.asu.edu/major-map/ASU00/FIFISBA/null/ALL/2024",
+    "https://degrees.apps.asu.edu/checksheet/2026/CGF/FIFISBA/null",
+    "https://degrees.apps.asu.edu/bachelors/major/ASU00/FIFISBA/creative-foresight-and-futures",
+    "https://eadvs-cscc-catalog-api.apps.asu.edu/catalog-microservices/api/v1/search/courses?refine=Y&subject=FIS&term=2271&campusOrOnlineSelection=A",
+    "https://sfis.asu.edu/sfis-student-life/",
+    "https://collegeofglobalfutures.asu.edu/",
+    "https://asuonline.asu.edu/online-degree-programs/undergraduate/innovation-in-society-bachelor-of-arts/"
+   ],
+   "fields": [
+    [
+     "學位",
+     "BA"
+    ],
+    [
+     "修業年限",
+     "4 年（major map 以 8 學期排）"
+    ],
+    [
+     "總學分",
+     "畢業 120 credit hours（至少 45 高年級）；主修 54 credit hours（核心 24＋FIS 高年級選修 9＋Creativity, Communication, and Culture 選修 15＋Related Area 6）"
+    ],
+    [
+     "共同核心",
+     "FIS 111 Welcome to the Future、FIS 201 Innovation in Society、FIS 305 Managing Knowledge and Change in Organizations、FIS 307 Futures and Foresight Methods、FIS 407 Advanced Futures and Foresight Methods、FIS 450 Prototyping Futures、FIS 452 Worldbuilding and Imagination、FIS 480 Futures and Foresight Studio（或 FIS 493 Honors Thesis）"
+    ],
+    [
+     "研究方法要求",
+     "必修兩門前瞻方法課：FIS 307 Futures and Foresight Methods、FIS 407 Advanced Futures and Foresight Methods；FIS 選修有 FIS 411 Quantitative Foresight and Trend Analysis"
+    ],
+    [
+     "語言要求",
+     "2026-27 主修要求沒有外語要求（語言課可以算進 Creativity, Communication, and Culture 選修）。2024-25 major map 還有第二外語到中級的要求"
+    ],
+    [
+     "專業方向分法",
+     "不分"
+    ],
+    [
+     "方向清單",
+     "沒有分方向"
+    ],
+    [
+     "每個方向要修多少",
+     "沒有方向。Creativity, Communication, and Culture 選修 15 credit hours 從指定學科代碼（ART、COM、ENG、DSC、HDA、JUS 和多種語言）選，鼓勵依職涯興趣集中在創意、溝通或某個語言文化；Related Area 6 高年級學分從清單選（AME、ART、COM、ENG、HDA、JUS、OGL、SEA 等）"
+    ],
+    [
+     "實習",
+     "選修：major map 大三下排「CGF 484 Internship 或高年級選修」；學院有實習計畫、實習顧問；FIS 484 Internship 課號存在"
+    ],
+    [
+     "海外或田野",
+     "選修：ASU 有 300 多個海外計畫，Global Futures 學院自辦 Bermuda、Botswana、Antarctica 等團，可申請旅費補助；不是必修"
+    ],
+    [
+     "總結專題或論文",
+     "必修 FIS 480 Futures and Foresight Studio 或 FIS 493 Honors Thesis（3 credit hours）；FIS 480 可經核准改用類似 capstone 的課或獨立研究"
+    ],
+    [
+     "職涯課程或輔導",
+     "主修要求沒有職涯課。major map 每學期附職涯步驟（參加 Global Futures 職涯工作坊、校友導師、職涯顧問看履歷和 LinkedIn）。學程頁出路：城市、援助機構、慈善、企業、新創、非營利、政府；校友在 NASA、美國能源部、Intel、OpenAI；線上版頁列 foresight consultant、policy analyst、technology analyst、innovation consultant、futurist、sustainability consultant"
+    ],
+    [
+     "其他特色",
+     "可接 Global Technology and Development MS、Public Interest Technology MS 加速碩士；有 Undergraduate Research Fellowship；可透過 FIS 課參加 Future17 SDG Challenge；學程頁說是全美唯一的 creative foresight and futures 學位；可全線上修讀"
+    ],
+    [
+     "備註",
+     "使用者指定收（不是 Global Studies 學程）；原名 Innovation in Society。學程頁說新名稱從 2027 秋季生效；所屬 School of Innovation Futures（原 School for the Future of Innovation in Society，SFIS），在 Rob Walton College of Global Futures 底下。主修要求以 2026-27 checksheet 為準；major map 2025、2026 年版顯示 Unavailable，只能用 2024-25 版，兩版不同（2024 核心有 FIS 308 Politics, Markets and Innovation、有第二外語要求；2026 核心改成 FIS 407、450、452，沒有外語要求）。課號清單（courses_FIS_*.json）是課程目錄 API 的 FIS 全部課號，不代表有開課。"
+    ]
+   ],
+   "short": "ASU Creative Foresight and Futures",
+   "method": "比較摘要還沒分類",
+   "viz": {
+    "x": 0,
+    "y": 1,
+    "xNote": "不分方向",
+    "hard": "研究方法課是前瞻（foresight）方法，不是一般社會科學方法，仍算方法課。語言：2024 major map 有第二外語，2026 checksheet 沒有，依 2026 填沒有。職涯：只有 major map 的職涯步驟和職涯顧問，不是課。",
+    "cells": {
+     "選方向": {
+      "v": "不分",
+      "basis": "沒有方向，只有選修類別"
+     },
+     "研究方法課": {
+      "v": "必修",
+      "basis": "FIS 307、407前瞻方法必修"
+     },
+     "語言要求": {
+      "v": "沒有",
+      "basis": "2026主修要求無外語"
+     },
+     "實習": {
+      "v": "選修",
+      "basis": "CGF 484實習可代選修"
+     },
+     "海外或田野": {
+      "v": "選修",
+      "basis": "海外計畫可參加、不必修"
+     },
+     "總結專題或論文": {
+      "v": "必修",
+      "basis": "FIS 480 studio或493論文"
+     },
+     "職涯課排進課表": {
+      "v": "沒有",
+      "basis": "主修要求無職涯課"
+     },
+     "資料／AI 專攻": {
+      "v": "正式方向",
+      "basis": "學位本身：科技如何影響社會"
+     }
+    },
+    "source": "Claude 起草"
+   }
+  },
+  {
    "id": "U01",
    "region": "英國",
    "school": "University of Essex",
@@ -1408,8 +1662,8 @@ window.PROGRAM_DATA = {
       "basis": "大一CS107必修0學分"
      },
      "資料／AI 專攻": {
-      "v": "沒有",
-      "basis": "沒有"
+      "v": "有課程群組",
+      "basis": "選修有CS202、LT412等AI課"
      }
     },
     "source": "Claude 起草"
@@ -2399,7 +2653,7 @@ window.PROGRAM_DATA = {
      },
      "資料／AI 專攻": {
       "v": "有課程群組",
-      "basis": "統計和資料科學必修"
+      "basis": "MI208人工智慧、資料科學課多門"
      }
     },
     "source": "Claude 起草"
@@ -3844,7 +4098,7 @@ window.PROGRAM_DATA = {
    "viz": {
     "x": 2,
     "y": 0,
-    "xNote": "選一個方向",
+    "xNote": "兩軌都要修課，專業認定一軌",
     "hard": "x：群B 要修三軌中的兩軌，但三軌是同一種分法（議題 SS、GG＋方法 DA），不是「議題＋地區」那種兩種分法，所以給 2；語言：校定英文等通識規定不在這兩份資料裡，填原文沒寫；總結專題：必修和群修沒有，Capstone 課（移民工研究實作、社會創新設計實作、AI 微學程兩門實作）是選修",
     "cells": {
      "選方向": {
@@ -3889,44 +4143,50 @@ window.PROGRAM_DATA = {
    {
     "id": "T1",
     "name": "發展與永續",
-    "x": -0.1058,
-    "y": 0.3786
+    "x": 0.0699,
+    "y": -0.1981
    },
    {
     "id": "T2",
     "name": "治理、安全與和平",
-    "x": 0.0131,
-    "y": 0.1273
+    "x": -0.0051,
+    "y": -0.1122
    },
    {
     "id": "T3",
     "name": "人權、正義與法律",
-    "x": -0.4543,
-    "y": 0.0042
+    "x": -0.0054,
+    "y": -0.1549
    },
    {
     "id": "T4",
     "name": "文化、社會與認同",
-    "x": -0.0938,
-    "y": 0.0671
+    "x": 0.0396,
+    "y": -0.0928
    },
    {
     "id": "T5",
     "name": "經濟與商業",
-    "x": 0.1228,
-    "y": 0.0587
+    "x": -0.2656,
+    "y": -0.0346
    },
    {
     "id": "T6",
     "name": "地區研究",
-    "x": -0.2885,
-    "y": -0.7806
+    "x": -0.4113,
+    "y": 0.1213
    },
    {
     "id": "T7",
     "name": "科技、資料與 AI",
-    "x": 1.5299,
-    "y": -0.2272
+    "x": 0.1343,
+    "y": 0.9494
+   },
+   {
+    "id": "T8",
+    "name": "創新與社會創業",
+    "x": 1.7519,
+    "y": -0.0317
    }
   ],
   "schools": [
@@ -3943,7 +4203,8 @@ window.PROGRAM_DATA = {
      "T4": 2,
      "T5": 1,
      "T6": 0,
-     "T7": 2
+     "T7": 2,
+     "T8": 1
     },
     "basis": {
      "T1": "SS軌＋永續轉型微學程",
@@ -3952,10 +4213,11 @@ window.PROGRAM_DATA = {
      "T4": "SS軌（人類學、社會學等）",
      "T5": "經濟學必修",
      "T6": "沒有",
-     "T7": "DA軌＋AI微學程"
+     "T7": "DA軌＋AI微學程",
+     "T8": "設計思維、國際創新管理等9門"
     },
-    "x": 0.5465,
-    "y": 0.229,
+    "x": 0.4596,
+    "y": 0.2707,
     "onMap": true,
     "source": "使用者確認",
     "sim": null
@@ -3973,7 +4235,8 @@ window.PROGRAM_DATA = {
      "T4": 1,
      "T5": 1,
      "T6": 2,
-     "T7": 0
+     "T7": 1,
+     "T8": 0
     },
     "basis": {
      "T1": "建議路徑：政經與永續發展",
@@ -3982,13 +4245,14 @@ window.PROGRAM_DATA = {
      "T4": "建議路徑：全球文化",
      "T5": "核心：全球經濟與發展",
      "T6": "地區7選1",
-     "T7": "沒有"
+     "T7": "建議路徑課單有 4 門科技與社會課",
+     "T8": "沒有創新或創業課"
     },
-    "x": -0.363,
-    "y": -0.4012,
+    "x": -0.2758,
+    "y": 0.256,
     "onMap": true,
     "source": "Claude 起草",
-    "sim": 0.6285
+    "sim": 0.7255
    },
    {
     "id": "N02",
@@ -3997,28 +4261,30 @@ window.PROGRAM_DATA = {
     "school": "UCLA",
     "name": "Global Studies",
     "scores": {
-     "T1": 0,
+     "T1": 1,
      "T2": 1,
-     "T3": 0,
+     "T3": 1,
      "T4": 1,
      "T5": 1,
-     "T6": 0,
-     "T7": 0
+     "T6": 1,
+     "T7": 0,
+     "T8": 0
     },
     "basis": {
-     "T1": "沒有",
+     "T1": "選修清單有 4 門以上環境、發展課",
      "T2": "治理與衝突支柱（都要修）",
-     "T3": "沒有",
+     "T3": "選修有人權、國際法課3門",
      "T4": "文化與社會支柱（都要修）",
      "T5": "市場與資源支柱（都要修）",
-     "T6": "沒有",
-     "T7": "沒有"
+     "T6": "文化選修有日、中、東南亞、韓國課",
+     "T7": "沒有",
+     "T8": "沒有創新或創業課"
     },
-    "x": 0.0325,
-    "y": 0.2561,
+    "x": -0.2486,
+    "y": -0.2683,
     "onMap": true,
     "source": "Claude 起草",
-    "sim": 0.6804
+    "sim": 0.7493
    },
    {
     "id": "N03",
@@ -4033,7 +4299,8 @@ window.PROGRAM_DATA = {
      "T4": 2,
      "T5": 1,
      "T6": 2,
-     "T7": 0
+     "T7": 1,
+     "T8": 0
     },
     "basis": {
      "T1": "concentration：全球發展",
@@ -4042,13 +4309,14 @@ window.PROGRAM_DATA = {
      "T4": "concentration：社會與文化",
      "T5": "經濟學必修",
      "T6": "地區5選1",
-     "T7": "沒有"
+     "T7": "社會與文化課單有 6 門科技媒體課",
+     "T8": "沒有創新或創業課"
     },
-    "x": -0.3661,
-    "y": -0.096,
+    "x": -0.1626,
+    "y": 0.0119,
     "onMap": true,
     "source": "Claude 起草",
-    "sim": 0.7715
+    "sim": 0.8315
    },
    {
     "id": "N04",
@@ -4063,7 +4331,8 @@ window.PROGRAM_DATA = {
      "T4": 2,
      "T5": 2,
      "T6": 2,
-     "T7": 0
+     "T7": 0,
+     "T8": 0
     },
     "basis": {
      "T1": "主題：經濟發展、健康環境",
@@ -4072,13 +4341,14 @@ window.PROGRAM_DATA = {
      "T4": "主題：跨國文化與認同",
      "T5": "主題：全球經濟貿易發展",
      "T6": "地區6選1",
-     "T7": "沒有"
+     "T7": "沒有",
+     "T8": "原文沒寫創新課群，只有 1 門"
     },
-    "x": -0.3119,
-    "y": -0.0732,
+    "x": -0.2486,
+    "y": -0.2683,
     "onMap": true,
     "source": "Claude 起草",
-    "sim": 0.7698
+    "sim": 0.7493
    },
    {
     "id": "N05",
@@ -4087,28 +4357,30 @@ window.PROGRAM_DATA = {
     "school": "UW–Madison",
     "name": "International Studies",
     "scores": {
-     "T1": 0,
+     "T1": 1,
      "T2": 2,
      "T3": 2,
      "T4": 2,
      "T5": 2,
      "T6": 1,
-     "T7": 0
+     "T7": 1,
+     "T8": 0
     },
     "basis": {
-     "T1": "沒有",
+     "T1": "INTL ST 有發展、環境、健康課",
      "T2": "option：全球安全、政策",
      "T3": "option：人權與人道",
      "T4": "option：全球化時代的文化",
      "T5": "option：全球經濟的政策",
      "T6": "區域基礎課2門必修",
-     "T7": "沒有"
+     "T7": "文化 option 選修有 4 門科技課",
+     "T8": "原文沒寫創新課群，只有 1 門"
     },
-    "x": -0.2869,
-    "y": -0.0897,
+    "x": -0.1596,
+    "y": 0.026,
     "onMap": true,
     "source": "Claude 起草",
-    "sim": 0.686
+    "sim": 0.8421
    },
    {
     "id": "N06",
@@ -4121,24 +4393,26 @@ window.PROGRAM_DATA = {
      "T2": 1,
      "T3": 1,
      "T4": 1,
-     "T5": 0,
+     "T5": 1,
      "T6": 0,
-     "T7": 0
+     "T7": 0,
+     "T8": 0
     },
     "basis": {
      "T1": "主題：健康環境、發展",
      "T2": "主題：和平衝突、外交安全",
      "T3": "主題：人權與國際法",
      "T4": "主題：文化與政治",
-     "T5": "沒有",
+     "T5": "進階選修有 4 門政經投資課",
      "T6": "沒有",
-     "T7": "沒有"
+     "T7": "沒有",
+     "T8": "沒有創新或創業課"
     },
-    "x": -0.3717,
-    "y": 0.438,
+    "x": -0.086,
+    "y": -0.4048,
     "onMap": true,
     "source": "Claude 起草",
-    "sim": 0.825
+    "sim": 0.8208
    },
    {
     "id": "N08",
@@ -4150,25 +4424,27 @@ window.PROGRAM_DATA = {
      "T1": 2,
      "T2": 2,
      "T3": 2,
-     "T4": 0,
+     "T4": 1,
      "T5": 1,
-     "T6": 0,
-     "T7": 0
+     "T6": 1,
+     "T7": 1,
+     "T8": 0
     },
     "basis": {
      "T1": "學院有全球健康證書",
      "T2": "學院有Grand Strategy學程",
      "T3": "學院有人權證書",
-     "T4": "沒有",
+     "T4": "選修有移民、族群課多門",
      "T5": "個經、總經必修",
-     "T6": "沒有",
-     "T7": "沒有"
+     "T6": "選修有中國、中東、南亞課",
+     "T7": "選修有AI、科技與戰爭課",
+     "T8": "沒有（只1門創意課）"
     },
-    "x": -0.322,
-    "y": 0.4679,
+    "x": -0.0992,
+    "y": 0.0045,
     "onMap": true,
     "source": "Claude 起草",
-    "sim": 0.7191
+    "sim": 0.8603
    },
    {
     "id": "N09",
@@ -4183,7 +4459,8 @@ window.PROGRAM_DATA = {
      "T4": 2,
      "T5": 2,
      "T6": 2,
-     "T7": 0
+     "T7": 0,
+     "T8": 1
     },
     "basis": {
      "T1": "方向：健康、環境正義",
@@ -4192,13 +4469,46 @@ window.PROGRAM_DATA = {
      "T4": "方向：文化、移民等",
      "T5": "方向：全球政經",
      "T6": "地區7個concentration",
-     "T7": "沒有"
+     "T7": "沒有",
+     "T8": "海外方向有3門社會創業課"
     },
-    "x": -0.3119,
-    "y": -0.0732,
+    "x": 0.1184,
+    "y": -0.256,
     "onMap": true,
     "source": "Claude 起草",
-    "sim": 0.7698
+    "sim": 0.78
+   },
+   {
+    "id": "N10",
+    "home": false,
+    "region": "北美",
+    "school": "Arizona State University",
+    "name": "Global Studies",
+    "scores": {
+     "T1": 1,
+     "T2": 1,
+     "T3": 1,
+     "T4": 1,
+     "T5": 1,
+     "T6": 1,
+     "T7": 0,
+     "T8": 0
+    },
+    "basis": {
+     "T1": "必修環境發展移民track課群",
+     "T2": "必修衝突合作人權track課群",
+     "T3": "track有人權正義國際刑法課",
+     "T4": "SGS文化、跨文化、移民課3門以上",
+     "T5": "SGS經濟發展、貿易、市場課",
+     "T6": "SGS東南亞、南亞、非洲課4門",
+     "T7": "沒有（SGS 401統計屬方法）",
+     "T8": "沒有"
+    },
+    "x": -0.2486,
+    "y": -0.2683,
+    "onMap": true,
+    "source": "Claude 起草",
+    "sim": 0.7493
    },
    {
     "id": "N13",
@@ -4213,7 +4523,8 @@ window.PROGRAM_DATA = {
      "T4": 2,
      "T5": 2,
      "T6": 2,
-     "T7": 0
+     "T7": 1,
+     "T8": 0
     },
     "basis": {
      "T1": "方向：發展、環境",
@@ -4222,13 +4533,14 @@ window.PROGRAM_DATA = {
      "T4": "方向：文化、性別等",
      "T5": "方向：國際經濟政策",
      "T6": "非洲、歐俄、拉美方向",
-     "T7": "沒有"
+     "T7": "媒體方向進階核心有 3 門數位網路課",
+     "T8": "沒有創新或創業課"
     },
-    "x": -0.3119,
-    "y": -0.0732,
+    "x": -0.2028,
+    "y": 0.0018,
     "onMap": true,
     "source": "Claude 起草",
-    "sim": 0.7698
+    "sim": 0.8259
    },
    {
     "id": "N14",
@@ -4239,26 +4551,60 @@ window.PROGRAM_DATA = {
     "scores": {
      "T1": 2,
      "T2": 2,
-     "T3": 0,
+     "T3": 1,
      "T4": 2,
-     "T5": 2,
+     "T5": 0,
      "T6": 0,
-     "T7": 0
+     "T7": 0,
+     "T8": 2
     },
     "basis": {
      "T1": "concentration：發展與永續",
      "T2": "concentration：和平與衝突",
-     "T3": "沒有",
+     "T3": "GS 有正義、人權、人道法課 4 門",
      "T4": "concentration：文化與認同",
-     "T5": "系上辦社會創業輔系",
+     "T5": "原文沒寫經濟課群，只有 1 門",
      "T6": "沒有",
-     "T7": "沒有"
+     "T7": "沒有",
+     "T8": "系上辦社會創業與創新Option"
     },
-    "x": -0.037,
-    "y": 0.4794,
+    "x": 1.0634,
+    "y": -0.3888,
     "onMap": true,
     "source": "Claude 起草",
-    "sim": 0.825
+    "sim": 0.8346
+   },
+   {
+    "id": "N15",
+    "home": false,
+    "region": "北美",
+    "school": "Arizona State University",
+    "name": "Creative Foresight and Futures（原名 Innovation in Society）",
+    "scores": {
+     "T1": 1,
+     "T2": 1,
+     "T3": 1,
+     "T4": 1,
+     "T5": 0,
+     "T6": 0,
+     "T7": 2,
+     "T8": 2
+    },
+    "basis": {
+     "T1": "FIS能源、環境正義、全球發展課",
+     "T2": "FIS科技政策、新興科技治理課",
+     "T3": "FIS與JUS正義、不平等課",
+     "T4": "CCC選修15學分含文化語言",
+     "T5": "沒有明確經濟課群（2026）",
+     "T6": "沒有",
+     "T7": "學位本身：科技如何影響社會",
+     "T8": "學位本身：創新、前瞻、設計"
+    },
+    "x": 1.2493,
+    "y": 0.5456,
+    "onMap": true,
+    "source": "Claude 起草",
+    "sim": 0.8609
    },
    {
     "id": "U01",
@@ -4269,26 +4615,28 @@ window.PROGRAM_DATA = {
     "scores": {
      "T1": 1,
      "T2": 1,
-     "T3": 0,
-     "T4": 0,
+     "T3": 1,
+     "T4": 1,
      "T5": 1,
-     "T6": 0,
-     "T7": 0
+     "T6": 1,
+     "T7": 1,
+     "T8": 1
     },
     "basis": {
      "T1": "必修：環境危機",
      "T2": "必修：國際關係兩門",
-     "T3": "沒有",
-     "T4": "沒有",
-     "T5": "必修：社會企業",
-     "T6": "沒有",
-     "T7": "沒有"
+     "T3": "選修有HU100、GV543等人權法律課",
+     "T4": "選修有SC233、SC164等社會文化課",
+     "T5": "選修有EC111、EC120等經濟課",
+     "T6": "選修有美國、非洲、歐洲、拉美地區課",
+     "T7": "選修有CS202、LT412等AI課",
+     "T8": "必修CS200社會企業"
     },
-    "x": 0.0232,
-    "y": 0.5714,
+    "x": 0.4222,
+    "y": 0.1907,
     "onMap": true,
     "source": "Claude 起草",
-    "sim": 0.6804
+    "sim": 0.8922
    },
    {
     "id": "U03",
@@ -4300,25 +4648,27 @@ window.PROGRAM_DATA = {
      "T1": 2,
      "T2": 2,
      "T3": 1,
-     "T4": 0,
+     "T4": 1,
      "T5": 1,
      "T6": 0,
-     "T7": 0
+     "T7": 0,
+     "T8": 1
     },
     "basis": {
      "T1": "學位本身是發展研究",
      "T2": "學位本身是國際關係",
      "T3": "必修：社會正義與發展",
-     "T4": "沒有",
+     "T4": "選修有性別種族、認同等5門",
      "T5": "必修：全球資本主義等",
      "T6": "沒有",
-     "T7": "沒有"
+     "T7": "沒有",
+     "T8": "一年級核心課名含Innovations"
     },
-    "x": -0.1999,
-    "y": 0.5438,
+    "x": 0.5325,
+    "y": -0.399,
     "onMap": true,
     "source": "Claude 起草",
-    "sim": 0.7454
+    "sim": 0.8609
    },
    {
     "id": "U06",
@@ -4333,7 +4683,8 @@ window.PROGRAM_DATA = {
      "T4": 2,
      "T5": 1,
      "T6": 0,
-     "T7": 0
+     "T7": 0,
+     "T8": 0
     },
     "basis": {
      "T1": "學位本身是永續發展",
@@ -4342,13 +4693,14 @@ window.PROGRAM_DATA = {
      "T4": "議題核心：不平等",
      "T5": "必修：永續經濟原理",
      "T6": "沒有",
-     "T7": "沒有"
+     "T7": "沒有",
+     "T8": "沒有：只有DI101、DI106兩門"
     },
-    "x": -0.1018,
-    "y": 0.5451,
+    "x": -0.0222,
+    "y": -0.4148,
     "onMap": true,
     "source": "Claude 起草",
-    "sim": 0.8199
+    "sim": 0.798
    },
    {
     "id": "E01",
@@ -4363,7 +4715,8 @@ window.PROGRAM_DATA = {
      "T4": 1,
      "T5": 1,
      "T6": 2,
-     "T7": 1
+     "T7": 1,
+     "T8": 0
     },
     "basis": {
      "T1": "沒有",
@@ -4372,13 +4725,14 @@ window.PROGRAM_DATA = {
      "T4": "必修：文化研究",
      "T5": "必修：經濟學、國際政經",
      "T6": "地區8選1",
-     "T7": "必修：數位人文"
+     "T7": "必修：數位人文",
+     "T8": "沒有"
     },
-    "x": 0.3848,
-    "y": -0.7767,
+    "x": -0.3956,
+    "y": 0.5423,
     "onMap": true,
     "source": "Claude 起草",
-    "sim": 0.5833
+    "sim": 0.5678
    },
    {
     "id": "E02",
@@ -4393,7 +4747,8 @@ window.PROGRAM_DATA = {
      "T4": 1,
      "T5": 1,
      "T6": 0,
-     "T7": 0
+     "T7": 0,
+     "T8": 0
     },
     "basis": {
      "T1": "主題學期：環境與經濟",
@@ -4402,13 +4757,14 @@ window.PROGRAM_DATA = {
      "T4": "主題學期：移民、信仰",
      "T5": "主題學期：環境與經濟",
      "T6": "沒有",
-     "T7": "沒有"
+     "T7": "沒有",
+     "T8": "沒有：課表無創新課"
     },
-    "x": -0.2404,
-    "y": 0.3861,
+    "x": -0.086,
+    "y": -0.4048,
     "onMap": true,
     "source": "Claude 起草",
-    "sim": 0.8433
+    "sim": 0.8208
    },
    {
     "id": "E03",
@@ -4423,7 +4779,8 @@ window.PROGRAM_DATA = {
      "T4": 2,
      "T5": 2,
      "T6": 2,
-     "T7": 1
+     "T7": 1,
+     "T8": 0
     },
     "basis": {
      "T1": "主題認證：海洋",
@@ -4432,13 +4789,14 @@ window.PROGRAM_DATA = {
      "T4": "major：社會學、歷史",
      "T5": "major：經濟學",
      "T6": "校區地區minor",
-     "T7": "共同核心含數位議題"
+     "T7": "共同核心含數位議題",
+     "T8": "沒有：原文無創新創業課"
     },
-    "x": -0.0149,
-    "y": -0.1206,
+    "x": -0.2028,
+    "y": 0.0018,
     "onMap": true,
     "source": "Claude 起草",
-    "sim": 0.8485
+    "sim": 0.8259
    },
    {
     "id": "A01",
@@ -4452,8 +4810,9 @@ window.PROGRAM_DATA = {
      "T3": 0,
      "T4": 1,
      "T5": 2,
-     "T6": 0,
-     "T7": 0
+     "T6": 1,
+     "T7": 0,
+     "T8": 1
     },
     "basis": {
      "T1": "領域：社會與永續",
@@ -4461,14 +4820,15 @@ window.PROGRAM_DATA = {
      "T3": "沒有",
      "T4": "領域：跨文化溝通",
      "T5": "全球政經專業學分學程",
-     "T6": "沒有",
-     "T7": "沒有"
+     "T6": "附表C有東亞課5門以上",
+     "T7": "沒有",
+     "T8": "領域：國際企業與創新發展"
     },
-    "x": 0.0279,
-    "y": 0.4138,
+    "x": 0.2933,
+    "y": -0.2113,
     "onMap": true,
     "source": "Claude 起草",
-    "sim": 0.7454
+    "sim": 0.7285
    },
    {
     "id": "A03",
@@ -4477,28 +4837,30 @@ window.PROGRAM_DATA = {
     "school": "淡江大學",
     "name": "全球政治經濟學系全英語學士班（Department of Global Political Economy）",
     "scores": {
-     "T1": 0,
+     "T1": 1,
      "T2": 1,
      "T3": 1,
      "T4": 0,
      "T5": 1,
      "T6": 1,
-     "T7": 1
+     "T7": 1,
+     "T8": 0
     },
     "basis": {
-     "T1": "沒有",
+     "T1": "有全球環境政治、發展社會學等",
      "T2": "E群：國際關係與全球議題",
      "T3": "D群：人權與全球化",
      "T4": "沒有",
      "T5": "B、C群：經濟理論與實務",
      "T6": "A群、F群：區域研究",
-     "T7": "AI應用課程群"
+     "T7": "AI應用課程群",
+     "T8": "沒有：只有全球新創產業一門"
     },
-    "x": 0.4283,
-    "y": -0.4964,
+    "x": -0.2079,
+    "y": 0.3251,
     "onMap": true,
     "source": "Claude 起草",
-    "sim": 0.6325
+    "sim": 0.7493
    },
    {
     "id": "A04",
@@ -4513,7 +4875,8 @@ window.PROGRAM_DATA = {
      "T4": 2,
      "T5": 2,
      "T6": 2,
-     "T7": 1
+     "T7": 1,
+     "T8": 0
     },
     "basis": {
      "T1": "證書：國際發展",
@@ -4522,13 +4885,14 @@ window.PROGRAM_DATA = {
      "T4": "證書：歷史、文學",
      "T5": "證書：國際發展政經",
      "T6": "證書：歐洲研究",
-     "T7": "統計和資料科學必修"
+     "T7": "MI208人工智慧、資料科學課多門",
+     "T8": "沒有：設計創新課只有2門"
     },
-    "x": 0.0718,
-    "y": -0.1317,
+    "x": -0.2186,
+    "y": 0.0461,
     "onMap": true,
     "source": "Claude 起草",
-    "sim": 0.8543
+    "sim": 0.8315
    },
    {
     "id": "A05",
@@ -4539,26 +4903,28 @@ window.PROGRAM_DATA = {
     "scores": {
      "T1": 2,
      "T2": 2,
-     "T3": 0,
-     "T4": 0,
-     "T5": 0,
+     "T3": 1,
+     "T4": 1,
+     "T5": 1,
      "T6": 2,
-     "T7": 0
+     "T7": 0,
+     "T8": 0
     },
     "basis": {
      "T1": "領域：市民社會與國際協力",
      "T2": "領域：國際政治",
-     "T3": "沒有",
-     "T4": "沒有",
-     "T5": "沒有",
+     "T3": "有國際人權、亞洲人權等3門",
+     "T4": "市民社會群有社會學、文化課多門",
+     "T5": "有國際經濟學、開發經濟學等",
      "T6": "領域：亞洲、中東非洲",
-     "T7": "沒有"
+     "T7": "沒有",
+     "T8": "沒有：開講科目無創新課"
     },
-    "x": -0.2948,
-    "y": -0.2779,
+    "x": -0.2651,
+    "y": -0.2506,
     "onMap": true,
     "source": "Claude 起草",
-    "sim": 0.5443
+    "sim": 0.7108
    },
    {
     "id": "A06",
@@ -4573,7 +4939,8 @@ window.PROGRAM_DATA = {
      "T4": 1,
      "T5": 1,
      "T6": 2,
-     "T7": 1
+     "T7": 1,
+     "T8": 0
     },
     "basis": {
      "T1": "沒有（只零星2～3門）",
@@ -4582,13 +4949,14 @@ window.PROGRAM_DATA = {
      "T4": "學科：社會學、文化研究",
      "T5": "學科：經濟、經營、行銷",
      "T6": "雙學位是亞太事務學士",
-     "T7": "學科：資料科學與AI"
+     "T7": "學科：資料科學與AI",
+     "T8": "沒有：只BAIS1001一門創新課"
     },
-    "x": 0.3848,
-    "y": -0.7767,
+    "x": -0.3956,
+    "y": 0.5423,
     "onMap": true,
     "source": "Claude 起草",
-    "sim": 0.5833
+    "sim": 0.5678
    },
    {
     "id": "A07",
@@ -4597,28 +4965,30 @@ window.PROGRAM_DATA = {
     "school": "Yonsei University, Underwood International College (UIC)",
     "name": "International Studies (IS) major（Underwood Division）",
     "scores": {
-     "T1": 0,
+     "T1": 1,
      "T2": 1,
-     "T3": 0,
-     "T4": 0,
+     "T3": 1,
+     "T4": 1,
      "T5": 1,
-     "T6": 0,
-     "T7": 2
+     "T6": 1,
+     "T7": 2,
+     "T8": 0
     },
     "basis": {
-     "T1": "沒有",
-     "T2": "必修：國際關係理論",
-     "T3": "沒有",
-     "T4": "沒有",
-     "T5": "必修：國際經濟",
-     "T6": "沒有",
-     "T7": "可加修AI Concentration"
+     "T1": "SDC永續發展課4門以上",
+     "T2": "選修有ISM2124等安全治理課",
+     "T3": "國際法、人權課8門以上",
+     "T4": "文化全球化、移民課4門",
+     "T5": "經濟學入門＋國際經濟選修",
+     "T6": "東亞、東協、歐盟等地區課多門",
+     "T7": "可加修AI Concentration",
+     "T8": "沒有：只SDC4002一門社會創新課"
     },
-    "x": 1.8537,
-    "y": -0.2037,
+    "x": -0.0998,
+    "y": 0.6096,
     "onMap": true,
     "source": "Claude 起草",
-    "sim": 0.6736
+    "sim": 0.8706
    },
    {
     "id": "A08",
@@ -4629,26 +4999,28 @@ window.PROGRAM_DATA = {
     "scores": {
      "T1": 2,
      "T2": 2,
-     "T3": 0,
-     "T4": 0,
+     "T3": 1,
+     "T4": 1,
      "T5": 2,
-     "T6": 0,
-     "T7": 2
+     "T6": 1,
+     "T7": 2,
+     "T8": 0
     },
     "basis": {
      "T1": "concentration：國際發展合作",
      "T2": "concentration：國際政治",
-     "T3": "沒有",
-     "T4": "沒有",
+     "T3": "國際法、人權課6門",
+     "T4": "DISS140等文化課剛好3門",
      "T5": "concentration：國際商貿",
-     "T6": "沒有",
-     "T7": "微學位：國際研究資料科學"
+     "T6": "DISS242–245等地區課多門",
+     "T7": "微學位：國際研究資料科學",
+     "T8": "沒有：課表無創新創業課"
     },
-    "x": 0.9049,
-    "y": 0.2561,
+    "x": -0.1197,
+    "y": 0.3362,
     "onMap": true,
     "source": "Claude 起草",
-    "sim": 0.825
+    "sim": 0.8947
    },
    {
     "id": "A10",
@@ -4662,8 +5034,9 @@ window.PROGRAM_DATA = {
      "T3": 0,
      "T4": 1,
      "T5": 1,
-     "T6": 0,
-     "T7": 1
+     "T6": 1,
+     "T7": 1,
+     "T8": 0
     },
     "basis": {
      "T1": "群組：行星健康",
@@ -4671,14 +5044,15 @@ window.PROGRAM_DATA = {
      "T3": "沒有",
      "T4": "群組：媒體與流行文化",
      "T5": "群組：全球經濟",
-     "T6": "沒有",
-     "T7": "群組：量化方法"
+     "T6": "政治群有5門地區課",
+     "T7": "群組：量化方法",
+     "T8": "沒有（只2門學院套裝課）"
     },
-    "x": 0.6804,
-    "y": 0.2456,
+    "x": -0.1885,
+    "y": 0.3605,
     "onMap": true,
     "source": "Claude 起草",
-    "sim": 0.9487
+    "sim": 0.8429
    },
    {
     "id": "A11",
@@ -4693,7 +5067,8 @@ window.PROGRAM_DATA = {
      "T4": 1,
      "T5": 1,
      "T6": 2,
-     "T7": 0
+     "T7": 0,
+     "T8": 0
     },
     "basis": {
      "T1": "stream：發展研究",
@@ -4702,13 +5077,14 @@ window.PROGRAM_DATA = {
      "T4": "核心：全球社會運動",
      "T5": "核心：國際政治經濟",
      "T6": "stream：亞洲研究",
-     "T7": "沒有"
+     "T7": "沒有",
+     "T8": "沒有：主修清單無創新課"
     },
-    "x": -0.2127,
-    "y": -0.1607,
+    "x": -0.2965,
+    "y": -0.2157,
     "onMap": true,
     "source": "Claude 起草",
-    "sim": 0.6929
+    "sim": 0.6745
    },
    {
     "id": "A12",
@@ -4719,26 +5095,28 @@ window.PROGRAM_DATA = {
     "scores": {
      "T1": 2,
      "T2": 2,
-     "T3": 0,
+     "T3": 1,
      "T4": 2,
      "T5": 2,
-     "T6": 0,
-     "T7": 2
+     "T6": 1,
+     "T7": 2,
+     "T8": 0
     },
     "basis": {
      "T1": "主題軌：健康環境科技",
      "T2": "主題軌：殖民安全全球秩序",
-     "T3": "沒有",
+     "T3": "國際法、人權課4門以上",
      "T4": "主題軌：人群文化全球化",
      "T5": "主題軌：全球政治經濟",
-     "T6": "沒有",
-     "T7": "主題軌：健康環境科技"
+     "T6": "東南亞、中國、日本、南亞課多門",
+     "T7": "主題軌：健康環境科技",
+     "T8": "沒有：只TR3202創業實習一門"
     },
-    "x": 0.6804,
-    "y": 0.2456,
+    "x": -0.1012,
+    "y": 0.2818,
     "onMap": true,
     "source": "Claude 起草",
-    "sim": 0.9487
+    "sim": 0.9293
    },
    {
     "id": "P01",
@@ -4753,7 +5131,8 @@ window.PROGRAM_DATA = {
      "T4": 2,
      "T5": 2,
      "T6": 2,
-     "T7": 0
+     "T7": 0,
+     "T8": 0
     },
     "basis": {
      "T1": "沒有",
@@ -4762,13 +5141,14 @@ window.PROGRAM_DATA = {
      "T4": "第二主修：人類學、社會學",
      "T5": "第二主修：政治經濟",
      "T6": "第二主修：亞洲、歐美研究",
-     "T7": "沒有"
+     "T7": "沒有",
+     "T8": "沒有：學程10門無創新課"
     },
-    "x": -0.2442,
-    "y": -0.3544,
+    "x": -0.37,
+    "y": -0.1486,
     "onMap": true,
     "source": "Claude 起草",
-    "sim": 0.6288
+    "sim": 0.6121
    },
    {
     "id": "P02",
@@ -4783,7 +5163,8 @@ window.PROGRAM_DATA = {
      "T4": 1,
      "T5": 0,
      "T6": 0,
-     "T7": 0
+     "T7": 0,
+     "T8": 0
     },
     "basis": {
      "T1": "選修組：環境與氣候",
@@ -4792,13 +5173,14 @@ window.PROGRAM_DATA = {
      "T4": "選修組：文化移動認同",
      "T5": "沒有",
      "T6": "沒有",
-     "T7": "沒有"
+     "T7": "沒有",
+     "T8": "沒有：無創新創業課"
     },
-    "x": -0.3717,
-    "y": 0.438,
+    "x": 0.0639,
+    "y": -0.4765,
     "onMap": true,
     "source": "Claude 起草",
-    "sim": 0.825
+    "sim": 0.803
    },
    {
     "id": "P03",
@@ -4811,24 +5193,26 @@ window.PROGRAM_DATA = {
      "T2": 2,
      "T3": 2,
      "T4": 2,
-     "T5": 2,
+     "T5": 1,
      "T6": 2,
-     "T7": 1
+     "T7": 1,
+     "T8": 2
     },
     "basis": {
      "T1": "major：發展與社會公平",
      "T2": "major：全球政治",
      "T3": "副修：法律、爭端解決",
      "T4": "major：語言與跨文化",
-     "T5": "副修：社會影響（社企）",
+     "T5": "必修SOCU2112全球政治經濟",
      "T6": "副修：亞洲媒體與文化",
-     "T7": "必修：數位衝擊"
+     "T7": "必修：數位衝擊",
+     "T8": "副修Social Impact含社企創新"
     },
-    "x": -0.0149,
-    "y": -0.1206,
+    "x": 0.5067,
+    "y": -0.0053,
     "onMap": true,
     "source": "Claude 起草",
-    "sim": 0.8485
+    "sim": 0.8549
    },
    {
     "id": "P05",
@@ -4843,7 +5227,8 @@ window.PROGRAM_DATA = {
      "T4": 0,
      "T5": 2,
      "T6": 2,
-     "T7": 0
+     "T7": 0,
+     "T8": 0
     },
     "basis": {
      "T1": "major：環境與永續發展",
@@ -4852,24 +5237,25 @@ window.PROGRAM_DATA = {
      "T4": "沒有",
      "T5": "major：IR與商業",
      "T6": "必修地區研究3門",
-     "T7": "沒有"
+     "T7": "沒有",
+     "T8": "沒有：課表無創新創業課"
     },
-    "x": -0.3308,
-    "y": -0.1285,
+    "x": -0.3188,
+    "y": -0.2586,
     "onMap": true,
     "source": "Claude 起草",
-    "sim": 0.6325
+    "sim": 0.6156
    }
   ],
   "explained": [
-   0.4046,
-   0.2364
+   0.4228,
+   0.2415
   ],
   "excluded": [],
   "similar": [
-   "A10",
    "A12",
-   "A04"
+   "A08",
+   "U01"
   ],
   "note": "S5 議題編碼（Claude 起草，未經使用者確認）。分數：2＝正式方向、1＝有課程群組或全體必修專門課、0＝沒有或原文沒寫。地圖座標由對應分析算出（對稱圖，學校和議題都用主座標），不是人定的。",
   "date": "2026-12-18"

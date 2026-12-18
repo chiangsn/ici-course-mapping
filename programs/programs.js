@@ -131,6 +131,7 @@
   }
   if (D.viz) {
     $("vizA").hidden = false; $("vizB").hidden = false;
+    $("vizChart").setAttribute("aria-label", D.programs.length + (D.viz.home ? 1 : 0) + " 個學程的二軸定位圖");
     Viz.legendRegions($("regionLegend"), D);
     Viz.legendCells($("cellLegend"), D);
     Viz.chart($("vizChart"), $("vizTip"), D, selectProg);
@@ -144,6 +145,7 @@
         var p = byId[v.getAttribute("data-prog")] || (D.viz.home && D.viz.home.id === v.getAttribute("data-prog") ? D.viz.home : null), col = v.getAttribute("data-col");
         $("vizInfo").hidden = false;
         $("vizInfo").innerHTML = "<b>" + esc(p.short + "・" + col + "：" + v.getAttribute("data-v")) + "</b>　依據：" + esc(p.viz.cells[col].basis || "（沒有寫）") +
+          (col === "選方向" && p.viz.xNote ? "<br><span class='note'>A 圖橫軸：" + p.viz.x + "（" + esc(p.viz.xNote) + "）</span>" : "") +
           (col === "選方向" && p.viz.hard ? "<br><span class='note'>難分類說明：" + esc(p.viz.hard) + "</span>" : "");
         vstate.hl = p.id; [].forEach.call(document.querySelectorAll("#vizMatrix tr[data-row]"), function (r) { r.classList.toggle("hl", r.getAttribute("data-row") === p.id); });
       }
@@ -151,7 +153,13 @@
   }
   // ---- 議題地圖＋雷達圖（第二十二段，D-46）：S5 的議題編碼有進資料檔才畫 ----
   if (D.issues) {
-    var iss = D.issues, picks = [iss.similar[0], ""];
+    var iss = D.issues, picks = [iss.similar[0], ""], nT = iss.topics.length;
+    // 議題數、學校數跟著資料（第二十三段：S5 第七段變 8 類、32 所）
+    [].forEach.call(document.querySelectorAll("#vizC .n-topics"), function (e) { e.textContent = nT; });
+    [].forEach.call(document.querySelectorAll("#vizC .n-schools-other"), function (e) { e.textContent = iss.schools.filter(function (s) { return s.onMap && !s.home; }).length; });
+    [].forEach.call(document.querySelectorAll("#vizC .n-schools"), function (e) { e.textContent = iss.schools.filter(function (s) { return s.onMap; }).length; });
+    $("issueMap").setAttribute("aria-label", iss.schools.filter(function (s) { return s.onMap; }).length + " 所學校和 " + nT + " 個議題的議題地圖");
+    $("radarChart").setAttribute("aria-label", "ICI 和比較學校在 " + nT + " 個議題的分數雷達圖");
     var homeId = iss.schools.filter(function (s) { return s.home; })[0].id;
     var shortOf = function (s) { return byId[s.id] ? byId[s.id].short : s.school; };
     var others = iss.schools.filter(function (s) { return !s.home; }).slice()
@@ -170,15 +178,15 @@
     $("radarPick1").addEventListener("change", function () { picks[0] = this.value; if (picks[1] === picks[0]) picks[1] = ""; drawRadar(); });
     $("radarPick2").addEventListener("change", function () { picks[1] = this.value === picks[0] ? "" : this.value; drawRadar(); });
     $("vizC").hidden = false;
-    Viz.legendRegions($("issueLegend"), D);
+    Viz.legendIssues($("issueLegend"), D);
     Viz.issueMap($("issueMap"), $("issueTip"), D, function (id) {
       if (id === homeId) return;   // ICI 本來就固定在雷達圖上
       picks[0] = id; if (picks[1] === id) picks[1] = ""; drawRadar();
     });
     var ex = iss.explained || [0, 0];
     $("issueExplained").textContent = "這張圖的兩條軸合計解釋了分數差異的 " + ((ex[0] + ex[1]) * 100).toFixed(1) + "%（橫軸 " + (ex[0] * 100).toFixed(1) + "%、縱軸 " + (ex[1] * 100).toFixed(1) + "%），所以是近似的位置。" +
-      (iss.excluded.length ? "7 類分數全是 0、沒畫進圖的學校：" + iss.excluded.map(function (id) { return byId[id] ? byId[id].short : id; }).join("、") + "。" : "");
-    $("radarDefault").textContent = "預設疊的是 7 類分數跟 ICI 最像的 " + shortOf(iss.schools.filter(function (s) { return s.id === iss.similar[0]; })[0]) + "。";
+      (iss.excluded.length ? nT + " 類分數全是 0、沒畫進圖的學校：" + iss.excluded.map(function (id) { return byId[id] ? byId[id].short : id; }).join("、") + "。" : "");
+    $("radarDefault").textContent = "預設疊的是 " + nT + " 類分數跟 ICI 最像的 " + shortOf(iss.schools.filter(function (s) { return s.id === iss.similar[0]; })[0]) + "。";
     drawRadar();
   }
   // 示範用網址：#prog-A12（直接展開那個學程）、#region=亞洲、#method=不分方向

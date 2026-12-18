@@ -77,7 +77,7 @@
     function bindPoint(c, p, cx, cy) {
         el("title", {}, c).textContent = p.school + "・" + p.name;
         function show(e) {
-          tip.innerHTML = "<b>" + esc(p.school) + "</b><br>" + esc(p.name) + "<br><span>" + esc(p.region) + "・x " + p.viz.x + "・y " + p.viz.y + "</span>";
+          tip.innerHTML = "<b>" + esc(p.school) + "</b><br>" + esc(p.name) + "<br><span>" + esc(p.region) + "・x " + p.viz.x + (p.viz.xNote ? "（" + esc(p.viz.xNote) + "）" : "") + "・y " + p.viz.y + "</span>";
           tip.hidden = false;
           var box = svg.getBoundingClientRect(), wrap = tip.parentNode.getBoundingClientRect();
           var px = box.left + cx / W * box.width - wrap.left, py = box.top + cy / H * box.height - wrap.top;
@@ -188,35 +188,10 @@
       }
       nodes.forEach(function (n) { n.x += (n.ax - n.x) * 0.02; n.y += (n.ay - n.y) * 0.02; });
     }
-    // 議題：小菱形在真正的位置，文字標籤挑一個不壓到點和其他標籤的位置
+    // 先畫學校的點（ICI 最後畫，在學校點的最上層），議題標籤牌和 ICI 標籤再畫在更上層
     var boxes = nodes.map(function (n) { return [n.x - R, n.y - R, n.x + R, n.y + R]; });
-    function hit(bx) { var o = 0; boxes.forEach(function (q) { var w = Math.min(bx[2], q[2]) - Math.max(bx[0], q[0]), h = Math.min(bx[3], q[3]) - Math.max(bx[1], q[1]); if (w > 0 && h > 0) o += w * h; });
+    function hit(bx, skip) { var o = 0; boxes.forEach(function (q) { if (skip && q === skip) return; var w = Math.min(bx[2], q[2]) - Math.max(bx[0], q[0]), h = Math.min(bx[3], q[3]) - Math.max(bx[1], q[1]); if (w > 0 && h > 0) o += w * h; });
       if (bx[0] < 2 || bx[2] > W - 2 || bx[1] < 2 || bx[3] > H - 20) o += 1e6; return o; }
-    function place(x, y, text, size, cls, gap) {
-      var w = textW(text, size), best = null;
-      var cands = [[gap, size * 0.35, "start"], [-gap, size * 0.35, "end"], [0, -gap - 2, "middle"], [0, gap + size, "middle"],
-                   [gap, -gap, "start"], [-gap, -gap, "end"], [gap, gap + size * 0.7, "start"], [-gap, gap + size * 0.7, "end"],
-                   [0, -gap - size - 4, "middle"], [0, 2 * gap + 2 * size, "middle"], [2 * gap, size * 0.35, "start"], [-2 * gap, size * 0.35, "end"]];
-      cands.forEach(function (c, k) {
-        var tx = x + c[0], ty = y + c[1], lx = c[2] === "start" ? tx : c[2] === "end" ? tx - w : tx - w / 2;
-        var bx = [lx - 2, ty - size, lx + w + 2, ty + 3], o = hit(bx) + k * 0.5;
-        if (!best || o < best.o) best = { o: o, tx: tx, ty: ty, anchor: c[2], bx: bx };
-      });
-      boxes.push(best.bx);
-      // 標籤離記號有距離時，畫一條細線連回去，才看得出是哪一個
-      var nx = Math.max(best.bx[0], Math.min(x, best.bx[2])), ny = Math.max(best.bx[1], Math.min(y, best.bx[3]));
-      if (Math.sqrt((nx - x) * (nx - x) + (ny - y) * (ny - y)) > gap - 2) el("line", { x1: x, y1: y, x2: nx.toFixed(1), y2: ny.toFixed(1), "class": "leader " + cls }, lg);
-      var t = el("text", { x: best.tx.toFixed(1), y: best.ty.toFixed(1), "text-anchor": best.anchor, "class": cls }, g); t.textContent = text;
-      return t;
-    }
-    var tg = [];
-    iss.topics.forEach(function (t) {
-      var x = px(t.x), y = py(t.y);
-      el("polygon", { points: [x, y - 6, x + 6, y, x, y + 6, x - 6, y].join(" "), "class": "topic-mk", "data-topic": t.id, "data-cx": x, "data-cy": y }, g);
-      boxes.push([x - 6, y - 6, x + 6, y + 6]);
-      tg.push(t);
-    });
-    // 先畫學校的點（ICI 最後畫，在最上層），再放標籤
     var home = null;
     nodes.forEach(function (n) {
       var s = n.s, c;
@@ -226,15 +201,53 @@
       attrs.cx = n.x.toFixed(1); attrs.cy = n.y.toFixed(1); attrs.r = R; attrs.fill = REGION_COLOR[s.region] || "#555";
       c = el("circle", attrs, g); bind(c, s, n.x, n.y);
     });
+    // ICI：放大的星號＋金黃色外框（第二十三段），和議題的標籤牌是不同形式
     if (home) {
       var n = home[0], ps = [];
-      for (var k = 0; k < 10; k++) { var a2 = Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? 6 : 14; ps.push((n.x + rr * Math.cos(a2)).toFixed(1) + "," + (n.y - rr * Math.sin(a2)).toFixed(1)); }
+      for (var k = 0; k < 10; k++) { var a2 = Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? 8 : 19; ps.push((n.x + rr * Math.cos(a2)).toFixed(1) + "," + (n.y - rr * Math.sin(a2)).toFixed(1)); }
       home[1].points = ps.join(" ");
       var st = el("polygon", home[1], g); bind(st, n.s, n.x, n.y);
-      boxes.push([n.x - 14, n.y - 14, n.x + 14, n.y + 14]);
+      boxes.push([n.x - 19, n.y - 19, n.x + 19, n.y + 19]);
     }
-    tg.forEach(function (t) { var tt = place(px(t.x), py(t.y), t.name, 14, "topic-label", 9); tt.setAttribute("data-topic", t.id); });
-    if (home) place(home[0].x, home[0].y, "ICI（本院）", 13, "home-label", 17);
+    // 議題：標籤牌（深紅底白字圓角）放在議題座標上；太擠就挪開，用引線連回座標（座標上有一個小點）
+    var top = el("g", { "class": "topics" }, g);
+    var leadG = el("g", {}, top), mkG = el("g", {}, top), badgeG = el("g", {}, top);   // 引線在最下面，標籤牌在最上面，引線不會穿過標籤牌
+    var BH = 24, BS = 15;
+    // 先把每個議題的座標點登記起來：標籤牌不能蓋住別的議題的座標（不然引線看起來像從別的牌子拉出來）
+    var anchors = {};
+    iss.topics.forEach(function (t) { var x = px(t.x), y = py(t.y); anchors[t.id] = [x - 5, y - 5, x + 5, y + 5]; boxes.push(anchors[t.id]); });
+    iss.topics.forEach(function (t) {
+      var x = px(t.x), y = py(t.y), w = textW(t.name, BS) + 16, best = null;
+      var dx = w / 2 + 10, dy = BH / 2 + 10;
+      var cands = [[0, 0], [dx, 0], [-dx, 0], [0, -dy], [0, dy], [dx, -dy], [-dx, -dy], [dx, dy], [-dx, dy],
+                   [0, -2 * dy], [0, 2 * dy], [2 * dx, 0], [-2 * dx, 0], [dx, -2 * dy], [-dx, -2 * dy], [dx, 2 * dy], [-dx, 2 * dy]];
+      cands.forEach(function (c, k) {
+        var bx = [x + c[0] - w / 2, y + c[1] - BH / 2, x + c[0] + w / 2, y + c[1] + BH / 2], o = hit(bx, anchors[t.id]) + k * 0.5;
+        if (!best || o < best.o) best = { o: o, bx: bx };
+      });
+      boxes.push(best.bx);
+      var b = best.bx, covers = x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3];
+      if (!covers) {
+        var nx = Math.max(b[0], Math.min(x, b[2])), ny = Math.max(b[1], Math.min(y, b[3]));
+        el("line", { x1: x, y1: y, x2: nx.toFixed(1), y2: ny.toFixed(1), "class": "leader" }, leadG);
+      }
+      el("circle", { cx: x, cy: y, r: 3, "class": "topic-mk", "data-topic": t.id, "data-cx": x, "data-cy": y }, mkG);
+      var tg = el("g", { "class": "topic-badge", "data-topic": t.id }, badgeG);
+      el("rect", { x: b[0].toFixed(1), y: b[1].toFixed(1), width: w.toFixed(1), height: BH, rx: 6, ry: 6 }, tg);
+      var tt = el("text", { x: ((b[0] + b[2]) / 2).toFixed(1), y: (b[1] + BH / 2 + BS * 0.36).toFixed(1), "text-anchor": "middle", "class": "topic-label", "data-topic": t.id }, tg);
+      tt.textContent = t.name;
+      el("title", {}, tg).textContent = "議題：" + t.name;
+    });
+    // ICI 的標籤：深色字、白邊（不是標籤牌）
+    if (home) {
+      var hx = home[0].x, hy = home[0].y, hw = textW("ICI（本院）", 13), hb = null;
+      [[24, 5, "start"], [-24, 5, "end"], [0, -25, "middle"], [0, 35, "middle"], [24, -16, "start"], [-24, -16, "end"], [24, 24, "start"], [-24, 24, "end"]].forEach(function (c, k) {
+        var lx = c[2] === "start" ? hx + c[0] : c[2] === "end" ? hx + c[0] - hw : hx - hw / 2, bx = [lx - 2, hy + c[1] - 13, lx + hw + 2, hy + c[1] + 3], o = hit(bx) + k * 0.5;
+        if (!hb || o < hb.o) hb = { o: o, c: c, bx: bx };
+      });
+      boxes.push(hb.bx);
+      var hl = el("text", { x: (hx + hb.c[0]).toFixed(1), y: (hy + hb.c[1]).toFixed(1), "text-anchor": hb.c[2], "class": "home-label" }, badgeG); hl.textContent = "ICI（本院）";
+    }
     function bind(c, s, cx, cy) {
       el("title", {}, c).textContent = s.school + "・" + s.name;
       function show() {
@@ -249,6 +262,16 @@
       c.addEventListener("click", function () { show(); onPick(s.id); });
       c.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(); onPick(s.id); } });
     }
+  }
+
+  function legendIssues(div, data) {
+    div.innerHTML = data.regions.map(function (r) {
+      return "<span><i class='rdot' style='background:" + (REGION_COLOR[r] || "#555") + "'></i>" + esc(r) + "</span>";
+    }).join("") +
+      "<span><b class='lg-badge'>議題名稱</b>議題</span>" +
+      "<span><svg class='lg-star' width='20' height='20' viewBox='-11 -11 22 22' aria-hidden='true'><polygon points='" +
+      (function () { var p = []; for (var k = 0; k < 10; k++) { var a = Math.PI / 2 + k * Math.PI / 5, r = k % 2 ? 4 : 9.5; p.push((r * Math.cos(a)).toFixed(1) + "," + (-r * Math.sin(a)).toFixed(1)); } return p.join(" "); })() +
+      "'/></svg>ICI（本院）</span>";
   }
 
   // ---- D 雷達圖：ICI 固定，再疊 1–2 所 ----
@@ -289,6 +312,6 @@
   }
 
 
-  root.Viz = { chart: chart, matrix: matrix, legendRegions: legendRegions, legendCells: legendCells, issueMap: issueMap, radar: radar,
+  root.Viz = { chart: chart, matrix: matrix, legendRegions: legendRegions, legendCells: legendCells, issueMap: issueMap, radar: radar, legendIssues: legendIssues,
                REGION_COLOR: REGION_COLOR, CELL: CELL, COL_CELL: COL_CELL, AI_COL: AI_COL, rank: rank };
 })(window);

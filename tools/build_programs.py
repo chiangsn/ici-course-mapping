@@ -162,6 +162,7 @@ def make_linker(alias):
     return link
 
 
+PENDING_METHOD = "比較摘要還沒分類"
 EXTRA_COL = "資料／AI 專攻"
 EXTRA_VALUES = {"正式方向": 2, "有課程群組": 1, "沒有": 0}
 
@@ -177,8 +178,8 @@ def read_issues(path, programs, viz):
         if not all(isinstance(t.get(k), (int, float)) for k in ("地圖x", "地圖y")):
             fail(f"議題 {t.get('代號')} 的座標沒有值")
         topics.append({"id": t["代號"], "name": t["類別"], "x": t["地圖x"], "y": t["地圖y"]})
-    if len(topics) != 7:
-        fail(f"議題應該是 7 個，現在是 {len(topics)} 個")
+    if len(topics) < 3 or len({t["id"] for t in topics}) != len(topics):
+        fail(f"議題的數量或代號不對：{[t['id'] for t in topics]}")   # 第二十三段：議題數跟著資料（S5 第七段變 8 類）
     tids = [t["id"] for t in topics]
     excluded = set(meta.get("不在地圖上的學校（分數全 0）") or [])
     schools, seen = [], set()
@@ -189,7 +190,7 @@ def read_issues(path, programs, viz):
         seen.add(code)
         sc = it.get("分數") or {}
         if sorted(sc) != sorted(tids) or any(sc[k] not in (0, 1, 2) for k in tids):
-            fail(f"{code} 的議題分數不對（要 7 類、只能 0／1／2）：{sc}")
+            fail(f"{code} 的議題分數不對（要 {len(tids)} 類、只能 0／1／2）：{sc}")
         allzero = not any(sc.values())
         if allzero != (code in excluded):
             fail(f"{code} 分數{'全 0 卻沒有' if allzero else '不是全 0 卻'}列在「不在地圖上的學校」")
@@ -286,9 +287,20 @@ def main():
             fail(f"比較.md 找不到第{k}節")
     methods, alias, method_of = method_table(sec["一"][1])
     codes = {p["id"] for p in programs}
-    if set(alias) != codes:
-        fail("比較.md 分法表的學校和 xlsx 對不上：少了 " + "、".join(sorted(codes - set(alias))) + "；多了 " + "、".join(sorted(set(alias) - codes)))
-    link = make_linker(alias)
+    if set(alias) - codes:
+        fail("比較.md 分法表有 xlsx 沒有的學校：" + "、".join(sorted(set(alias) - codes)))
+    # 第二十三段：xlsx 有、但比較.md 分法表還沒列的學程（例如 S5 第七段新加的 ASU 兩個）先不擋：
+    # 簡稱用「學校縮寫＋學程名」，分法歸「比較摘要還沒分類」；S5 補上分法表後重跑就會換成正式的。
+    missing = sorted(codes - set(alias))
+    if missing:
+        print("注意：比較.md 分法表還沒列 " + "、".join(missing) + "，先用暫時的簡稱、歸「" + PENDING_METHOD + "」")
+        for p in programs:
+            if p["id"] in missing:
+                abbr = "".join(ch for ch in p["school"] if ch.isupper()) or p["school"]
+                alias[p["id"]] = abbr + " " + re.split(r"[（(]", p["name"])[0].strip()
+                method_of[p["id"]] = PENDING_METHOD
+        methods.append({"name": PENDING_METHOD, "count": len(missing), "how": "S5 的比較.md 還沒把這些學程放進分法表"})
+    link = make_linker({k: v for k, v in alias.items() if k not in missing})
     for p in programs:
         p["short"] = alias[p["id"]]
         p["method"] = method_of[p["id"]]
