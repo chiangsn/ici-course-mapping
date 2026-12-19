@@ -41,7 +41,14 @@ document.getElementById("f").onload = function () { setTimeout(function () {
   R.lastIsHome = all.length && all[all.length - 1].classList.contains("home");
   R.homeLabel = (d.querySelector("#vizChart .home-label") || {}).textContent || "";
   R.legend = d.getElementById("regionLegend").textContent;
-  R.note = d.querySelector("#vizA .note").textContent;
+  // 第二十五段：橫軸文字、刻度、刻度定義、圖說、選方向顯示名稱
+  R.xTitle = (d.querySelector("#vizChart .axis") || {}).textContent;
+  R.xTicks = [].map.call(d.querySelectorAll("#vizChart .xtick"), function (t) { return [t.firstChild.nodeValue, (t.querySelector("title") || {}).textContent]; });
+  R.caption = d.getElementById("vizCaption").textContent;
+  R.capBeforeNote = d.getElementById("vizCaption").nextElementSibling === d.querySelectorAll("#vizA .note")[1];
+  R.cellLegend = d.getElementById("cellLegend").textContent;
+  R.abText = d.getElementById("vizA").textContent + d.getElementById("vizB").textContent;
+  R.note = d.querySelectorAll("#vizA .note")[1].textContent;  // 第一段是第二十五段加的圖說
   // 3. 矩陣
   function rows() { return [].map.call(d.querySelectorAll("#vizMatrix tr[data-row]"), function (tr) {
     return { id: tr.getAttribute("data-row"), hl: tr.classList.contains("hl"),
@@ -289,6 +296,18 @@ def cross(p1, p2, p3, p4):
 xs_ = [(a[0], b[0]) for i, a in enumerate(ld) for b in ld[i + 1:] if cross(a[1:3], a[3:5], b[1:3], b[3:5])]
 check("引線彼此不交叉", not xs_, xs_)
 check("滑過標籤牌 → 它的菱形、引線、標籤牌變粗（只有那一個議題）；移開就恢復", R.get("hoverOn") == ["g:T2", "line:T2", "polygon:T2", "text:T2"] and R.get("hoverLeaderW") == "3px" and R.get("hoverOff") == 0, (R.get("hoverOn"), R.get("hoverLeaderW")))
+
+print("10. 第二十五段：A 圖橫軸和「選方向」用 S5 的新文字")
+M = SRC["meta"]
+check("橫軸標題 = meta 的 x軸標題", R.get("xTitle") == M["x軸標題"], R.get("xTitle"))
+check("刻度 0–3 = meta 的 x刻度短名，滑過看得到 x刻度定義", R.get("xTicks") == [[str(i) + " " + M["x刻度短名"][str(i)], M["x刻度定義"][str(i)]] for i in range(4)], R.get("xTicks"))
+check("A 圖圖說 = meta 的 A圖圖說，放在原本那段 note 前面", R.get("caption") == M["A圖圖說"] and R.get("capBeforeNote") is True)
+dn = M["選方向顯示名稱"]
+dcells = [(r["id"], c["v"], c["text"]) for r in rows for c in r["cells"] if c["col"] == "選方向"]
+check("矩陣「選方向」格子上的字 = 顯示名稱（資料值照舊）", dcells and all(t.endswith(dn[v]) and v in dn for _, v, t in dcells), [x for x in dcells if not x[2].endswith(dn.get(x[1], "?"))][:3])
+check("圖例用顯示名稱", all(dn[v] in R.get("cellLegend", "") for v in dn))
+oldw = [w_ for w_ in ("自由 → 結構化", "不分方向", "分組不要求", "必選") if w_ in R.get("abText", "")]
+check("A 圖和矩陣不再出現舊字（自由 → 結構化、不分方向、分組不要求、必選）", not oldw, oldw)
 
 print("其他")
 check("點格子顯示依據", "依據" in R.get("info", "") and ENC["N01"]["分類"]["實習"]["依據"] in R.get("info", ""), R.get("info"))

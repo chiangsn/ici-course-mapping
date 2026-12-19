@@ -235,6 +235,16 @@ def read_viz(path, programs):
         cols.append(EXTRA_COL)
         values[EXTRA_COL] = list(EXTRA_VALUES)
     ycols = meta.get("y計算欄", [])
+    # 第二十五段：A 圖橫軸和「選方向」顯示用的文字（S5 第八段之二）；只換畫面上的字，資料值照舊
+    for k in ("x軸標題", "x刻度短名", "x刻度定義", "選方向顯示名稱", "A圖圖說"):
+        if not meta.get(k):
+            fail(f"視覺化編碼的 meta 少了「{k}」")
+    for k in ("x刻度短名", "x刻度定義"):
+        if sorted(meta[k]) != ["0", "1", "2", "3"] or not all(meta[k][i] for i in "0123"):
+            fail(f"視覺化編碼 meta 的「{k}」要剛好有 0–3：{list(meta[k])}")
+    used_dir = {(it.get("分類") or {}).get("選方向", {}).get("值") for it in items}
+    if used_dir - set(meta["選方向顯示名稱"]):
+        fail("「選方向顯示名稱」少了：" + "、".join(sorted(str(v) for v in used_dir - set(meta["選方向顯示名稱"]))))
     by, home = {}, []
     for it in items:
         code = it.get("編號")
@@ -268,7 +278,8 @@ def read_viz(path, programs):
         fail("視覺化編碼的學程和 xlsx 對不上：少了 " + "、".join(sorted(codes - set(by))) + "；多了 " + "、".join(sorted(set(by) - codes)))
     for p in programs:
         p["viz"] = by[p["id"]]
-    return {"columns": cols, "values": values, "xTicks": meta.get("x刻度", {}), "yColumns": ycols,
+    return {"columns": cols, "values": values, "xTicks": meta.get("x刻度", {}),
+            "xTitle": meta["x軸標題"], "xShort": meta["x刻度短名"], "xDef": meta["x刻度定義"], "dirNames": meta["選方向顯示名稱"], "caption": meta["A圖圖說"], "yColumns": ycols,
             "note": meta.get("說明"), "date": meta.get("建立日期"), "home": home[0] if home else None}
 
 

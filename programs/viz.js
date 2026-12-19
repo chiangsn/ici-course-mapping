@@ -2,7 +2,8 @@
 (function (root) {
   var NS = "http://www.w3.org/2000/svg";
   var REGION_COLOR = { "北美": "#2b6cb0", "英國": "#805ad5", "歐洲": "#dd6b20", "亞洲": "#2f855a", "澳紐": "#b7791f" };
-  var X_TICKS = ["0 不分方向", "1 分組不要求", "2 選一個方向", "3 要選兩種"];
+  // 橫軸刻度（第二十五段）：文字從資料來（S5 視覺化編碼 meta 的 x刻度短名），「0 沒有方向」這種樣子
+  function xTick(meta, i) { return i + " " + meta.xShort[String(i)]; }
   // 格子的樣式：一定有符號＋字（不能只靠顏色）
   var CELL = {
     "必修": ["req", "●", "必修"], "選修": ["opt", "◐", "選修"], "沒有": ["no", "–", "沒有"], "原文沒寫": ["unk", "?", "原文沒寫"],
@@ -38,13 +39,14 @@
     var g = el("g", {}, svg);
     for (var xi = 0; xi < 4; xi++) for (var yi = 0; yi < 5; yi++)
       el("rect", { x: L + xi * cw, y: Tp + (4 - yi) * ch, width: cw, height: ch, "class": "cellbg" + ((xi + yi) % 2 ? " alt" : "") }, g);
-    X_TICKS.forEach(function (t, i) {
-      var tx = el("text", { x: L + (i + 0.5) * cw, y: Tp + ph + 18, "class": "tick", "text-anchor": "middle" }, g); tx.textContent = t;
+    [0, 1, 2, 3].forEach(function (i) {
+      var tx = el("text", { x: L + (i + 0.5) * cw, y: Tp + ph + 18, "class": "tick xtick", "text-anchor": "middle", "data-x": i }, g); tx.textContent = xTick(data.viz, i);
+      el("title", {}, tx).textContent = data.viz.xDef[String(i)];   // 滑過刻度看定義
     });
     for (var k = 0; k <= 4; k++) {
       var ty = el("text", { x: L - 10, y: Tp + (4 - k + 0.5) * ch + 4, "class": "tick", "text-anchor": "end" }, g); ty.textContent = k;
     }
-    var xt = el("text", { x: L + pw / 2, y: H - 22, "class": "axis", "text-anchor": "middle" }, g); xt.textContent = "方向：自由 → 結構化";
+    var xt = el("text", { x: L + pw / 2, y: H - 22, "class": "axis", "text-anchor": "middle" }, g); xt.textContent = data.viz.xTitle;
     var yt = el("text", { x: 16, y: Tp + ph / 2, "class": "axis", "text-anchor": "middle", transform: "rotate(-90 16 " + (Tp + ph / 2) + ")" }, g); yt.textContent = "職涯連結：弱 → 強";
     var ys = el("text", { x: 36, y: Tp + ph / 2, "class": "axis-sub", "text-anchor": "middle", transform: "rotate(-90 36 " + (Tp + ph / 2) + ")" }, g);
     ys.textContent = "實習、海外或田野、總結專題、職涯課中必修的項數";
@@ -100,16 +102,19 @@
   function rank(meta, col, v) { var i = (meta.values[col] || []).indexOf(v); return i < 0 ? 99 : i; }
   function cellHtml(p, col) {
     var c = p.viz.cells[col], s = (COL_CELL[col] || {})[c.v] || CELL[c.v] || ["unk", "?", c.v];
+    if (col === "選方向" && dirNames[c.v]) s = [s[0], s[1], dirNames[c.v]];   // 第二十五段：畫面上用顯示名稱，資料值不變
     return "<button type='button' class='vc " + s[0] + "' data-prog='" + p.id + "' data-col='" + esc(col) + "' data-v='" + esc(c.v) + "' title='" + esc(c.basis) + "'>" +
       "<span class='sym'>" + s[1] + "</span> " + esc(s[2]) + "</button>";
   }
   // state：{ sort: 欄名或 null, group: "none"|"region"|"x"|"y", hl: 學程編號 }
+  var dirNames = {};
   function matrix(table, data, state) {
     var meta = data.viz, cols = meta.columns;
+    dirNames = meta.dirNames || {};
     var order = data.programs.slice();
     var idx = {}; data.programs.forEach(function (p, i) { idx[p.id] = i; });
     if (state.sort) order.sort(function (a, b) { return rank(meta, state.sort, a.viz.cells[state.sort].v) - rank(meta, state.sort, b.viz.cells[state.sort].v) || idx[a.id] - idx[b.id]; });
-    var gkey = { none: null, region: function (p) { return p.region; }, x: function (p) { return "x " + p.viz.x + "　" + X_TICKS[p.viz.x].slice(2); },
+    var gkey = { none: null, region: function (p) { return p.region; }, x: function (p) { return "x " + p.viz.x + "　" + meta.xShort[String(p.viz.x)]; },
                  y: function (p) { return "y " + p.viz.y + "　職涯連結必修 " + p.viz.y + " 項"; } }[state.group];
     var groups = [];
     if (gkey) {
@@ -141,7 +146,8 @@
 
   function legendCells(div, data) {
     var items = [["req", "●", "必修（有）"], ["opt", "◐", "選修"], ["no", "–", "沒有"], ["unk", "?", "原文沒寫"]];
-    var dir = [["dreq", "■", "必選"], ["dgrp", "▤", "分組不要求"], ["dnone", "□", "不分"]];
+    var dn = (data && data.viz && data.viz.dirNames) || {};
+    var dir = [["dreq", "■", dn["必選"] || "必選"], ["dgrp", "▤", dn["分組不要求"] || "分組不要求"], ["dnone", "□", dn["不分"] || "不分"]];
     div.innerHTML = "<span class='lg-t'>格子：</span>" + items.map(function (x) { return "<span class='vc " + x[0] + " lg'><span class='sym'>" + x[1] + "</span> " + x[2] + "</span>"; }).join("") +
       "<span class='lg-t'>選方向：</span>" + dir.map(function (x) { return "<span class='vc " + x[0] + " lg'><span class='sym'>" + x[1] + "</span> " + x[2] + "</span>"; }).join("") +
       (data && data.viz && data.viz.columns.indexOf(AI_COL) >= 0 ? "<span class='lg-t'>資料／AI 專攻：</span>" + ["正式方向", "有課程群組", "沒有"].map(function (v) {

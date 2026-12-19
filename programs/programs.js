@@ -133,6 +133,7 @@
     $("vizA").hidden = false; $("vizB").hidden = false;
     $("vizChart").setAttribute("aria-label", D.programs.length + (D.viz.home ? 1 : 0) + " 個學程的二軸定位圖");
     Viz.legendRegions($("regionLegend"), D);
+    $("vizCaption").textContent = D.viz.caption;
     Viz.legendCells($("cellLegend"), D);
     Viz.chart($("vizChart"), $("vizTip"), D, selectProg);
     drawMatrix();
@@ -144,7 +145,8 @@
       if (v) {
         var p = byId[v.getAttribute("data-prog")] || (D.viz.home && D.viz.home.id === v.getAttribute("data-prog") ? D.viz.home : null), col = v.getAttribute("data-col");
         $("vizInfo").hidden = false;
-        $("vizInfo").innerHTML = "<b>" + esc(p.short + "・" + col + "：" + v.getAttribute("data-v")) + "</b>　依據：" + esc(p.viz.cells[col].basis || "（沒有寫）") +
+        var shown = col === "選方向" && D.viz.dirNames && D.viz.dirNames[v.getAttribute("data-v")] || v.getAttribute("data-v");
+        $("vizInfo").innerHTML = "<b>" + esc(p.short + "・" + col + "：" + shown) + "</b>　依據：" + esc(p.viz.cells[col].basis || "（沒有寫）") +
           (col === "選方向" && p.viz.xNote ? "<br><span class='note'>A 圖橫軸：" + p.viz.x + "（" + esc(p.viz.xNote) + "）</span>" : "") +
           (col === "選方向" && p.viz.hard ? "<br><span class='note'>難分類說明：" + esc(p.viz.hard) + "</span>" : "");
         vstate.hl = p.id; [].forEach.call(document.querySelectorAll("#vizMatrix tr[data-row]"), function (r) { r.classList.toggle("hl", r.getAttribute("data-row") === p.id); });
