@@ -226,7 +226,7 @@ TOP = {t["代號"]: t for t in ISS["議題"]}
 badc += [t["id"] for t in R.get("tmk", []) if abs(t["cx"] - px(TOP[t["id"]]["地圖x"])) > 0.2 or abs(t["cy"] - py(TOP[t["id"]]["地圖y"])) > 0.2]
 check("學校和議題的座標和 json 一致", not badc, badc)
 mv = max((((p["cx"] - p["ax"]) ** 2 + (p["cy"] - p["ay"]) ** 2) ** 0.5 for p in ipts), default=99)
-check("太近的點推開後，離原本位置最多 " + str(round(mv, 1)) + " 像素（≤ 20）", mv <= 20)
+check("太近的點推開後，離原本位置最多 " + str(round(mv, 1)) + " 像素（≤ 25；第二十六段 39 所，中間更擠）", mv <= 25)
 dm = min(((a["cx"] - b["cx"]) ** 2 + (a["cy"] - b["cy"]) ** 2) ** 0.5 for i, a in enumerate(ipts) for b in ipts[i + 1:]) if ipts else 0
 check("點和點最近距離 " + str(round(dm, 1)) + " ≥ 16（點得到）", dm >= 16)
 ih = [p for p in ipts if p["home"]]
@@ -265,7 +265,8 @@ ex_names = _re.findall(r"「([^」]+)」", nn[1]) if len(nn) > 1 else []
 check("說明裡舉例的議題名稱和圖上一致", ex_names and all(x in names for x in ex_names), ex_names)
 import math as _m
 dist = {t["類別"]: _m.hypot(t["地圖x"], t["地圖y"]) for t in ISS["議題"]}
-check("舉例和資料相符：最遠的是「創新與社會創業」，「治理、安全與和平」「文化、社會與認同」最靠中心", max(dist, key=dist.get) == "創新與社會創業" and set(sorted(dist, key=dist.get)[:2]) == {"治理、安全與和平", "文化、社會與認同"}, sorted(dist, key=dist.get))
+near4 = sorted(dist, key=dist.get)[:4]
+check("舉例和資料相符：最遠的是「創新與社會創業」，「治理、安全與和平」「文化、社會與認同」在中間那團（離中心最近的 4 個裡）", max(dist, key=dist.get) == "創新與社會創業" and {"治理、安全與和平", "文化、社會與認同"} <= set(near4), sorted(dist, key=dist.get))
 bd = R.get("badges", [])
 check("議題是標籤牌：" + str(NT) + " 個，深紅底、白色粗字、圓角、約 15px", len(bd) == NT and all(b["rect"] and b["fill"] == "rgb(155, 44, 44)" and b["text"] == "rgb(255, 255, 255)" and b["size"] == "15px" and b["rx"] for b in bd), bd[:2])
 check("標籤牌畫在學校點的上層", R.get("badgesAbovePts") is True)

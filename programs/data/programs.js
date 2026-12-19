@@ -1,23 +1,23 @@
 // 這個檔案由 tools/build_programs.py 從 S5_programs/ 自動產生，請不要手改。
 window.PROGRAM_DATA = {
- "sourceDate": "2026-12-18",
+ "sourceDate": "2026-12-19",
  "regions": [
   "北美",
   "亞洲",
+  "歐洲",
   "澳紐",
-  "英國",
-  "歐洲"
+  "英國"
  ],
  "methods": [
   {
    "name": "議題，要選一個",
-   "count": 7,
-   "how": "3–6 個議題方向，選一個修 12–27 學分；Korea U 規定至少完成一個、同一門課可以同時算進不同方向；Warwick 是三選二"
+   "count": 9,
+   "how": "3–6 個議題方向，選一個修 12–27 學分；Korea U 規定至少完成一個、同一門課可以同時算進不同方向；Warwick 是三選二；Temple 的 4 個方向裡有 1 個是地區（拉丁美洲研究）；Pittsburgh 是 Honors 學位、一定要搭另一個主修"
   },
   {
    "name": "議題，每個都要修",
-   "count": 2,
-   "how": "UCLA 三個議題支柱各修 2 門，是平均分布的要求，不是專攻；ASU Global Studies 兩個 track（衝突合作與人權、環境發展與移民）每人都要各修 6 學分，不能只選一個，所以和 UCLA 同列"
+   "count": 3,
+   "how": "UCLA 三個議題支柱各修 2 門，是平均分布的要求，不是專攻；ASU Global Studies 兩個 track（衝突合作與人權、環境發展與移民）每人都要各修 6 學分，不能只選一個，所以和 UCLA 同列；San José State 四個領域各修 2 門"
   },
   {
    "name": "議題分組，但不要求選",
@@ -26,8 +26,8 @@ window.PROGRAM_DATA = {
   },
   {
    "name": "議題＋地區一起",
-   "count": 8,
-   "how": "最常見的是「議題選一個＋地區選一個」（Berkeley、UNC），語言要對應地區；Minnesota 是議題或地區二選一；Sophia 規定主修、副修必須一個議題、一個地區；Auckland 是議題 major＋必修地區研究 3 門"
+   "count": 9,
+   "how": "最常見的是「議題選一個＋地區選一個」（Berkeley、UNC、UIUC），語言要對應地區；Minnesota 是議題或地區二選一；Sophia 規定主修、副修必須一個議題、一個地區；Auckland 是議題 major＋必修地區研究 3 門"
   },
   {
    "name": "只按地區",
@@ -40,14 +40,24 @@ window.PROGRAM_DATA = {
    "how": "選學科 major（經濟、政治、法律、歷史、社會學等）；Sydney 是共同主修再加一個學科、地區或語言的第二主修"
   },
   {
+   "name": "學科，要選一個",
+   "count": 1,
+   "how": "4 個 major 選 1：國際關係、全球商業、數位媒體、資訊安全"
+  },
+  {
+   "name": "主修不分，另必選副修",
+   "count": 1,
+   "how": "主修的選修模組自由組合；學校規定一定要另選一個 minor（政治學、法律、經濟、AI、創業等），比照 Sydney 編成「必選」（使用者確認 2026-12-19）"
+  },
+  {
    "name": "議題叢集×地區，不設主修",
    "count": 1,
    "how": "7 個議題叢集×地區研究，自己組；另有選修的 Concentration 證書（至少 24 學分）"
   },
   {
    "name": "議題、地區、實務混合分群",
-   "count": 1,
-   "how": "A～F 六群＋AI 應用課程，不要求選群"
+   "count": 2,
+   "how": "淡江 A～F 六群＋AI 應用課程，不要求選群；Pompeu Fabra 選修分 global、regional（三個地區）、thematic（四個主題）三類模組，不要求選一組"
   },
   {
    "name": "不分方向",
@@ -570,7 +580,8 @@ window.PROGRAM_DATA = {
     "https://guide.wisc.edu/undergraduate/letters-science/institute-regional-international-studies/international-studies-ba/international-studies-politics-policy-global-economy-ba/",
     "https://ismajor.wisc.edu/study-abroad/",
     "https://ismajor.wisc.edu/course-lists-directed-study-and-honors-in-the-major/",
-    "https://ismajor.wisc.edu/graduate-school-career-advising/"
+    "https://ismajor.wisc.edu/graduate-school-career-advising/",
+    "https://guide.wisc.edu/courses/intl_st/"
    ],
    "fields": [
     [
@@ -623,7 +634,7 @@ window.PROGRAM_DATA = {
     ],
     [
      "職涯課程或輔導",
-     "主修有專職職涯顧問（career community「Government, Politics, International Affairs, and Law」），並連結 L&S SuccessWorks（一對一職涯諮詢、工作坊、徵才會、Major Skills & Outcomes Sheets）；主修辦職涯工作坊、提供畢業轉銜檢核表。畢業生去向：人權、國際和國內法律、聯邦機構、NGO、私人企業、醫學院、研究所"
+     "主修有專職職涯顧問（career community「Government, Politics, International Affairs, and Law」），並連結 L&S SuccessWorks（一對一職涯諮詢、工作坊、徵才會、Major Skills & Outcomes Sheets）；主修辦職涯工作坊、提供畢業轉銜檢核表。畢業生去向：人權、國際和國內法律、聯邦機構、NGO、私人企業、醫學院、研究所。第十一段補查：INTL ST 275 Lead with Languages（1 學分選修，有校友和外部講者，教履歷、人脈、面試）"
     ],
     [
      "其他特色",
@@ -640,7 +651,7 @@ window.PROGRAM_DATA = {
     "x": 2,
     "y": 0,
     "xNote": "選一個方向",
-    "hard": "",
+    "hard": "職涯課第十一段依課程說明改（使用者同意 2026-12-19）。",
     "cells": {
      "選方向": {
       "v": "必選",
@@ -667,8 +678,8 @@ window.PROGRAM_DATA = {
       "basis": "Honors論文或研討課"
      },
      "職涯課排進課表": {
-      "v": "原文沒寫",
-      "basis": "有職涯顧問、沒提課程"
+      "v": "選修",
+      "basis": "INTL ST 275選修"
      },
      "資料／AI 專攻": {
       "v": "有課程群組",
@@ -937,7 +948,8 @@ window.PROGRAM_DATA = {
    "urls": [
     "https://umtc.catalog.prod.coursedog.com/programs/136820217/requirements-5zPfg",
     "https://cla.umn.edu/global-studies/undergraduate/major-minor/ba-global-studies",
-    "https://cla.umn.edu/global-studies/undergraduate/real-world-experience"
+    "https://cla.umn.edu/global-studies/undergraduate/real-world-experience",
+    "https://cla.umn.edu/undergraduate-students/academics/cla-3002-career-kickstarter"
    ],
    "fields": [
     [
@@ -990,7 +1002,7 @@ window.PROGRAM_DATA = {
     ],
     [
      "職涯課程或輔導",
-     "原文沒寫專門的職涯課；鼓勵用 Handshake、CLA Career Services 找實習；系上同儕導師有常見實習單位清單、每週寄實習機會"
+     "原文沒寫專門的職涯課；鼓勵用 Handshake、CLA Career Services 找實習；系上同儕導師有常見實習單位清單、每週寄實習機會。第十一段補查：CLA 3002 Career Kickstarter 是文理學院大二必修的 1 學分職涯課（找實習、研究、海外等經驗；可用其他核可的職涯或實習課代替）"
     ],
     [
      "其他特色",
@@ -1005,9 +1017,9 @@ window.PROGRAM_DATA = {
    "method": "議題＋地區一起",
    "viz": {
     "x": 2,
-    "y": 3,
+    "y": 4,
     "xNote": "選一個方向",
-    "hard": "",
+    "hard": "職涯課第十一段依課程說明改（使用者同意 2026-12-19）。",
     "cells": {
      "選方向": {
       "v": "必選",
@@ -1034,8 +1046,8 @@ window.PROGRAM_DATA = {
       "basis": "3981W研討課必修"
      },
      "職涯課排進課表": {
-      "v": "原文沒寫",
-      "basis": "只提職涯中心找實習"
+      "v": "必修",
+      "basis": "CLA 3002全院必修（大二）"
      },
      "資料／AI 專攻": {
       "v": "沒有",
@@ -1541,6 +1553,495 @@ window.PROGRAM_DATA = {
    }
   },
   {
+   "id": "N16",
+   "region": "北美",
+   "school": "University of Illinois Urbana-Champaign (UIUC)",
+   "country": "美國",
+   "name": "Global Studies（BALAS）",
+   "year": "2026-27 Course Catalog",
+   "date": "2026-12-19",
+   "source": "Claude 整理",
+   "urls": [
+    "https://catalog.illinois.edu/undergraduate/las/global-studies-balas/",
+    "https://catalog.illinois.edu/courses-of-instruction/glbl/",
+    "https://globalstudies.illinois.edu/academics/academic-programs/global-studies-major"
+   ],
+   "fields": [
+    [
+     "學位",
+     "BA（Bachelor of Arts in Liberal Arts & Sciences）"
+    ],
+    [
+     "修業年限",
+     "4 年（sample sequence 排 8 學期）"
+    ],
+    [
+     "總學分",
+     "畢業 120 hours；主修和支援課程通常 51–55 hours（含一學期全時海外學習）"
+    ],
+    [
+     "共同核心",
+     "GLBL 100 Intro to Global Studies；Global Studies Seminars（GLBL 296 三節，或 GLBL 298 一節＋GLBL 296 一節）；社會科學核心：從四個不同學科各選一門（人類學、經濟、地理、GLBL 200、歷史、語言學、政治、社會學），共 12 hours；新生 LAS 101 Design Your First Year Experience"
+    ],
+    [
+     "研究方法要求",
+     "主修沒有必修方法課。社會科學核心可以選 GLBL 200 Foundations of Research；要拿系上 distinction 才要修 GLBL 494 等方法課並做研究專題"
+    ],
+    [
+     "語言要求",
+     "有：文理學院要求外語修到第四學期（或兩種外語各到第三學期）；主修另要修兩門進階語言課（6 hours），而且語言要和地區研究、海外地點對應"
+    ],
+    [
+     "專業方向分法",
+     "混合：議題（7 個 thematic area 選 1）＋地區（Regional Area Studies 9 hours，要和語言、海外地點同一地區）"
+    ],
+    [
+     "方向清單",
+     "Thematic areas：A. Cultures in Contact；B. Wealth and Poverty in a Globalized World；C. Human Rights；D. Governance, Conflict and Resolution；E. Knowledge, Communication and Information Systems；F. Environment, Sustainability, and Social Responsibility；G. Global Health。地區：沒有固定清單，依所學語言和海外地點"
+    ],
+    [
+     "每個方向要修多少",
+     "thematic area 至少 18 hours，和顧問一起排課（100 級最多 3 hours、300–400 級至少 9 hours、要跨一個以上學系）；Regional Area Studies 9 hours（200–400 級、至少兩個學系）；第四學期結束前要交 Major Plan of Study"
+    ],
+    [
+     "實習",
+     "選修：GLBL 225 Career Development: Internships（1 hour）；主修要求沒有實習"
+    ],
+    [
+     "海外或田野",
+     "必修：一學期（秋或春）全時海外學習，要能加強語言文化或主題知識"
+    ],
+    [
+     "總結專題或論文",
+     "選修：Optional Senior Capstone，依 thematic area 做個人研究專題（GLBL 200、GLBL 494、LAS 494，可再加 GLBL 495）"
+    ],
+    [
+     "職涯課程或輔導",
+     "主修要求沒有職涯課；GLBL 225 實習職涯課是選修。系網列出路：商業、傳播、教育、移民、國際事務、法律、公共衛生、永續發展等"
+    ],
+    [
+     "其他特色",
+     "系上另有 Global Studies 副修、Global Markets and Society 副修，以及國際發展、全球健康、全球社會科學研究三種證書；有 5 年 BALAS/MS Global Studies、BALAS/MA 歐盟研究連讀（第三年申請，至少 152 hours）。"
+    ],
+    [
+     "備註",
+     "catalog 頁直接下載回空白頁，用內建瀏覽器讀文字存檔。thematic area 選 1＋地區研究（要和語言、海外同地區），比照 Berkeley 算議題＋地區。"
+    ]
+   ],
+   "short": "UIUC",
+   "method": "議題＋地區一起",
+   "viz": {
+    "x": 3,
+    "y": 1,
+    "xNote": "要選兩種（議題＋地區、學科＋地區）",
+    "hard": "地區研究 9 hours 要和語言、海外同地區，比照 Berkeley 算議題＋地區（x=3）。",
+    "cells": {
+     "選方向": {
+      "v": "必選",
+      "basis": "議題7選1＋地區研究"
+     },
+     "研究方法課": {
+      "v": "選修",
+      "basis": "GLBL 494只有拿榮譽才修"
+     },
+     "語言要求": {
+      "v": "有",
+      "basis": "外語到第四學期＋進階語言2門"
+     },
+     "實習": {
+      "v": "選修",
+      "basis": "GLBL 225實習職涯課"
+     },
+     "海外或田野": {
+      "v": "必修",
+      "basis": "一學期全時海外學習"
+     },
+     "總結專題或論文": {
+      "v": "選修",
+      "basis": "畢業研究專題可選"
+     },
+     "職涯課排進課表": {
+      "v": "選修",
+      "basis": "GLBL 225為1學分選修"
+     },
+     "資料／AI 專攻": {
+      "v": "正式方向",
+      "basis": "知識傳播資訊系統主題區"
+     }
+    },
+    "source": "Claude 起草"
+   }
+  },
+  {
+   "id": "N17",
+   "region": "北美",
+   "school": "San José State University (SJSU)",
+   "country": "美國",
+   "name": "Global Studies, BA",
+   "year": "2026-27 Academic Catalog",
+   "date": "2026-12-19",
+   "source": "Claude 整理",
+   "urls": [
+    "https://catalog.sjsu.edu/preview_program.php?catoid=23&poid=18851",
+    "https://catalog.sjsu.edu/content.php?filter%5B27%5D=GLST&cur_cat_oid=23&navoid=8469&filter%5Bitem_type%5D=3&filter%5Bonly_active%5D=1&filter%5B3%5D=1"
+   ],
+   "fields": [
+    [
+     "學位",
+     "BA"
+    ],
+    [
+     "修業年限",
+     "原文沒寫（系上有 4-Year Roadmap）"
+    ],
+    [
+     "總學分",
+     "畢業 120 units；主修準備 6＋主修 56–64（核心 9、四個領域 24–28、必選副修 12–16、高年級選修 11）"
+    ],
+    [
+     "共同核心",
+     "GLST 1A、1B Introduction to Global Studies；GLST 164 Advanced Seminar in Global Citizenship；GLST 179 Capstone Seminar；GLST 188 或 GLST 189（國際經驗）二選一"
+    ],
+    [
+     "研究方法要求",
+     "主修要求裡沒有研究方法課"
+    ],
+    [
+     "語言要求",
+     "主修要求沒有外語要求"
+    ],
+    [
+     "專業方向分法",
+     "議題（四個領域每個都要修，不用選）"
+    ],
+    [
+     "方向清單",
+     "Area 1 Global Sustainability；Area 2 Global Development, Population, Human Rights；Area 3 Global Security and Technology；Area 4 Global Cultures and Society"
+    ],
+    [
+     "每個方向要修多少",
+     "四個領域各修 2 門（1 門指定 GLST／SOCI 課＋1 門清單選修，要在不同學系），共 24–28 units；另外一定要和顧問選一個副修（12–16 units）"
+    ],
+    [
+     "實習",
+     "選修：GLST 189 Global Experience 可以用海外實習完成；主修要求沒有獨立的實習課"
+    ],
+    [
+     "海外或田野",
+     "必修：GLST 188（海外 faculty-led 課）或 GLST 189 Global Experience（系上海外課、一學期海外，形式可以是修課、研究、服務學習或實習）二選一"
+    ],
+    [
+     "總結專題或論文",
+     "必修：GLST 179 Capstone Seminar，寫一篇主要的學術論文"
+    ],
+    [
+     "職涯課程或輔導",
+     "主修要求沒有職涯課；GLST 179 說明提到整合職涯志向。學程頁列出路：政府、教育、NGO、國際發展機構、國際慈善組織、法律、顧問、全球健康組織、寫作、研究所"
+    ],
+    [
+     "其他特色",
+     "由 School of Planning, Policy and Environmental Studies 開；學程頁說是舊金山灣區唯一的 Global Studies 學程"
+    ],
+    [
+     "備註",
+     "catalog 頁直接下載回空白頁，用內建瀏覽器讀文字存檔。四個領域都要修，比照 UCLA 算「分組不要求」。"
+    ]
+   ],
+   "short": "San José State",
+   "method": "議題，每個都要修",
+   "viz": {
+    "x": 1,
+    "y": 2,
+    "xNote": "分組不要求（或每個方向都要修）",
+    "hard": "四個領域每個都要修 2 門，比照 UCLA 算分組不要求（x=1）。實習只是 GLST 189 的一種形式，填選修。",
+    "cells": {
+     "選方向": {
+      "v": "分組不要求",
+      "basis": "四個領域都要修"
+     },
+     "研究方法課": {
+      "v": "沒有",
+      "basis": "主修要求無方法課"
+     },
+     "語言要求": {
+      "v": "沒有",
+      "basis": "主修要求無外語"
+     },
+     "實習": {
+      "v": "選修",
+      "basis": "GLST 189可用海外實習完成"
+     },
+     "海外或田野": {
+      "v": "必修",
+      "basis": "GLST 188或189二選一"
+     },
+     "總結專題或論文": {
+      "v": "必修",
+      "basis": "GLST 179寫學術論文"
+     },
+     "職涯課排進課表": {
+      "v": "原文沒寫",
+      "basis": "主修要求無職涯課"
+     },
+     "資料／AI 專攻": {
+      "v": "有課程群組",
+      "basis": "GLST 156、GIS、網路犯罪等課"
+     }
+    },
+    "source": "Claude 起草"
+   }
+  },
+  {
+   "id": "N18",
+   "region": "北美",
+   "school": "Temple University",
+   "country": "美國",
+   "name": "Global Studies",
+   "year": "2026-27（Undergraduate Bulletin，適用 2026 秋入學）",
+   "date": "2026-12-19",
+   "source": "Claude 整理",
+   "urls": [
+    "https://bulletin.temple.edu/undergraduate/liberal-arts/global-studies-ba/",
+    "https://liberalarts.temple.edu/academics/departments-and-programs/global-studies/undergraduate",
+    "https://bulletin.temple.edu/courses/gbst/",
+    "https://liberalarts.temple.edu/academics/departments-and-programs/global-studies/student-life",
+    "https://liberalarts.temple.edu/academics/departments-and-programs/global-studies/study-abroad",
+    "https://bulletin.temple.edu/undergraduate/liberal-arts/global-studies-minor/"
+   ],
+   "fields": [
+    [
+     "學位",
+     "BA"
+    ],
+    [
+     "修業年限",
+     "4 年（建議修課計畫排 8 學期）"
+    ],
+    [
+     "總學分",
+     "畢業至少 123 學分（90 學分須為文理學院 CLA/CST 課，45 學分高年級）；主修 36–58 學分，差距來自外語分級（0–16 學分）和區域加強（海外研習抵 0 學分或修 2 門地區課 6 學分）"
+    ],
+    [
+     "共同核心",
+     "基礎課 5 門：ANTH 2305 文化人類學導論、ECON 1103 Global Economics、GBST 2001 Introduction to Global Studies、GBST 2197 Research Skills for Global Studies、POLS 1301 International Politics；加上大四 GBST 4096 Capstone Seminar"
+    ],
+    [
+     "研究方法要求",
+     "GBST 2197 Research Skills for Global Studies 必修（跨學科研究設計入門，寫作密集課）"
+    ],
+    [
+     "語言要求",
+     "外語修到第四級（法、西、葡文是 2001，其他語言是 2002），比文理學院最低要求高；依分級測驗，0–16 學分"
+    ],
+    [
+     "專業方向分法",
+     "混合：議題（文化、經濟、安全三選一）或地區（拉丁美洲研究），四個 concentration 選一個"
+    ],
+    [
+     "方向清單",
+     "Global Security；Global Economy；Global Cultures；Latin American Studies（2026-27 bulletin 新列入，系網仍只寫三個議題 track）"
+    ],
+    [
+     "每個方向要修多少",
+     "選一個 concentration 修 6 門 18 學分：該方向的指定課（requirements 清單）選 3 門＋方向選修選 3 門；另有區域加強：參加學校核可的海外研習，或從同一地區（非洲與中東、亞洲、歐洲、拉丁美洲與加勒比海）清單修 2 門"
+    ],
+    [
+     "實習",
+     "不是必修。GBST 3085 Internship（1–6 學分）可拿學分；系網列費城在地實習（如 Amnesty International、Foreign Policy Research Institute）、海外實習（東京、羅馬校區等）、華府實習學期（Washington Semester，15 學分）、線上實習"
+    ],
+    [
+     "海外或田野",
+     "區域加強二選一：學校核可的海外研習，或修 2 門同一地區的地區研究課，所以出國不是一定要；系上鼓勵出國，有東京、羅馬校區和多個語言沉浸計畫；GBST 3089 Fieldwork 可選"
+    ],
+    [
+     "總結專題或論文",
+     "GBST 4096 Capstone Seminar in Global Studies 必修（大四，在自己的方向裡完成一份獨立研究論文，寫作密集課）"
+    ],
+    [
+     "職涯課程或輔導",
+     "文理學院要求 1 學分職涯發展課，本主修指定 CLA 1002 Professional Development for Liberal Arts Majors（建議大二下修）；bulletin 列的出路：學術、倡議、商業、教育、政府、非政府組織、非營利、研究"
+    ],
+    [
+     "其他特色",
+     "主修 GPA 3.5 以上可得 Distinction in the Major；可在主校區和羅馬校區修讀；有學生社團 Global Studies Society、學生研究期刊 Mundi、Model UN；另有 Global Studies 副修（4 門基礎課＋一個 track 3 門，不要求外語）"
+    ],
+    [
+     "備註",
+     "交接說 3 個 concentration，但 2026-27 bulletin 列 4 個（Global Culture、Economy、Security，加上 Latin American Studies）；系網（undergraduate 頁）還是寫三個 track，並保留 2022 秋以前的舊課程結構。以 2026-27 bulletin 為準。區域加強可以用海外研習代替，所以地區不算第二種要選的方向（x 給 2，不給 3）。GBST 課號清單（gbst_courses.html）是 bulletin 的課程說明，不代表有開課。"
+    ]
+   ],
+   "short": "Temple",
+   "method": "議題，要選一個",
+   "viz": {
+    "x": 2,
+    "y": 2,
+    "xNote": "選一個方向",
+    "hard": "x：四個方向是三個議題加一個地區（拉美），只選一個，給 2。區域加強要從一個地區修 2 門，但可以用海外研習代替，所以不算第二種方向（不給 3）。海外：區域加強的另一條路是地區課，不是實習或田野，所以海外填選修。系網仍寫三個 track，以 2026-27 bulletin 的四個為準。",
+    "cells": {
+     "選方向": {
+      "v": "必選",
+      "basis": "4個concentration選1"
+     },
+     "研究方法課": {
+      "v": "必修",
+      "basis": "GBST 2197研究技巧必修"
+     },
+     "語言要求": {
+      "v": "有",
+      "basis": "外語修到第四級"
+     },
+     "實習": {
+      "v": "選修",
+      "basis": "GBST 3085實習可選"
+     },
+     "海外或田野": {
+      "v": "選修",
+      "basis": "海外或修2門地區課二選一"
+     },
+     "總結專題或論文": {
+      "v": "必修",
+      "basis": "GBST 4096 capstone論文"
+     },
+     "職涯課排進課表": {
+      "v": "必修",
+      "basis": "CLA 1002職涯發展1學分"
+     },
+     "資料／AI 專攻": {
+      "v": "沒有",
+      "basis": "原文沒寫科技或資料課"
+     }
+    },
+    "source": "Claude 起草"
+   }
+  },
+  {
+   "id": "N19",
+   "region": "北美",
+   "school": "University of Pittsburgh",
+   "country": "美國",
+   "name": "International and Area Studies（IAS）, Global Studies Track（Honors College 和 Global Studies Center 合辦）",
+   "year": "現行官方頁（2026-12 擷取）；方向課清單用 Fall 2026（2271）和 Spring 2027（2274）課程手冊",
+   "date": "2026-12-19",
+   "source": "Claude 整理",
+   "urls": [
+    "https://www.global.pitt.edu/sites/default/files/GSC/BPhil-Timeline.xlsx",
+    "https://www.global.pitt.edu/gsc/students/undergraduate-programs/bachelor-philosophy-international-and-area-studies-global",
+    "https://www.honorscollege.pitt.edu/bphil/international-and-area-studies-dual-major",
+    "https://www.global.pitt.edu/sites/default/files/assets/2271%20GSC%20Course%20Booklet%204.27.26.pdf",
+    "https://www.global.pitt.edu/sites/default/files/assets/2274%20GSC%20Course%20Booklet_0.pdf",
+    "https://www.global.pitt.edu/gsc/students/global-concentrations",
+    "https://www.global.pitt.edu/gsc/students/program-courses",
+    "https://www.global.pitt.edu/gsc/students/study-abroad",
+    "https://www.honorscollege.pitt.edu/academics/bachelor-philosophy-bphil-degree/bphil-requirements",
+    "https://www.global.pitt.edu/gsc/students/student-professional-development-resources"
+   ],
+   "fields": [
+    [
+     "學位",
+     "BPhil（Bachelor of Philosophy，榮譽學位；IAS 是雙主修，一定要搭配另一個主修）"
+    ],
+    [
+     "修業年限",
+     "4 年（GSC 時程表排 4 年：大一修 PS 0550、大二底申請 BPhil、大三確定研究題目、大四秋修 capstone 並答辯）"
+    ],
+    [
+     "總學分",
+     "GSC 頁：IAS 課程 30 學分（3 門核心 9 學分＋所選方向 21 學分）。Honors 頁：8 門 UCIS 核可課（24 學分）＋1 門方法課＋1 門和論文相關的 directed study。畢業總學分依母學院（例如 Dietrich 文理學院）規定，原文沒寫"
+    ],
+    [
+     "共同核心",
+     "PS 0550 Introduction to Global Studies、1 門方法課、1 門 Global Studies capstone（BPhil 學生專用，2026 秋開 Capstone in Political Power）"
+    ],
+    [
+     "研究方法要求",
+     "1 門方法課必修，通常在自己的另一個主修裡修，或配合論文題目，須經 UCIS 核可；範例有海外研習中的研究方法課"
+    ],
+    [
+     "語言要求",
+     "GSC 頁：一般語言要達 ACTFL advanced-low，少教語言（LCTL）達 intermediate-high，從零開始通常要 6 學期；課程手冊和 Honors 頁寫三年大學程度；語言要和論文題目相關"
+    ],
+    [
+     "專業方向分法",
+     "議題（五個 global concentration 選一個）"
+    ],
+    [
+     "方向清單",
+     "Cultural Dynamics；Critical World Ecologies（課程手冊寫 Global World Ecologies）；Health and Well-Being；Peace, Conflict, and (In)Security；Politics and Economy"
+    ],
+    [
+     "每個方向要修多少",
+     "所選方向修 7 門（21 學分），每門 3.5 以上；跨學科要求：GSC 頁寫至少 3 門在主修以外的兩個系，課程手冊寫 7 門中 4 門在主修以外至少兩個系；方向課清單每學期由 GSC 課程手冊公布，橫跨全校各系（含部分研究所、法學院課）；和另一主修重疊最多 2 門（Honors 頁）"
+    ],
+    [
+     "實習",
+     "沒有單獨的實習必修。海外要求可用至少 4 週的海外研習或實習滿足；GSC 時程表建議大二暑假做和研究主題相關的實習或社區服務"
+    ],
+    [
+     "海外或田野",
+     "必修：至少 4 週的在地海外研習或實習（須經 UCIS／GSC 顧問核可，要能支援論文研究）；海外研究須經 IRB 審查"
+    ],
+    [
+     "總結專題或論文",
+     "必修：BPhil 榮譽論文，找指導教授，口試委員 3 位校內＋1 位校外，公開答辯；另修 capstone 課（大四秋，課中寫論文章節）；Honors 頁另要求 1 門和論文相關的 directed study"
+    ],
+    [
+     "職涯課程或輔導",
+     "課表沒有職涯課。GSC 有 International Career Toolkit 系列工作坊、每年春季華府參訪、全球職缺與實習指南、Global Health Case Competition；數位作品集（e-portfolio）必交，GSC 說可當線上履歷給雇主和研究所"
+    ],
+    [
+     "其他特色",
+     "申請制：大一先登記 Global Studies Certificate，大二結束前向 Honors College 申請 BPhil，須 GSC 主任核可，GPA 3.5；必交 Global Studies 數位作品集；研究須經 IRB 核可；IAS 雙主修另有地區 track（亞洲、歐盟、拉丁美洲、俄羅斯與東歐等），但不屬於 Global Studies track；有 Pitt 和 CMU 合開的 1 學分 micro-courses"
+    ],
+    [
+     "備註",
+     "各頁不一致：(1) 學分：GSC 頁寫 30 學分（3 核心＋方向 21），Honors 頁寫 8 門 UCIS 課 24 學分＋方法課＋directed study；(2) 跨學科：GSC 頁寫 3 門、課程手冊寫 7 門中 4 門；(3) 語言：GSC 頁用 ACTFL 等級（advanced-low／LCTL intermediate-high），手冊和 Honors 頁寫三年；(4) 方向名稱：GSC 頁 Critical World Ecologies，手冊 Global World Ecologies；(5) Honors 頁列的 track 清單（5 個）和聯絡人清單（7 個，含非洲、西歐）不一致。依交接，舊 bulletin（2011、2014）沒有用。課程手冊列的是當期開課，用來看方向課的範圍，不代表固定課單。"
+    ]
+   ],
+   "short": "Pittsburgh",
+   "method": "議題，要選一個",
+   "viz": {
+    "x": 2,
+    "y": 2,
+    "xNote": "選一個方向",
+    "hard": "IAS 雙主修本身有地區 track，但本學程是 Global Studies track，學生只選議題方向，所以 x=2。實習：海外要求寫 study abroad/internship，實習只是滿足方式之一，填選修。職涯：數位作品集必交、可當線上履歷，但不是職涯課，填原文沒寫。學分、跨學科門數、語言標準各頁寫法不同，見 notes。",
+    "cells": {
+     "選方向": {
+      "v": "必選",
+      "basis": "5個議題concentration選1"
+     },
+     "研究方法課": {
+      "v": "必修",
+      "basis": "1門方法課必修"
+     },
+     "語言要求": {
+      "v": "有",
+      "basis": "三年語言或ACTFL等級"
+     },
+     "實習": {
+      "v": "選修",
+      "basis": "可用海外實習抵海外要求"
+     },
+     "海外或田野": {
+      "v": "必修",
+      "basis": "至少4週海外研習或實習"
+     },
+     "總結專題或論文": {
+      "v": "必修",
+      "basis": "BPhil論文公開答辯"
+     },
+     "職涯課排進課表": {
+      "v": "原文沒寫",
+      "basis": "只有工作坊、華府參訪"
+     },
+     "資料／AI 專攻": {
+      "v": "有課程群組",
+      "basis": "AI公益、網路衝突等課4門"
+     }
+    },
+    "source": "Claude 起草"
+   }
+  },
+  {
    "id": "U01",
    "region": "英國",
    "school": "University of Essex",
@@ -1677,7 +2178,8 @@ window.PROGRAM_DATA = {
     "https://www.sussex.ac.uk/study/undergraduate/courses/international-relations-and-development-ba",
     "https://www.sussex.ac.uk/study/careers/placement-internships",
     "https://www.sussex.ac.uk/study/undergraduate/guide-to-undergraduate-study",
-    "https://student.sussex.ac.uk/options/abroad"
+    "https://student.sussex.ac.uk/options/abroad",
+    "https://www.sussex.ac.uk/study/modules/undergraduate/2026/108806-global-work-experience"
    ],
    "fields": [
     [
@@ -1730,7 +2232,7 @@ window.PROGRAM_DATA = {
     ],
     [
      "職涯課程或輔導",
-     "學校 Careers and Entrepreneurship 團隊、專門的職涯活動（例如 Civil Service Fast Stream、NGO 機會說明會）；Sussex Career Lab 每年提供 600 個有薪工作經驗機會；學生顧問專案（student consultancy）；Entrepreneurship Programme。頁面列出畢業生雇主（Civil Service、FCDO、United Nations Foundation、Save the Children、PwC 等）。"
+     "學校 Careers and Entrepreneurship 團隊、專門的職涯活動（例如 Civil Service Fast Stream、NGO 機會說明會）；Sussex Career Lab 每年提供 600 個有薪工作經驗機會；學生顧問專案（student consultancy）；Entrepreneurship Programme。頁面列出畢業生雇主（Civil Service、FCDO、United Nations Foundation、Save the Children、PwC 等）。第十一段補查：D6001 Global Work Experience（三年級選修，就業技能工作坊、至少 50 小時工作經驗、職涯作品集）"
     ],
     [
      "其他特色",
@@ -1747,7 +2249,7 @@ window.PROGRAM_DATA = {
     "x": 0,
     "y": 0,
     "xNote": "不分方向",
-    "hard": "",
+    "hard": "職涯課第十一段依課程說明改（使用者同意 2026-12-19）。",
     "cells": {
      "選方向": {
       "v": "不分",
@@ -1774,8 +2276,8 @@ window.PROGRAM_DATA = {
       "basis": "第三年論文選修"
      },
      "職涯課排進課表": {
-      "v": "原文沒寫",
-      "basis": "只有學校職涯團隊"
+      "v": "選修",
+      "basis": "D6001工作經驗課選修"
      },
      "資料／AI 專攻": {
       "v": "沒有",
@@ -1921,7 +2423,8 @@ window.PROGRAM_DATA = {
     "https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/international-studies/about-the-programme/study-programme",
     "https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/international-studies",
     "https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/international-studies/about-the-programme/extra-challenge",
-    "https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/international-studies/after-graduation/career-prospects"
+    "https://www.universiteitleiden.nl/en/education/study-programmes/bachelor/international-studies/after-graduation/career-prospects",
+    "https://studiegids-archief.leidenuniv.nl/courses/133637/organisational-theory-and-workplace-preparation"
    ],
    "fields": [
     [
@@ -1974,7 +2477,7 @@ window.PROGRAM_DATA = {
     ],
     [
      "職涯課程或輔導",
-     "職涯頁列出畢業生去向（政府與半政府、金融與專業服務、教育、非營利）和校友調查（2025 年調查：55% 畢業兩個月內找到工作、84% 六個月內）；強調 PRINS 的顧問經驗。沒寫專門的職涯課程。"
+     "職涯頁列出畢業生去向（政府與半政府、金融與專業服務、教育、非營利）和校友調查（2025 年調查：55% 畢業兩個月內找到工作、84% 六個月內）；強調 PRINS 的顧問經驗。沒寫專門的職涯課程。第十一段補查：Organisational Theory and Workplace Preparation（要實習的學生必修，教找實習、寫實習計畫）"
     ],
     [
      "其他特色",
@@ -1991,7 +2494,7 @@ window.PROGRAM_DATA = {
     "x": 2,
     "y": 1,
     "xNote": "選一個方向",
-    "hard": "",
+    "hard": "職涯課第十一段依課程說明改（使用者同意 2026-12-19）。",
     "cells": {
      "選方向": {
       "v": "必選",
@@ -2018,8 +2521,8 @@ window.PROGRAM_DATA = {
       "basis": "PRINS顧問專案＋論文"
      },
      "職涯課排進課表": {
-      "v": "原文沒寫",
-      "basis": "沒寫職涯課程"
+      "v": "選修",
+      "basis": "實習生必修實習準備課"
      },
      "資料／AI 專攻": {
       "v": "有課程群組",
@@ -2273,6 +2776,249 @@ window.PROGRAM_DATA = {
      "資料／AI 專攻": {
       "v": "有課程群組",
       "basis": "共同核心含數位議題"
+     }
+    },
+    "source": "Claude 起草"
+   }
+  },
+  {
+   "id": "E08",
+   "region": "歐洲",
+   "school": "Leuphana University Lüneburg",
+   "country": "德國",
+   "name": "Global Environmental and Sustainability Studies／Sciences（Leuphana College 的 major）",
+   "year": "官網現行頁面（2026-12 擷取；minor 清單提到 2027/28）；正式的 Fachspezifische Anlage 6.18 只找到 2018 年 Gazette 10/18 版",
+   "date": "2026-12-19",
+   "source": "Claude 整理",
+   "urls": [
+    "https://www.leuphana.de/en/college/bachelor/bsc-global-environmental-and-sustainability-studies.html",
+    "https://www.leuphana.de/en/college/bachelor/bsc-global-environmental-and-sustainability-studies/integrated-year-abroad.html",
+    "https://www.leuphana.de/en/college/bachelor/bsc-global-environmental-and-sustainability-studies/curriculum.html",
+    "https://www.leuphana.de/fileadmin/user_upload/Aktuell/files/Gazetten/Gazette_2018_10_12-04-2018.pdf",
+    "https://www.leuphana.de/en/college/bachelor/bsc-global-environmental-and-sustainability-studies/career-prospects.html",
+    "https://www.leuphana.de/en/college/studies/main-subjects/mj-gess.html",
+    "https://www.leuphana.de/en/college/study-program/complementary-studies-programme.html"
+   ],
+   "fields": [
+    [
+     "學位",
+     "BSc"
+    ],
+    [
+     "修業年限",
+     "3 年（6 學期）；申請到整合式海外年的學生改成 8 學期"
+    ],
+    [
+     "總學分",
+     "180 ECTS：Leuphana Semester 30＋major 90＋minor 30＋Complementary Studies 30"
+    ],
+    [
+     "共同核心",
+     "第 1 學期 Leuphana Semester（全院共同：Transformation 10、AI Literacy 5、Methods 5）＋major 入門（Research Methods for Environmental Sciences、Environmental Sciences: Introduction to the Subject Area）。第 2–3 學期 major 基礎全部必修：數學與統計、環境與永續化學、生態學、永續的溝通與行為改變（首頁寫成動機、情緒、溝通與自我調節心理學）、跨領域與超領域概念、全球變遷與地球限度、全球永續治理、永續管理基礎。第 4 學期 Research Project in Sustainability Science（10 ECTS），第 5 學期 Sustainability and Ethics，第 6 學期 Interdisciplinary Sustainability Studies 和學士論文"
+    ],
+    [
+     "研究方法要求",
+     "必修：Leuphana Semester 的 Methods（5 ECTS）、major 的 Research Methods for Environmental Sciences（5 ECTS）、Basic Concepts of Mathematics and Statistics（5 ECTS）；選修模組另有 Methods of Social Sustainability Science（生命週期評估、永續管理工具）"
+    ],
+    [
+     "語言要求",
+     "全程英語授課，不要求德語；修業規定沒有外語修課要求。整合式海外年的學生出發前有語言課可修"
+    ],
+    [
+     "專業方向分法",
+     "學科（major 本身不分方向；Leuphana 學士要另外選一個 minor，從學院的 minor 清單選，例如 Earth System Science、Political Science、Economics、AI、Entrepreneurship）"
+    ],
+    [
+     "方向清單",
+     "major 內沒有正式方向。第 4–5 學期從自然永續科學、社會永續科學兩邊的選修模組自由選 3 個，可任意組合。minor（30 ECTS）依頁面列的 17 個（含 2027/28 新開的 Futures Thinking）或清單外的 minor 選一個"
+    ],
+    [
+     "每個方向要修多少",
+     "選修模組 3 個（各 5 ECTS），每個模組群只能選一次；首頁列 6 個（社會、自然各有 Theories and Concepts／Current Topics／Methods），課程頁列 7 群（Core Ideas、Practices、Fundamentals、Cross-cutting Concepts of Natural；Concepts、Current Trends、Methods of Social），2018 年 Gazette 也是 7 選 3。minor 30 ECTS，修在第 2–5 學期"
+    ],
+    [
+     "實習",
+     "不必修。課程頁說實習不是必修但強烈鼓勵；2018 年 Gazette 寫這個 major 沒有規定實務學習期"
+    ],
+    [
+     "海外或田野",
+     "選修：可申請整合式海外年（第 5、6 學期到瑞典、西班牙、匈牙利、秘魯、荷蘭 6 所夥伴校，學位改成 8 學期），或用 ERASMUS／非歐洲交換／free mover 出國一學期。課程有實驗室和戶外實作，第 4 學期研究專題和國際夥伴、夥伴校學生一起做真實的永續議題"
+    ],
+    [
+     "總結專題或論文",
+     "必修：第 6 學期學士論文 15 ECTS（Gazette：寫作 12 ECTS＋口試 3 ECTS，寫作期 9 週），英文寫作；第 4 學期 Research Project in Sustainability Science（10 ECTS）和外部夥伴做跨領域、超領域專題"
+    ],
+    [
+     "職涯課程或輔導",
+     "原文沒寫職涯課。職涯頁列環境分析、廢棄物和水污染管理、環境管理、能源顧問、氣候保護經理、顧問、環境稽核、公關、NGO 專案經理、環境教育等出路；學程管理頁連到學校 Career Service"
+    ],
+    [
+     "其他特色",
+     "Complementary Studies 30 ECTS：第 2–6 學期每學期一個跨領域模組，領域是 Digitality & Technology、Economy & Innovation、Values & Identity、Nature & Environment、Art & Communication、The Individual and Society。前幾學期和德語授課的 Umweltwissenschaften（UWI）學生一起上大課；GESS 比 UWI 更國際取向。名額 70，不收學費"
+    ],
+    [
+     "備註",
+     "名稱不一致：英文網址和課程頁、2018 年 Gazette 寫 Global Environmental and Sustainability Studies，英文首頁標題、德文頁寫 Global Environmental and Sustainability Sciences（英文首頁內文也混用 Studies）。現行頁面和 2018 年 Fachspezifische Anlage 不一致：Leuphana Semester 已改成 Transformation＋AI Literacy＋Methods（整合式海外年頁仍是舊的 Responsibility and Sustainability＋Humanities＋Methods I/II），第 2 學期心理課名稱首頁和課程頁不同，選修模組首頁寫 6 選 3、課程頁和 Gazette 是 7 群選 3。以現行首頁和課程頁為準。minor 清單是 Leuphana College 共用的，不是這個 major 專屬。"
+    ]
+   ],
+   "short": "Leuphana",
+   "method": "主修不分，另必選副修",
+   "viz": {
+    "x": 2,
+    "y": 1,
+    "xNote": "選一個方向",
+    "hard": "選方向：主修本身沒有方向，選修模組自由組合；x=2 是因 Leuphana 學士必選一個 minor（照 P01 第二主修／副修的做法）。若不把 minor 算方向，應改成「不分」、x=0",
+    "cells": {
+     "選方向": {
+      "v": "必選",
+      "basis": "主修不分，另必選一個minor"
+     },
+     "研究方法課": {
+      "v": "必修",
+      "basis": "方法、研究方法、數學統計必修"
+     },
+     "語言要求": {
+      "v": "沒有",
+      "basis": "全英語，沒有外語要求"
+     },
+     "實習": {
+      "v": "沒有",
+      "basis": "規定明寫實習不必修"
+     },
+     "海外或田野": {
+      "v": "選修",
+      "basis": "可選整合海外年或交換"
+     },
+     "總結專題或論文": {
+      "v": "必修",
+      "basis": "學士論文15 ECTS＋研究專題"
+     },
+     "職涯課排進課表": {
+      "v": "原文沒寫",
+      "basis": "只連到學校Career Service"
+     },
+     "資料／AI 專攻": {
+      "v": "有課程群組",
+      "basis": "全體必修AI Literacy"
+     }
+    },
+    "source": "Claude 起草"
+   }
+  },
+  {
+   "id": "E09",
+   "region": "歐洲",
+   "school": "Universitat Pompeu Fabra (UPF)",
+   "country": "西班牙",
+   "name": "Bachelor's Degree in Global Studies",
+   "year": "Syllabus 240 ECTS（2024/25 起入學）",
+   "date": "2026-12-19",
+   "source": "Claude 整理",
+   "urls": [
+    "https://www.upf.edu/web/humanitats/degree-in-global-studies",
+    "https://www.upf.edu/documents/3395976/282956353/Global+Studies+240-pla+ENG+web.pdf/24346ad1-94c5-2354-593d-545b8dbd712b?t=1708695755255"
+   ],
+   "fields": [
+    [
+     "學位",
+     "Bachelor of Global Studies（Grau）"
+    ],
+    [
+     "修業年限",
+     "4 年（2024/25 起入學；之前是 3 年 180 ECTS）"
+    ],
+    [
+     "總學分",
+     "240 ECTS：基礎 60、必修 70、選修 90（其中 Global Orientation Module 至少 16 ECTS，含實習 4–20 ECTS 和必修交換至少 20 ECTS）、畢業專題 20"
+    ],
+    [
+     "共同核心",
+     "一年級：Data Analysis、Global History I、Global Communication Industries、Research Methods Applied to Global Studies、Economics and International Finance、International Relations、Introduction to Global Studies、Legal Foundations of Global Society、Geography, Environment and Sustainability、Theories of Culture；二年級：Global History II、III、Contemporary Thought、Theories of Integration、Global Business and Brand Management、Global Political Economy、Gender and Globalization、外語 I–III；三年級：Current Global Issues、Project Design and Management"
+    ],
+    [
+     "研究方法要求",
+     "必修：Research Methods Applied to Global Studies、Data Analysis（一年級基礎課）"
+    ],
+    [
+     "語言要求",
+     "有：中、阿、俄、法、西語擇一必修三級共 18 ECTS（不能是自己之前的教學語言）；前兩年英語授課"
+    ],
+    [
+     "專業方向分法",
+     "議題、地區分組（選修分成 global、regional、thematic 三類模組，不要求選一組；只規定 Global Orientation Module 至少 16 ECTS）"
+    ],
+    [
+     "方向清單",
+     "Global approach：Analysis of Global Challenges；Regulation and Governance of the Global Society；Internship。Regional approach：Europe and the Mediterranean；Asia；The America and Africa。Thematic approach：Science, Technology and Globalization；Innovation, Strategic Leadership and Globalization；Culture and Globalization；Justice, Politics and Globalization"
+    ],
+    [
+     "每個方向要修多少",
+     "選修 90 ECTS 自由組合，只規定 Global Orientation Module 至少 16 ECTS；原文沒有要求選定一個模組"
+    ],
+    [
+     "實習",
+     "選修：External Internships（Internship I–III，4–20 ECTS），學程頁列出曾實習的機構"
+    ],
+    [
+     "海外或田野",
+     "必修：三或四年級出國交換，至少修 20 ECTS；有 RMIT 雙學位（第三年在 RMIT）"
+    ],
+    [
+     "總結專題或論文",
+     "必修：Final Degree Project（TFG）20 ECTS（四年級）"
+    ],
+    [
+     "職涯課程或輔導",
+     "課表裡沒有職涯課（另有出路頁沒抓）"
+    ],
+    [
+     "其他特色",
+     "每年招 70 人（40 歐盟、30 非歐盟體系）；和 RMIT（P03）有雙學位；三四年級選修可用英、西、加泰隆尼亞語上"
+    ],
+    [
+     "備註",
+     "學程頁、課程 PDF 直接下載都回 403，用內建瀏覽器讀；PDF 課表從截圖抄課號課名。"
+    ]
+   ],
+   "short": "Pompeu Fabra",
+   "method": "議題、地區、實務混合分群",
+   "viz": {
+    "x": 1,
+    "y": 2,
+    "xNote": "分組不要求（或每個方向都要修）",
+    "hard": "選修 90 ECTS 分 global、regional、thematic 三類模組，只規定 Global Orientation Module 至少 16 ECTS，不要求選定模組，算分組不要求。",
+    "cells": {
+     "選方向": {
+      "v": "分組不要求",
+      "basis": "選修分模組、不要求選一組"
+     },
+     "研究方法課": {
+      "v": "必修",
+      "basis": "研究方法、資料分析一年級必修"
+     },
+     "語言要求": {
+      "v": "有",
+      "basis": "外語三級18 ECTS必修"
+     },
+     "實習": {
+      "v": "選修",
+      "basis": "Internship I–III選修"
+     },
+     "海外或田野": {
+      "v": "必修",
+      "basis": "三四年級交換至少20 ECTS"
+     },
+     "總結專題或論文": {
+      "v": "必修",
+      "basis": "TFG畢業專題20 ECTS"
+     },
+     "職涯課排進課表": {
+      "v": "原文沒寫",
+      "basis": "課表無職涯課"
+     },
+     "資料／AI 專攻": {
+      "v": "有課程群組",
+      "basis": "科學科技與全球化模組"
      }
     },
     "source": "Claude 起草"
@@ -3411,7 +4157,8 @@ window.PROGRAM_DATA = {
     "https://fass.nus.edu.sg/globalstudies/curriculum/",
     "https://fass.nus.edu.sg/globalstudies/graduation-requirements/",
     "https://fass.nus.edu.sg/globalstudies/faqs/",
-    "https://fass.nus.edu.sg/globalstudies/internship/"
+    "https://fass.nus.edu.sg/globalstudies/internship/",
+    "https://fass.nus.edu.sg/career-compass-series/overview-of-courses/"
    ],
    "fields": [
     [
@@ -3464,7 +4211,7 @@ window.PROGRAM_DATA = {
     ],
     [
      "職涯課程或輔導",
-     "原文沒寫職涯課；課程頁說畢業生可以走外交、公務、國際商務、國際組織、法律、非營利、教育等領域"
+     "原文沒寫職涯課；課程頁說畢業生可以走外交、公務、國際商務、國際組織、法律、非營利、教育等領域。第十一段補查：Career Compass I–IV 是學院必修、0 學分，每學年一門（職涯規劃、興趣評量、實習準備、履歷面試）"
     ],
     [
      "其他特色",
@@ -3479,9 +4226,9 @@ window.PROGRAM_DATA = {
    "method": "議題，要選一個",
    "viz": {
     "x": 2,
-    "y": 1,
+    "y": 2,
     "xNote": "選一個方向",
-    "hard": "總結專題：Task Force 是 Honours 要求；學位是 BA (Hons)，填必修",
+    "hard": "總結專題：Task Force 是 Honours 要求；學位是 BA (Hons)，填必修 職涯課第十一段依課程說明改（使用者同意 2026-12-19）。",
     "cells": {
      "選方向": {
       "v": "必選",
@@ -3508,8 +4255,8 @@ window.PROGRAM_DATA = {
       "basis": "Honours年Task Force"
      },
      "職涯課排進課表": {
-      "v": "原文沒寫",
-      "basis": "沒寫職涯課"
+      "v": "必修",
+      "basis": "Career Compass學院必修"
      },
      "資料／AI 專攻": {
       "v": "正式方向",
@@ -3998,16 +4745,141 @@ window.PROGRAM_DATA = {
     },
     "source": "Claude 起草"
    }
+  },
+  {
+   "id": "P06",
+   "region": "澳紐",
+   "school": "Bond University",
+   "country": "澳洲",
+   "name": "Bachelor of Global Studies (Sustainability)（HS-20043）",
+   "year": "271+（2027 年 1 月起入學，PDF 日期 2026-08-04）",
+   "date": "2026-12-19",
+   "source": "Claude 整理",
+   "urls": [
+    "https://bond.edu.au/sites/default/files/2026-09/B%20Global%20Studies%20%28Sustainability%29%20271%2B_Final.pdf",
+    "https://bond.edu.au/program/bachelor-of-global-studies-sustainability/overview",
+    "https://bond.edu.au/program/bachelor-of-global-studies-sustainability/subjects",
+    "https://bond.edu.au/sites/default/files/2025-10/BGS%28S%29%29_261%2B_Final.pdf",
+    "https://bond.edu.au/subject/fsdo13-700-internship-a",
+    "https://bond.edu.au/subject/ssud13-300-capstone-project",
+    "https://bond.edu.au/current-students/opportunities/beyond-bond",
+    "https://bond.edu.au/program/bachelor-of-global-studies-sustainability/graduate_outcomes"
+   ],
+   "fields": [
+    [
+     "學位",
+     "Bachelor（Global Studies (Sustainability)）"
+    ],
+    [
+     "修業年限",
+     "2 年全時（一年三學期，共 6 學期）；1、5、9 月入學"
+    ],
+    [
+     "總學分",
+     "240 CP（24 科，每科 10 CP）：大學核心 3 科 30＋基礎必修 12 科 120＋major 6 科 60＋一般選修 3 科 30；另加 0 CP 的 Beyond Bond"
+    ],
+    [
+     "共同核心",
+     "大學核心：Critical Thinking and Communication；Responsibility, Integrity and Civic Discourse；Collaboration for Global Change。基礎必修：Introduction to International Relations 或 Geopolitics 二選一、Diplomacy: Theory and Practice、World Languages、International Business、Climate Change and the Future World、Sustainable Development and Society、Contemporary Globalisations、Politically Motivated Violence、Global Health Issues、World Literature；永續發展選一科（土地使用與基礎建設／土地經濟與環境／適合步行和自行車的城市）；Capstone 或 Internship A 二選一"
+    ],
+    [
+     "研究方法要求",
+     "必修清單裡沒有研究方法課（Critical Thinking and Communication 是思辨和表達，不是研究方法）"
+    ],
+    [
+     "語言要求",
+     "沒有外語能力要求。必修的 World Languages 介紹語言學習和語言與文化的關係，讓學生試學其他語言，不是外語修課要求。舊版（261+）的 Language and Culture major 在 271+ 已不列"
+    ],
+    [
+     "專業方向分法",
+     "學科（4 個 major 選 1：International Relations、Global Business、Digital Media、Cyber Security）"
+    ],
+    [
+     "方向清單",
+     "International Relations；Global Business（為本學程設計）；Digital Media；Cyber Security"
+    ],
+    [
+     "每個方向要修多少",
+     "major 6 科（60 CP），各 major 的科目清單在學程頁是動態元件，靜態頁面和修業結構 PDF 都沒有列出"
+    ],
+    [
+     "實習",
+     "FSDO13-700 Internship A（約 96 小時督導實習，需職涯發展中心 CDC 和學院核准、GPA 至少 2）和 SSUD13-300 Capstone 二選一必修"
+    ],
+    [
+     "海外或田野",
+     "原文沒寫（學程頁沒提交換或田野；學校另有全校交換和海外研習團頁面）"
+    ],
+    [
+     "總結專題或論文",
+     "SSUD13-300 Capstone Project（跨領域小組調查真實的都市發展或環境管理專案）和 Internship A 二選一必修"
+    ],
+    [
+     "職涯課程或輔導",
+     "Beyond Bond: Professional Development & Community Engagement 全校大學部必修，0 CP，列在修業結構的大學核心下；線上自學微證書、儀表板和個別指導，累積經驗、反思，完成專業作品集，每學期有進度要求。學程頁另提 Career Development Centre 協助規劃。出路：公部門、政治、保育、社區發展、農漁業、環境影響評估、供應鏈倫理管理、國防、外交、貿易"
+    ],
+    [
+     "其他特色",
+     "一年三學期，2 年讀完。學程頁說結合國際關係和永續；有 Transformer 等課外計畫。可和 Bachelor of Entrepreneurial Transformation 組成雙學位（只在搜尋結果看到，沒有抓）"
+    ],
+    [
+     "備註",
+     "各頁列的 major 不一致，以最新的 271+ 修業結構 PDF 為準（IR、Global Business、Digital Media、Cyber Security）。學程頁 overview 的 Key features 和 Study outline 還寫舊的 IR、Australian Studies、Digital Media、Global Business、Languages and Culture（同頁另一段又寫含 Cyber Security 的四個）；261+ PDF 是 IR、Global Business、Australia Studies、Language and Culture、Digital Media，並註明語言和澳洲研究 major 暫停。INTR12-230 在 261+ 叫 Terrorism，271+ 改成 Politically Motivated Violence。學程頁寫必修 150 CP＝大學核心 30＋基礎必修 120。"
+    ]
+   ],
+   "short": "Bond",
+   "method": "學科，要選一個",
+   "viz": {
+    "x": 2,
+    "y": 3,
+    "xNote": "選一個方向",
+    "hard": "職涯課：Beyond Bond 列在修業結構的大學核心下、全校必修，但 0 CP、線上自學、不在學期排課表裡，判必修；若只算有學分的課，應改「沒有」。實習要 GPA 2 和核准，但屬二選一必修。語言：World Languages 必修但不是外語能力要求",
+    "cells": {
+     "選方向": {
+      "v": "必選",
+      "basis": "4個major選1"
+     },
+     "研究方法課": {
+      "v": "沒有",
+      "basis": "必修清單無方法課"
+     },
+     "語言要求": {
+      "v": "沒有",
+      "basis": "World Languages非外語要求"
+     },
+     "實習": {
+      "v": "必修",
+      "basis": "實習與Capstone二選一"
+     },
+     "海外或田野": {
+      "v": "原文沒寫",
+      "basis": "學程頁沒提交換或田野"
+     },
+     "總結專題或論文": {
+      "v": "必修",
+      "basis": "Capstone與實習二選一"
+     },
+     "職涯課排進課表": {
+      "v": "必修",
+      "basis": "Beyond Bond全校必修0學分"
+     },
+     "資料／AI 專攻": {
+      "v": "正式方向",
+      "basis": "數位媒體、資安 major"
+     }
+    },
+    "source": "Claude 起草"
+   }
   }
  ],
  "summary": [
   {
    "title": "一、專業方向的幾種分法",
-   "html": "<div class='tbl-wrap'><table><thead><tr><th>分法</th><th>學校數</th><th>學校</th><th>怎麼做</th></tr></thead><tbody><tr><td><strong>議題，要選一個</strong></td><td>7</td><td><a class='prog-link' href='#prog-N05' data-prog='N05'>N05 Madison</a>、<a class='prog-link' href='#prog-N06' data-prog='N06'>N06 Indiana</a>、<a class='prog-link' href='#prog-U06' data-prog='U06'>U06 Warwick</a>、<a class='prog-link' href='#prog-A08' data-prog='A08'>A08 Korea U</a>、<a class='prog-link' href='#prog-A12' data-prog='A12'>A12 NUS</a>、<a class='prog-link' href='#prog-P03' data-prog='P03'>P03 RMIT</a>、<a class='prog-link' href='#prog-N14' data-prog='N14'>N14 Laurier</a>（可不選）</td><td>3–6 個議題方向，選一個修 12–27 學分；<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a> 規定至少完成一個、同一門課可以同時算進不同方向；<a class='prog-link' href='#prog-U06' data-prog='U06'>Warwick</a> 是三選二</td></tr><tr><td><strong>議題，每個都要修</strong></td><td>2</td><td><a class='prog-link' href='#prog-N02' data-prog='N02'>N02 UCLA</a>、<a class='prog-link' href='#prog-N10' data-prog='N10'>N10 ASU Global Studies</a></td><td><a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a> 三個議題支柱各修 2 門，是平均分布的要求，不是專攻；<a class='prog-link' href='#prog-N10' data-prog='N10'>ASU Global Studies</a> 兩個 track（衝突合作與人權、環境發展與移民）每人都要各修 6 學分，不能只選一個，所以和 <a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a> 同列</td></tr><tr><td><strong>議題分組，但不要求選</strong></td><td>3</td><td><a class='prog-link' href='#prog-A01' data-prog='A01'>A01 臺師大</a>、<a class='prog-link' href='#prog-A10' data-prog='A10'>A10 CUHK</a>、<a class='prog-link' href='#prog-P02' data-prog='P02'>P02 Monash</a></td><td>選修分成幾組主題，學生自己混選、自己組成專長</td></tr><tr><td><strong>議題＋地區一起</strong></td><td>8</td><td><a class='prog-link' href='#prog-N01' data-prog='N01'>N01 UCSB</a>、<a class='prog-link' href='#prog-N03' data-prog='N03'>N03 Berkeley</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>N04 UNC</a>、<a class='prog-link' href='#prog-N09' data-prog='N09'>N09 Minnesota</a>、<a class='prog-link' href='#prog-N13' data-prog='N13'>N13 Carleton</a>、<a class='prog-link' href='#prog-A05' data-prog='A05'>A05 Sophia</a>、<a class='prog-link' href='#prog-A11' data-prog='A11'>A11 CityU</a>、<a class='prog-link' href='#prog-P05' data-prog='P05'>P05 Auckland</a></td><td>最常見的是「議題選一個＋地區選一個」（<a class='prog-link' href='#prog-N03' data-prog='N03'>Berkeley</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>UNC</a>），語言要對應地區；<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a> 是議題或地區二選一；<a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a> 規定主修、副修必須一個議題、一個地區；<a class='prog-link' href='#prog-P05' data-prog='P05'>Auckland</a> 是議題 major＋必修地區研究 3 門</td></tr><tr><td><strong>只按地區</strong></td><td>1</td><td><a class='prog-link' href='#prog-E01' data-prog='E01'>E01 Leiden</a></td><td>8 區選 1，每區修文化、歷史、經濟、政治＋該區語言</td></tr><tr><td><strong>學科＋地區</strong></td><td>2</td><td><a class='prog-link' href='#prog-E03' data-prog='E03'>E03 Sciences Po</a>、<a class='prog-link' href='#prog-P01' data-prog='P01'>P01 Sydney</a></td><td>選學科 major（經濟、政治、法律、歷史、社會學等）；<a class='prog-link' href='#prog-P01' data-prog='P01'>Sydney</a> 是共同主修再加一個學科、地區或語言的第二主修</td></tr><tr><td><strong>議題叢集×地區，不設主修</strong></td><td>1</td><td><a class='prog-link' href='#prog-A04' data-prog='A04'>A04 Waseda</a></td><td>7 個議題叢集×地區研究，自己組；另有選修的 Concentration 證書（至少 24 學分）</td></tr><tr><td><strong>議題、地區、實務混合分群</strong></td><td>1</td><td><a class='prog-link' href='#prog-A03' data-prog='A03'>A03 淡江</a></td><td>A～F 六群＋AI 應用課程，不要求選群</td></tr><tr><td><strong>不分方向</strong></td><td>7</td><td><a class='prog-link' href='#prog-N08' data-prog='N08'>N08 Yale</a>、<a class='prog-link' href='#prog-U01' data-prog='U01'>U01 Essex</a>、<a class='prog-link' href='#prog-U03' data-prog='U03'>U03 Sussex</a>、<a class='prog-link' href='#prog-E02' data-prog='E02'>E02 Maastricht</a>、<a class='prog-link' href='#prog-A06' data-prog='A06'>A06 Ritsumeikan</a>、<a class='prog-link' href='#prog-A07' data-prog='A07'>A07 Yonsei</a>、<a class='prog-link' href='#prog-N15' data-prog='N15'>N15 ASU Futures</a>（使用者指定，不是 Global Studies 名稱）</td><td>用選修自由組合（<a class='prog-link' href='#prog-U01' data-prog='U01'>Essex</a>、<a class='prog-link' href='#prog-U03' data-prog='U03'>Sussex</a>、<a class='prog-link' href='#prog-A06' data-prog='A06'>Ritsumeikan</a>、<a class='prog-link' href='#prog-A07' data-prog='A07'>Yonsei</a>），或全體依序修同樣的主題學期（<a class='prog-link' href='#prog-E02' data-prog='E02'>Maastricht</a>）；<a class='prog-link' href='#prog-N08' data-prog='N08'>Yale</a> 只舉學生常自己聚焦的主題；<a class='prog-link' href='#prog-N15' data-prog='N15'>ASU Futures</a> 只有選修類別（創意、溝通與文化 15 學分），不分方向</td></tr></tbody></table></div>\n<h3>議題方向常見的名稱</h3>\n<p>各校的議題方向，大致都落在這幾類（一個學校通常有 3–6 類）：</p>\n<div class='tbl-wrap'><table><thead><tr><th>類別</th><th>出現在</th></tr></thead><tbody><tr><td>發展、永續、環境、健康</td><td><a class='prog-link' href='#prog-N01' data-prog='N01'>UCSB</a>、<a class='prog-link' href='#prog-N03' data-prog='N03'>Berkeley</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>UNC</a>、<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>、<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a>、<a class='prog-link' href='#prog-N13' data-prog='N13'>Carleton</a>、<a class='prog-link' href='#prog-N14' data-prog='N14'>Laurier</a>、<a class='prog-link' href='#prog-U06' data-prog='U06'>Warwick</a>（整個學程）、<a class='prog-link' href='#prog-A01' data-prog='A01'>臺師大</a>、<a class='prog-link' href='#prog-A10' data-prog='A10'>CUHK</a>、<a class='prog-link' href='#prog-A11' data-prog='A11'>CityU</a>、<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a>、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>、<a class='prog-link' href='#prog-P02' data-prog='P02'>Monash</a>、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a>、<a class='prog-link' href='#prog-P05' data-prog='P05'>Auckland</a>、<a class='prog-link' href='#prog-N10' data-prog='N10'>ASU Global Studies</a></td></tr><tr><td>政治、治理、安全、和平與衝突</td><td><a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a>、<a class='prog-link' href='#prog-N03' data-prog='N03'>Berkeley</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>UNC</a>、<a class='prog-link' href='#prog-N05' data-prog='N05'>Madison</a>、<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>、<a class='prog-link' href='#prog-N13' data-prog='N13'>Carleton</a>、<a class='prog-link' href='#prog-N14' data-prog='N14'>Laurier</a>、<a class='prog-link' href='#prog-A01' data-prog='A01'>臺師大</a>、<a class='prog-link' href='#prog-A03' data-prog='A03'>淡江</a>、<a class='prog-link' href='#prog-A10' data-prog='A10'>CUHK</a>、<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a>、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a>、<a class='prog-link' href='#prog-P05' data-prog='P05'>Auckland</a>、<a class='prog-link' href='#prog-N10' data-prog='N10'>ASU Global Studies</a></td></tr><tr><td>人權、正義、法律</td><td><a class='prog-link' href='#prog-N01' data-prog='N01'>UCSB</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>UNC</a>、<a class='prog-link' href='#prog-N05' data-prog='N05'>Madison</a>、<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>、<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a>、<a class='prog-link' href='#prog-N13' data-prog='N13'>Carleton</a>、<a class='prog-link' href='#prog-A03' data-prog='A03'>淡江</a>、<a class='prog-link' href='#prog-P02' data-prog='P02'>Monash</a>、<a class='prog-link' href='#prog-P05' data-prog='P05'>Auckland</a>、<a class='prog-link' href='#prog-N10' data-prog='N10'>ASU Global Studies</a></td></tr><tr><td>文化、社會、認同、跨文化溝通</td><td><a class='prog-link' href='#prog-N01' data-prog='N01'>UCSB</a>、<a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a>、<a class='prog-link' href='#prog-N03' data-prog='N03'>Berkeley</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>UNC</a>、<a class='prog-link' href='#prog-N05' data-prog='N05'>Madison</a>、<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>、<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a>、<a class='prog-link' href='#prog-N14' data-prog='N14'>Laurier</a>、<a class='prog-link' href='#prog-A01' data-prog='A01'>臺師大</a>、<a class='prog-link' href='#prog-A10' data-prog='A10'>CUHK</a>、<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a>、<a class='prog-link' href='#prog-P02' data-prog='P02'>Monash</a>、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a></td></tr><tr><td>經濟、政治經濟、商業</td><td><a class='prog-link' href='#prog-N01' data-prog='N01'>UCSB</a>、<a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>UNC</a>、<a class='prog-link' href='#prog-N05' data-prog='N05'>Madison</a>、<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a>、<a class='prog-link' href='#prog-A01' data-prog='A01'>臺師大</a>、<a class='prog-link' href='#prog-A03' data-prog='A03'>淡江</a>、<a class='prog-link' href='#prog-A10' data-prog='A10'>CUHK</a>、<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a>、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>、<a class='prog-link' href='#prog-P05' data-prog='P05'>Auckland</a></td></tr><tr><td>創新、社會創業（對應 T8）</td><td><a class='prog-link' href='#prog-N14' data-prog='N14'>Laurier</a>（系上開的社會創業與創新 Option）、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a>（Social Impact 副修）、<a class='prog-link' href='#prog-N15' data-prog='N15'>ASU Futures</a>（學位本身）；只有課程組或必修專業課的（T8 給 1）：<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a>、<a class='prog-link' href='#prog-U01' data-prog='U01'>Essex</a>、<a class='prog-link' href='#prog-U03' data-prog='U03'>Sussex</a>、<a class='prog-link' href='#prog-A01' data-prog='A01'>臺師大</a></td></tr></tbody></table></div>\n<h3>資料、量化、AI 相關的安排</h3>\n<p>32 個學程裡，<strong>沒有一個把「資料分析」設成和議題並列的正式方向</strong>。比較接近的有：</p>\n<ul><li><a class='prog-link' href='#prog-A10' data-prog='A10'>A10 CUHK</a>：五個選修群組之一是「全球研究的量化方法」。</li><li><a class='prog-link' href='#prog-A03' data-prog='A03'>A03 淡江</a>：系選修除了 A～F 群，另列「AI 應用課程」，還有統計軟體、資料視覺化等選修。</li><li><a class='prog-link' href='#prog-A08' data-prog='A08'>A08 Korea U</a>：「國際研究資料科學」是微學位（修滿 12 學分發證書），不是 concentration。</li><li><a class='prog-link' href='#prog-A07' data-prog='A07'>A07 Yonsei</a>：可以另外加修 AI Concentration major。</li><li><a class='prog-link' href='#prog-A04' data-prog='A04'>A04 Waseda</a>：統計和資料科學入門列為全體必修（2025 年起）。</li><li><a class='prog-link' href='#prog-N08' data-prog='N08'>N08 Yale</a>：量化分析兩門必修。</li><li><a class='prog-link' href='#prog-E02' data-prog='E02'>E02 Maastricht</a>：每個主題學期都有方法實作，質化、量化都有。</li></ul>\n<p><strong>研究方法必修</strong>的有 18 個：<a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a>、<a class='prog-link' href='#prog-N03' data-prog='N03'>Berkeley</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>UNC</a>、<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>、<a class='prog-link' href='#prog-N08' data-prog='N08'>Yale</a>、<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a>、<a class='prog-link' href='#prog-N14' data-prog='N14'>Laurier</a>、<a class='prog-link' href='#prog-U01' data-prog='U01'>Essex</a>（研究入門）、<a class='prog-link' href='#prog-E01' data-prog='E01'>Leiden</a>、<a class='prog-link' href='#prog-E02' data-prog='E02'>Maastricht</a>、<a class='prog-link' href='#prog-E03' data-prog='E03'>Sciences Po</a>、<a class='prog-link' href='#prog-A03' data-prog='A03'>淡江</a>、<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a>、<a class='prog-link' href='#prog-A10' data-prog='A10'>CUHK</a>、<a class='prog-link' href='#prog-A11' data-prog='A11'>CityU</a>、<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a>、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a>、<a class='prog-link' href='#prog-N15' data-prog='N15'>ASU Futures</a>（前瞻方法 FIS 307、407）。 沒有必修方法課，或原文沒寫的有 14 個：<a class='prog-link' href='#prog-N10' data-prog='N10'>ASU Global Studies</a>（2024 年版有方法課，2026 年版拿掉）、<a class='prog-link' href='#prog-A01' data-prog='A01'>臺師大</a>（必修的「社會科學研究導論」英文名是 Introduction to Social Science Studies，方法課「全球研究方法」是選修）、<a class='prog-link' href='#prog-N01' data-prog='N01'>UCSB</a>、<a class='prog-link' href='#prog-N05' data-prog='N05'>Madison</a>、<a class='prog-link' href='#prog-N13' data-prog='N13'>Carleton</a>（各 specialization 自己規定）、<a class='prog-link' href='#prog-U03' data-prog='U03'>Sussex</a>、<a class='prog-link' href='#prog-U06' data-prog='U06'>Warwick</a>、<a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a>、<a class='prog-link' href='#prog-A06' data-prog='A06'>Ritsumeikan</a>、<a class='prog-link' href='#prog-A07' data-prog='A07'>Yonsei</a>（共同核心裡二選一）、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>、<a class='prog-link' href='#prog-P01' data-prog='P01'>Sydney</a>、<a class='prog-link' href='#prog-P02' data-prog='P02'>Monash</a>、<a class='prog-link' href='#prog-P05' data-prog='P05'>Auckland</a>。</p>\n<h3>方向什麼時候選、選了算什麼</h3>\n<ul><li><strong>入學就選</strong>：<a class='prog-link' href='#prog-N13' data-prog='N13'>Carleton</a>、<a class='prog-link' href='#prog-P05' data-prog='P05'>Auckland</a>、<a class='prog-link' href='#prog-E01' data-prog='E01'>Leiden</a>（第一年）、<a class='prog-link' href='#prog-E03' data-prog='E03'>Sciences Po</a>（地區由入學校區決定）。</li><li><strong>大二、大三選</strong>：<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a>（第五學期前）、<a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a>（二年級秋季）、<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>（多數大二）、<a class='prog-link' href='#prog-N14' data-prog='N14'>Laurier</a>（大二起申請）。</li><li><strong>方向會寫在畢業證書或成績單上</strong>：<a class='prog-link' href='#prog-A11' data-prog='A11'>CityU</a>（stream 標在畢業資格上）、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>（申請 concentration 證書）、<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a>（Concentration 證書）、<a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a>（依主修授不同學位名稱）。</li></ul>"
+   "html": "<div class='tbl-wrap'><table><thead><tr><th>分法</th><th>學校數</th><th>學校</th><th>怎麼做</th></tr></thead><tbody><tr><td><strong>議題，要選一個</strong></td><td>9</td><td><a class='prog-link' href='#prog-N05' data-prog='N05'>N05 Madison</a>、<a class='prog-link' href='#prog-N06' data-prog='N06'>N06 Indiana</a>、<a class='prog-link' href='#prog-U06' data-prog='U06'>U06 Warwick</a>、<a class='prog-link' href='#prog-A08' data-prog='A08'>A08 Korea U</a>、<a class='prog-link' href='#prog-A12' data-prog='A12'>A12 NUS</a>、<a class='prog-link' href='#prog-P03' data-prog='P03'>P03 RMIT</a>、<a class='prog-link' href='#prog-N14' data-prog='N14'>N14 Laurier</a>（可不選）、<a class='prog-link' href='#prog-N18' data-prog='N18'>N18 Temple</a>、<a class='prog-link' href='#prog-N19' data-prog='N19'>N19 Pittsburgh</a></td><td>3–6 個議題方向，選一個修 12–27 學分；<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a> 規定至少完成一個、同一門課可以同時算進不同方向；<a class='prog-link' href='#prog-U06' data-prog='U06'>Warwick</a> 是三選二；<a class='prog-link' href='#prog-N18' data-prog='N18'>Temple</a> 的 4 個方向裡有 1 個是地區（拉丁美洲研究）；<a class='prog-link' href='#prog-N19' data-prog='N19'>Pittsburgh</a> 是 Honors 學位、一定要搭另一個主修</td></tr><tr><td><strong>議題，每個都要修</strong></td><td>3</td><td><a class='prog-link' href='#prog-N02' data-prog='N02'>N02 UCLA</a>、<a class='prog-link' href='#prog-N10' data-prog='N10'>N10 ASU Global Studies</a>、<a class='prog-link' href='#prog-N17' data-prog='N17'>N17 San José State</a></td><td><a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a> 三個議題支柱各修 2 門，是平均分布的要求，不是專攻；<a class='prog-link' href='#prog-N10' data-prog='N10'>ASU Global Studies</a> 兩個 track（衝突合作與人權、環境發展與移民）每人都要各修 6 學分，不能只選一個，所以和 <a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a> 同列；<a class='prog-link' href='#prog-N17' data-prog='N17'>San José State</a> 四個領域各修 2 門</td></tr><tr><td><strong>議題分組，但不要求選</strong></td><td>3</td><td><a class='prog-link' href='#prog-A01' data-prog='A01'>A01 臺師大</a>、<a class='prog-link' href='#prog-A10' data-prog='A10'>A10 CUHK</a>、<a class='prog-link' href='#prog-P02' data-prog='P02'>P02 Monash</a></td><td>選修分成幾組主題，學生自己混選、自己組成專長</td></tr><tr><td><strong>議題＋地區一起</strong></td><td>9</td><td><a class='prog-link' href='#prog-N01' data-prog='N01'>N01 UCSB</a>、<a class='prog-link' href='#prog-N03' data-prog='N03'>N03 Berkeley</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>N04 UNC</a>、<a class='prog-link' href='#prog-N09' data-prog='N09'>N09 Minnesota</a>、<a class='prog-link' href='#prog-N13' data-prog='N13'>N13 Carleton</a>、<a class='prog-link' href='#prog-A05' data-prog='A05'>A05 Sophia</a>、<a class='prog-link' href='#prog-A11' data-prog='A11'>A11 CityU</a>、<a class='prog-link' href='#prog-P05' data-prog='P05'>P05 Auckland</a>、<a class='prog-link' href='#prog-N16' data-prog='N16'>N16 UIUC</a></td><td>最常見的是「議題選一個＋地區選一個」（<a class='prog-link' href='#prog-N03' data-prog='N03'>Berkeley</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>UNC</a>、<a class='prog-link' href='#prog-N16' data-prog='N16'>UIUC</a>），語言要對應地區；<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a> 是議題或地區二選一；<a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a> 規定主修、副修必須一個議題、一個地區；<a class='prog-link' href='#prog-P05' data-prog='P05'>Auckland</a> 是議題 major＋必修地區研究 3 門</td></tr><tr><td><strong>只按地區</strong></td><td>1</td><td><a class='prog-link' href='#prog-E01' data-prog='E01'>E01 Leiden</a></td><td>8 區選 1，每區修文化、歷史、經濟、政治＋該區語言</td></tr><tr><td><strong>學科＋地區</strong></td><td>2</td><td><a class='prog-link' href='#prog-E03' data-prog='E03'>E03 Sciences Po</a>、<a class='prog-link' href='#prog-P01' data-prog='P01'>P01 Sydney</a></td><td>選學科 major（經濟、政治、法律、歷史、社會學等）；<a class='prog-link' href='#prog-P01' data-prog='P01'>Sydney</a> 是共同主修再加一個學科、地區或語言的第二主修</td></tr><tr><td><strong>學科，要選一個</strong></td><td>1</td><td><a class='prog-link' href='#prog-P06' data-prog='P06'>P06 Bond</a></td><td>4 個 major 選 1：國際關係、全球商業、數位媒體、資訊安全</td></tr><tr><td><strong>主修不分，另必選副修</strong></td><td>1</td><td><a class='prog-link' href='#prog-E08' data-prog='E08'>E08 Leuphana</a>（名稱不是 Global Studies）</td><td>主修的選修模組自由組合；學校規定一定要另選一個 minor（政治學、法律、經濟、AI、創業等），比照 <a class='prog-link' href='#prog-P01' data-prog='P01'>Sydney</a> 編成「必選」（使用者確認 2026-12-19）</td></tr><tr><td><strong>議題叢集×地區，不設主修</strong></td><td>1</td><td><a class='prog-link' href='#prog-A04' data-prog='A04'>A04 Waseda</a></td><td>7 個議題叢集×地區研究，自己組；另有選修的 Concentration 證書（至少 24 學分）</td></tr><tr><td><strong>議題、地區、實務混合分群</strong></td><td>2</td><td><a class='prog-link' href='#prog-A03' data-prog='A03'>A03 淡江</a>、<a class='prog-link' href='#prog-E09' data-prog='E09'>E09 Pompeu Fabra</a></td><td><a class='prog-link' href='#prog-A03' data-prog='A03'>淡江</a> A～F 六群＋AI 應用課程，不要求選群；<a class='prog-link' href='#prog-E09' data-prog='E09'>Pompeu Fabra</a> 選修分 global、regional（三個地區）、thematic（四個主題）三類模組，不要求選一組</td></tr><tr><td><strong>不分方向</strong></td><td>7</td><td><a class='prog-link' href='#prog-N08' data-prog='N08'>N08 Yale</a>、<a class='prog-link' href='#prog-U01' data-prog='U01'>U01 Essex</a>、<a class='prog-link' href='#prog-U03' data-prog='U03'>U03 Sussex</a>、<a class='prog-link' href='#prog-E02' data-prog='E02'>E02 Maastricht</a>、<a class='prog-link' href='#prog-A06' data-prog='A06'>A06 Ritsumeikan</a>、<a class='prog-link' href='#prog-A07' data-prog='A07'>A07 Yonsei</a>、<a class='prog-link' href='#prog-N15' data-prog='N15'>N15 ASU Futures</a>（使用者指定，不是 Global Studies 名稱）</td><td>用選修自由組合（<a class='prog-link' href='#prog-U01' data-prog='U01'>Essex</a>、<a class='prog-link' href='#prog-U03' data-prog='U03'>Sussex</a>、<a class='prog-link' href='#prog-A06' data-prog='A06'>Ritsumeikan</a>、<a class='prog-link' href='#prog-A07' data-prog='A07'>Yonsei</a>），或全體依序修同樣的主題學期（<a class='prog-link' href='#prog-E02' data-prog='E02'>Maastricht</a>）；<a class='prog-link' href='#prog-N08' data-prog='N08'>Yale</a> 只舉學生常自己聚焦的主題；<a class='prog-link' href='#prog-N15' data-prog='N15'>ASU Futures</a> 只有選修類別（創意、溝通與文化 15 學分），不分方向</td></tr></tbody></table></div>\n<h3>議題方向常見的名稱</h3>\n<p>各校的議題方向，大致都落在這幾類（一個學校通常有 3–6 類）：</p>\n<div class='tbl-wrap'><table><thead><tr><th>類別</th><th>出現在</th></tr></thead><tbody><tr><td>發展、永續、環境、健康</td><td><a class='prog-link' href='#prog-N01' data-prog='N01'>UCSB</a>、<a class='prog-link' href='#prog-N03' data-prog='N03'>Berkeley</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>UNC</a>、<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>、<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a>、<a class='prog-link' href='#prog-N13' data-prog='N13'>Carleton</a>、<a class='prog-link' href='#prog-N14' data-prog='N14'>Laurier</a>、<a class='prog-link' href='#prog-U06' data-prog='U06'>Warwick</a>（整個學程）、<a class='prog-link' href='#prog-A01' data-prog='A01'>臺師大</a>、<a class='prog-link' href='#prog-A10' data-prog='A10'>CUHK</a>、<a class='prog-link' href='#prog-A11' data-prog='A11'>CityU</a>、<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a>、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>、<a class='prog-link' href='#prog-P02' data-prog='P02'>Monash</a>、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a>、<a class='prog-link' href='#prog-P05' data-prog='P05'>Auckland</a>、<a class='prog-link' href='#prog-N10' data-prog='N10'>ASU Global Studies</a>、<a class='prog-link' href='#prog-N16' data-prog='N16'>UIUC</a>、<a class='prog-link' href='#prog-N17' data-prog='N17'>San José State</a>、<a class='prog-link' href='#prog-N19' data-prog='N19'>Pittsburgh</a>、<a class='prog-link' href='#prog-E08' data-prog='E08'>Leuphana</a>（整個學程）、<a class='prog-link' href='#prog-P06' data-prog='P06'>Bond</a>（整個學程）</td></tr><tr><td>政治、治理、安全、和平與衝突</td><td><a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a>、<a class='prog-link' href='#prog-N03' data-prog='N03'>Berkeley</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>UNC</a>、<a class='prog-link' href='#prog-N05' data-prog='N05'>Madison</a>、<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>、<a class='prog-link' href='#prog-N13' data-prog='N13'>Carleton</a>、<a class='prog-link' href='#prog-N14' data-prog='N14'>Laurier</a>、<a class='prog-link' href='#prog-A01' data-prog='A01'>臺師大</a>、<a class='prog-link' href='#prog-A03' data-prog='A03'>淡江</a>、<a class='prog-link' href='#prog-A10' data-prog='A10'>CUHK</a>、<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a>、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a>、<a class='prog-link' href='#prog-P05' data-prog='P05'>Auckland</a>、<a class='prog-link' href='#prog-N10' data-prog='N10'>ASU Global Studies</a>、<a class='prog-link' href='#prog-N16' data-prog='N16'>UIUC</a>、<a class='prog-link' href='#prog-N17' data-prog='N17'>San José State</a>、<a class='prog-link' href='#prog-N18' data-prog='N18'>Temple</a>、<a class='prog-link' href='#prog-N19' data-prog='N19'>Pittsburgh</a>、<a class='prog-link' href='#prog-E09' data-prog='E09'>Pompeu Fabra</a>、<a class='prog-link' href='#prog-P06' data-prog='P06'>Bond</a>（國際關係 major）</td></tr><tr><td>人權、正義、法律</td><td><a class='prog-link' href='#prog-N01' data-prog='N01'>UCSB</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>UNC</a>、<a class='prog-link' href='#prog-N05' data-prog='N05'>Madison</a>、<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>、<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a>、<a class='prog-link' href='#prog-N13' data-prog='N13'>Carleton</a>、<a class='prog-link' href='#prog-A03' data-prog='A03'>淡江</a>、<a class='prog-link' href='#prog-P02' data-prog='P02'>Monash</a>、<a class='prog-link' href='#prog-P05' data-prog='P05'>Auckland</a>、<a class='prog-link' href='#prog-N10' data-prog='N10'>ASU Global Studies</a>、<a class='prog-link' href='#prog-N16' data-prog='N16'>UIUC</a>、<a class='prog-link' href='#prog-N17' data-prog='N17'>San José State</a>、<a class='prog-link' href='#prog-E09' data-prog='E09'>Pompeu Fabra</a></td></tr><tr><td>文化、社會、認同、跨文化溝通</td><td><a class='prog-link' href='#prog-N01' data-prog='N01'>UCSB</a>、<a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a>、<a class='prog-link' href='#prog-N03' data-prog='N03'>Berkeley</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>UNC</a>、<a class='prog-link' href='#prog-N05' data-prog='N05'>Madison</a>、<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>、<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a>、<a class='prog-link' href='#prog-N14' data-prog='N14'>Laurier</a>、<a class='prog-link' href='#prog-A01' data-prog='A01'>臺師大</a>、<a class='prog-link' href='#prog-A10' data-prog='A10'>CUHK</a>、<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a>、<a class='prog-link' href='#prog-P02' data-prog='P02'>Monash</a>、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a>、<a class='prog-link' href='#prog-N16' data-prog='N16'>UIUC</a>、<a class='prog-link' href='#prog-N17' data-prog='N17'>San José State</a>、<a class='prog-link' href='#prog-N18' data-prog='N18'>Temple</a>、<a class='prog-link' href='#prog-N19' data-prog='N19'>Pittsburgh</a>、<a class='prog-link' href='#prog-E09' data-prog='E09'>Pompeu Fabra</a></td></tr><tr><td>經濟、政治經濟、商業</td><td><a class='prog-link' href='#prog-N01' data-prog='N01'>UCSB</a>、<a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>UNC</a>、<a class='prog-link' href='#prog-N05' data-prog='N05'>Madison</a>、<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a>、<a class='prog-link' href='#prog-A01' data-prog='A01'>臺師大</a>、<a class='prog-link' href='#prog-A03' data-prog='A03'>淡江</a>、<a class='prog-link' href='#prog-A10' data-prog='A10'>CUHK</a>、<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a>、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>、<a class='prog-link' href='#prog-P05' data-prog='P05'>Auckland</a>、<a class='prog-link' href='#prog-N16' data-prog='N16'>UIUC</a>、<a class='prog-link' href='#prog-N18' data-prog='N18'>Temple</a>、<a class='prog-link' href='#prog-N19' data-prog='N19'>Pittsburgh</a>、<a class='prog-link' href='#prog-P06' data-prog='P06'>Bond</a>（全球商業 major）</td></tr><tr><td>創新、社會創業（對應 T8）</td><td><a class='prog-link' href='#prog-N14' data-prog='N14'>Laurier</a>（系上開的社會創業與創新 Option）、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a>（Social Impact 副修）、<a class='prog-link' href='#prog-N15' data-prog='N15'>ASU Futures</a>（學位本身）；只有課程組或必修專業課的（T8 給 1）：<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a>、<a class='prog-link' href='#prog-U01' data-prog='U01'>Essex</a>、<a class='prog-link' href='#prog-U03' data-prog='U03'>Sussex</a>、<a class='prog-link' href='#prog-A01' data-prog='A01'>臺師大</a>、<a class='prog-link' href='#prog-E09' data-prog='E09'>Pompeu Fabra</a>（創新與領導模組有社會企業課）</td></tr></tbody></table></div>\n<h3>資料、量化、AI 相關的安排</h3>\n<p>39 個學程裡，<strong>沒有一個把「資料分析」設成和議題並列的正式方向</strong>。比較接近的有：</p>\n<ul><li><a class='prog-link' href='#prog-N16' data-prog='N16'>N16 UIUC</a>：7 個 thematic area 之一是「知識、傳播與資訊系統」。</li><li><a class='prog-link' href='#prog-P06' data-prog='P06'>P06 Bond</a>：4 個 major 裡有數位媒體、資訊安全兩個科技類 major（不是資料分析）。</li><li><a class='prog-link' href='#prog-E08' data-prog='E08'>E08 Leuphana</a>：全院共同必修 AI Literacy。</li><li><a class='prog-link' href='#prog-A10' data-prog='A10'>A10 CUHK</a>：五個選修群組之一是「全球研究的量化方法」。</li><li><a class='prog-link' href='#prog-A03' data-prog='A03'>A03 淡江</a>：系選修除了 A～F 群，另列「AI 應用課程」，還有統計軟體、資料視覺化等選修。</li><li><a class='prog-link' href='#prog-A08' data-prog='A08'>A08 Korea U</a>：「國際研究資料科學」是微學位（修滿 12 學分發證書），不是 concentration。</li><li><a class='prog-link' href='#prog-A07' data-prog='A07'>A07 Yonsei</a>：可以另外加修 AI Concentration major。</li><li><a class='prog-link' href='#prog-A04' data-prog='A04'>A04 Waseda</a>：統計和資料科學入門列為全體必修（2025 年起）。</li><li><a class='prog-link' href='#prog-N08' data-prog='N08'>N08 Yale</a>：量化分析兩門必修。</li><li><a class='prog-link' href='#prog-E02' data-prog='E02'>E02 Maastricht</a>：每個主題學期都有方法實作，質化、量化都有。</li></ul>\n<p><strong>研究方法必修</strong>的有 22 個：<a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a>、<a class='prog-link' href='#prog-N03' data-prog='N03'>Berkeley</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>UNC</a>、<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>、<a class='prog-link' href='#prog-N08' data-prog='N08'>Yale</a>、<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a>、<a class='prog-link' href='#prog-N14' data-prog='N14'>Laurier</a>、<a class='prog-link' href='#prog-U01' data-prog='U01'>Essex</a>（研究入門）、<a class='prog-link' href='#prog-E01' data-prog='E01'>Leiden</a>、<a class='prog-link' href='#prog-E02' data-prog='E02'>Maastricht</a>、<a class='prog-link' href='#prog-E03' data-prog='E03'>Sciences Po</a>、<a class='prog-link' href='#prog-A03' data-prog='A03'>淡江</a>、<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a>、<a class='prog-link' href='#prog-A10' data-prog='A10'>CUHK</a>、<a class='prog-link' href='#prog-A11' data-prog='A11'>CityU</a>、<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a>、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a>、<a class='prog-link' href='#prog-N15' data-prog='N15'>ASU Futures</a>（前瞻方法 FIS 307、407）、<a class='prog-link' href='#prog-N18' data-prog='N18'>Temple</a>、<a class='prog-link' href='#prog-N19' data-prog='N19'>Pittsburgh</a>、<a class='prog-link' href='#prog-E08' data-prog='E08'>Leuphana</a>、<a class='prog-link' href='#prog-E09' data-prog='E09'>Pompeu Fabra</a>（研究方法、資料分析都必修）。 沒有必修方法課，或原文沒寫的有 17 個：<a class='prog-link' href='#prog-N16' data-prog='N16'>UIUC</a>（拿 distinction 才要修）、<a class='prog-link' href='#prog-N17' data-prog='N17'>San José State</a>、<a class='prog-link' href='#prog-P06' data-prog='P06'>Bond</a>、<a class='prog-link' href='#prog-N10' data-prog='N10'>ASU Global Studies</a>（2024 年版有方法課，2026 年版拿掉）、<a class='prog-link' href='#prog-A01' data-prog='A01'>臺師大</a>（必修的「社會科學研究導論」英文名是 Introduction to Social Science Studies，方法課「全球研究方法」是選修）、<a class='prog-link' href='#prog-N01' data-prog='N01'>UCSB</a>、<a class='prog-link' href='#prog-N05' data-prog='N05'>Madison</a>、<a class='prog-link' href='#prog-N13' data-prog='N13'>Carleton</a>（各 specialization 自己規定）、<a class='prog-link' href='#prog-U03' data-prog='U03'>Sussex</a>、<a class='prog-link' href='#prog-U06' data-prog='U06'>Warwick</a>、<a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a>、<a class='prog-link' href='#prog-A06' data-prog='A06'>Ritsumeikan</a>、<a class='prog-link' href='#prog-A07' data-prog='A07'>Yonsei</a>（共同核心裡二選一）、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>、<a class='prog-link' href='#prog-P01' data-prog='P01'>Sydney</a>、<a class='prog-link' href='#prog-P02' data-prog='P02'>Monash</a>、<a class='prog-link' href='#prog-P05' data-prog='P05'>Auckland</a>。</p>\n<h3>方向什麼時候選、選了算什麼</h3>\n<ul><li><strong>入學就選</strong>：<a class='prog-link' href='#prog-N13' data-prog='N13'>Carleton</a>、<a class='prog-link' href='#prog-P05' data-prog='P05'>Auckland</a>、<a class='prog-link' href='#prog-E01' data-prog='E01'>Leiden</a>（第一年）、<a class='prog-link' href='#prog-E03' data-prog='E03'>Sciences Po</a>（地區由入學校區決定）。</li><li><strong>大二、大三選</strong>：<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a>（第五學期前）、<a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a>（二年級秋季）、<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>（多數大二）、<a class='prog-link' href='#prog-N14' data-prog='N14'>Laurier</a>（大二起申請）。</li><li><strong>方向會寫在畢業證書或成績單上</strong>：<a class='prog-link' href='#prog-A11' data-prog='A11'>CityU</a>（stream 標在畢業資格上）、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>（申請 concentration 證書）、<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a>（Concentration 證書）、<a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a>（依主修授不同學位名稱）。</li></ul>"
   },
   {
    "title": "二、職涯連結常見的做法",
-   "html": "<div class='tbl-wrap'><table><thead><tr><th>做法</th><th>必修的學校</th><th>選修或鼓勵的學校</th></tr></thead><tbody><tr><td><strong>實習</strong></td><td><a class='prog-link' href='#prog-A10' data-prog='A10'>CUHK</a>（3 units）、<a class='prog-link' href='#prog-A11' data-prog='A11'>CityU</a>（核心課）、<a class='prog-link' href='#prog-E03' data-prog='E03'>Sciences Po</a>（140 小時公民實習）、<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a>（實習或海外二選一）、<a class='prog-link' href='#prog-N10' data-prog='N10'>ASU Global Studies</a>（SGS 484 實習或國際經驗二選一）</td><td>多數學校有實習學分課（<a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a>、<a class='prog-link' href='#prog-N03' data-prog='N03'>Berkeley</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>UNC</a>、<a class='prog-link' href='#prog-N13' data-prog='N13'>Carleton</a>、<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a>、<a class='prog-link' href='#prog-A06' data-prog='A06'>Ritsumeikan</a>、<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a>、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a>、<a class='prog-link' href='#prog-P02' data-prog='P02'>Monash</a>、<a class='prog-link' href='#prog-A03' data-prog='A03'>淡江</a>、<a class='prog-link' href='#prog-N15' data-prog='N15'>ASU Futures</a> 等），也有加一年的 placement 或 co-op（<a class='prog-link' href='#prog-U01' data-prog='U01'>Essex</a>、<a class='prog-link' href='#prog-U03' data-prog='U03'>Sussex</a>、<a class='prog-link' href='#prog-U06' data-prog='U06'>Warwick</a>、<a class='prog-link' href='#prog-N13' data-prog='N13'>Carleton</a>、<a class='prog-link' href='#prog-N14' data-prog='N14'>Laurier</a>）</td></tr><tr><td><strong>海外經驗</strong></td><td><a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a>（暑期海外課 2 門）、<a class='prog-link' href='#prog-N13' data-prog='N13'>Carleton</a> Honours（五種方式擇一）、<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a>（或實習）、<a class='prog-link' href='#prog-E03' data-prog='E03'>Sciences Po</a>（第三年整年）、<a class='prog-link' href='#prog-A03' data-prog='A03'>淡江</a>（大三整年）、<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a>（母語日語者）、<a class='prog-link' href='#prog-A06' data-prog='A06'>Ritsumeikan</a> 雙學位（ANU 一年）、<a class='prog-link' href='#prog-A10' data-prog='A10'>CUHK</a>（一學期）、<a class='prog-link' href='#prog-A11' data-prog='A11'>CityU</a>、<a class='prog-link' href='#prog-P02' data-prog='P02'>Monash</a>（可線上）、<a class='prog-link' href='#prog-N10' data-prog='N10'>ASU Global Studies</a>（或實習）</td><td>其他多數學校鼓勵出國；<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a> 的簡介說必須有海外經驗，但修業規定清單裡沒有</td></tr><tr><td><strong>替真實對象做的專案</strong></td><td><a class='prog-link' href='#prog-N08' data-prog='N08'>Yale</a> capstone（小組替外部客戶做政策專案）、<a class='prog-link' href='#prog-E01' data-prog='E01'>Leiden</a> PRINS（12 週顧問專案）、<a class='prog-link' href='#prog-E02' data-prog='E02'>Maastricht</a> 第六學期（外部 challenge owner）、<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a> Task Force（政策研究報告）、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a> Global Challenges（業界、社區夥伴）、<a class='prog-link' href='#prog-U06' data-prog='U06'>Warwick</a> 一年級社區專案、<a class='prog-link' href='#prog-U01' data-prog='U01'>Essex</a> capstone（真實全球挑戰）</td><td><a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>（Diplomacy Lab、替客戶做顧問專案）、<a class='prog-link' href='#prog-P01' data-prog='P01'>Sydney</a>（業界與社區專題）、<a class='prog-link' href='#prog-U03' data-prog='U03'>Sussex</a>（學生顧問專案）</td></tr><tr><td><strong>總結專題或論文</strong></td><td>約 18 個（<a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a>、<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a>、<a class='prog-link' href='#prog-N08' data-prog='N08'>Yale</a>、<a class='prog-link' href='#prog-N13' data-prog='N13'>Carleton</a> Honours、<a class='prog-link' href='#prog-U01' data-prog='U01'>Essex</a>、<a class='prog-link' href='#prog-U06' data-prog='U06'>Warwick</a>、<a class='prog-link' href='#prog-E01' data-prog='E01'>Leiden</a>、<a class='prog-link' href='#prog-E02' data-prog='E02'>Maastricht</a>、<a class='prog-link' href='#prog-E03' data-prog='E03'>Sciences Po</a>、<a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a>、<a class='prog-link' href='#prog-A06' data-prog='A06'>Ritsumeikan</a> 研討課、<a class='prog-link' href='#prog-A10' data-prog='A10'>CUHK</a>、<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a> Honours、<a class='prog-link' href='#prog-P01' data-prog='P01'>Sydney</a>、<a class='prog-link' href='#prog-P02' data-prog='P02'>Monash</a>、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a>、<a class='prog-link' href='#prog-N15' data-prog='N15'>ASU Futures</a>（FIS 480 studio 或榮譽論文二選一）；<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a> 名義選修、實際上都修）。<a class='prog-link' href='#prog-N10' data-prog='N10'>ASU Global Studies</a> 沒有論文或專題課，只有線上版頁把 SGS 484 叫 capstone，沒算進來</td><td><a class='prog-link' href='#prog-N01' data-prog='N01'>UCSB</a>、<a class='prog-link' href='#prog-N03' data-prog='N03'>Berkeley</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>UNC</a>、<a class='prog-link' href='#prog-N05' data-prog='N05'>Madison</a>、<a class='prog-link' href='#prog-N14' data-prog='N14'>Laurier</a>、<a class='prog-link' href='#prog-U03' data-prog='U03'>Sussex</a>、<a class='prog-link' href='#prog-A07' data-prog='A07'>Yonsei</a> 只有選修的論文或 Honours；<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a> 進階寫作三選一，其中一項是寫作課，可以不做專題</td></tr><tr><td><strong>職涯課排進課表</strong></td><td><a class='prog-link' href='#prog-U01' data-prog='U01'>Essex</a>（大一 Beyond the BA）、<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>（全院職涯準備課 2 門）、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a>（二年級 Global Careers）、<a class='prog-link' href='#prog-N10' data-prog='N10'>ASU Global Studies</a>（大一下 SGS 204 職涯發展課）</td><td><a class='prog-link' href='#prog-U01' data-prog='U01'>Essex</a> 大二、大三職涯課；<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>「成為國際發展專業者」；<a class='prog-link' href='#prog-A06' data-prog='A06'>Ritsumeikan</a> Career Design 1、2；<a class='prog-link' href='#prog-A03' data-prog='A03'>淡江</a>國際就業市場、駐外人員國考準備</td></tr><tr><td><strong>依職涯排好的修課路徑</strong></td><td>—</td><td><a class='prog-link' href='#prog-N01' data-prog='N01'>UCSB</a>（3 條路徑，各附技能、出路、課單）、<a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a>（4 個依職涯的修課模型）、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>（三個方向的建議修課圖）、<a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a>（8 項職涯能力自我檢核，依領域列資源）</td></tr><tr><td><strong>系上專屬的職涯人員</strong></td><td>—</td><td><a class='prog-link' href='#prog-N05' data-prog='N05'>Madison</a>（主修專職職涯顧問）、<a class='prog-link' href='#prog-U06' data-prog='U06'>Warwick</a>（專任就業與實習經理）、<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a>、<a class='prog-link' href='#prog-A07' data-prog='A07'>Yonsei</a>、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>（學院職涯中心）；<a class='prog-link' href='#prog-E02' data-prog='E02'>Maastricht</a>、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a> 每人配導師</td></tr><tr><td><strong>證書、微學位、加修</strong></td><td><a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>（一定要另修輔系、證書或第二主修）</td><td><a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a> 微學位 5 種、<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a> Concentration 證書、<a class='prog-link' href='#prog-E03' data-prog='E03'>Sciences Po</a> 主題認證、<a class='prog-link' href='#prog-U06' data-prog='U06'>Warwick</a> 專業學會認證和課外證書、<a class='prog-link' href='#prog-N05' data-prog='N05'>Madison</a> 證書學程、<a class='prog-link' href='#prog-A01' data-prog='A01'>臺師大</a>專業學分學程</td></tr><tr><td><strong>公布畢業生去向數據</strong></td><td>—</td><td><a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>（93.5% 六個月內有去向）、<a class='prog-link' href='#prog-E01' data-prog='E01'>Leiden</a>（84% 六個月內就業）、<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a>、<a class='prog-link' href='#prog-A06' data-prog='A06'>Ritsumeikan</a>、<a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a></td></tr></tbody></table></div>"
+   "html": "<div class='tbl-wrap'><table><thead><tr><th>做法</th><th>必修的學校</th><th>選修或鼓勵的學校</th></tr></thead><tbody><tr><td><strong>實習</strong></td><td><a class='prog-link' href='#prog-A10' data-prog='A10'>CUHK</a>（3 units）、<a class='prog-link' href='#prog-A11' data-prog='A11'>CityU</a>（核心課）、<a class='prog-link' href='#prog-E03' data-prog='E03'>Sciences Po</a>（140 小時公民實習）、<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a>（實習或海外二選一）、<a class='prog-link' href='#prog-N10' data-prog='N10'>ASU Global Studies</a>（SGS 484 實習或國際經驗二選一）、<a class='prog-link' href='#prog-P06' data-prog='P06'>Bond</a>（實習或 Capstone 二選一）</td><td>多數學校有實習學分課（<a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a>、<a class='prog-link' href='#prog-N03' data-prog='N03'>Berkeley</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>UNC</a>、<a class='prog-link' href='#prog-N13' data-prog='N13'>Carleton</a>、<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a>、<a class='prog-link' href='#prog-A06' data-prog='A06'>Ritsumeikan</a>、<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a>、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a>、<a class='prog-link' href='#prog-P02' data-prog='P02'>Monash</a>、<a class='prog-link' href='#prog-A03' data-prog='A03'>淡江</a>、<a class='prog-link' href='#prog-N15' data-prog='N15'>ASU Futures</a>、<a class='prog-link' href='#prog-N16' data-prog='N16'>UIUC</a>、<a class='prog-link' href='#prog-N18' data-prog='N18'>Temple</a>、<a class='prog-link' href='#prog-E09' data-prog='E09'>Pompeu Fabra</a> 等；<a class='prog-link' href='#prog-N17' data-prog='N17'>San José State</a>、<a class='prog-link' href='#prog-N19' data-prog='N19'>Pittsburgh</a> 可用海外實習滿足國際經驗要求），也有加一年的 placement 或 co-op（<a class='prog-link' href='#prog-U01' data-prog='U01'>Essex</a>、<a class='prog-link' href='#prog-U03' data-prog='U03'>Sussex</a>、<a class='prog-link' href='#prog-U06' data-prog='U06'>Warwick</a>、<a class='prog-link' href='#prog-N13' data-prog='N13'>Carleton</a>、<a class='prog-link' href='#prog-N14' data-prog='N14'>Laurier</a>）</td></tr><tr><td><strong>海外經驗</strong></td><td><a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a>（暑期海外課 2 門）、<a class='prog-link' href='#prog-N13' data-prog='N13'>Carleton</a> Honours（五種方式擇一）、<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a>（或實習）、<a class='prog-link' href='#prog-E03' data-prog='E03'>Sciences Po</a>（第三年整年）、<a class='prog-link' href='#prog-A03' data-prog='A03'>淡江</a>（大三整年）、<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a>（母語日語者）、<a class='prog-link' href='#prog-A06' data-prog='A06'>Ritsumeikan</a> 雙學位（ANU 一年）、<a class='prog-link' href='#prog-A10' data-prog='A10'>CUHK</a>（一學期）、<a class='prog-link' href='#prog-A11' data-prog='A11'>CityU</a>、<a class='prog-link' href='#prog-P02' data-prog='P02'>Monash</a>（可線上）、<a class='prog-link' href='#prog-N10' data-prog='N10'>ASU Global Studies</a>（或實習）、<a class='prog-link' href='#prog-N16' data-prog='N16'>UIUC</a>（一學期）、<a class='prog-link' href='#prog-N17' data-prog='N17'>San José State</a>（海外課或一學期）、<a class='prog-link' href='#prog-N19' data-prog='N19'>Pittsburgh</a>（至少 4 週）、<a class='prog-link' href='#prog-E09' data-prog='E09'>Pompeu Fabra</a>（至少 20 ECTS）</td><td><a class='prog-link' href='#prog-N18' data-prog='N18'>Temple</a>（海外或修 2 門地區課二選一）、<a class='prog-link' href='#prog-E08' data-prog='E08'>Leuphana</a>（可申請整合式海外年）；其他多數學校鼓勵出國；<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a> 的簡介說必須有海外經驗，但修業規定清單裡沒有</td></tr><tr><td><strong>替真實對象做的專案</strong></td><td><a class='prog-link' href='#prog-N08' data-prog='N08'>Yale</a> capstone（小組替外部客戶做政策專案）、<a class='prog-link' href='#prog-E01' data-prog='E01'>Leiden</a> PRINS（12 週顧問專案）、<a class='prog-link' href='#prog-E02' data-prog='E02'>Maastricht</a> 第六學期（外部 challenge owner）、<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a> Task Force（政策研究報告）、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a> Global Challenges（業界、社區夥伴）、<a class='prog-link' href='#prog-U06' data-prog='U06'>Warwick</a> 一年級社區專案、<a class='prog-link' href='#prog-U01' data-prog='U01'>Essex</a> capstone（真實全球挑戰）、<a class='prog-link' href='#prog-E08' data-prog='E08'>Leuphana</a> 第 4 學期永續研究專題（和外部夥伴）</td><td><a class='prog-link' href='#prog-P06' data-prog='P06'>Bond</a> Capstone（真實都市發展或環境管理專案，和實習二選一）、<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>（Diplomacy Lab、替客戶做顧問專案）、<a class='prog-link' href='#prog-P01' data-prog='P01'>Sydney</a>（業界與社區專題）、<a class='prog-link' href='#prog-U03' data-prog='U03'>Sussex</a>（學生顧問專案）</td></tr><tr><td><strong>總結專題或論文</strong></td><td>約 24 個（<a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a>、<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a>、<a class='prog-link' href='#prog-N08' data-prog='N08'>Yale</a>、<a class='prog-link' href='#prog-N13' data-prog='N13'>Carleton</a> Honours、<a class='prog-link' href='#prog-U01' data-prog='U01'>Essex</a>、<a class='prog-link' href='#prog-U06' data-prog='U06'>Warwick</a>、<a class='prog-link' href='#prog-E01' data-prog='E01'>Leiden</a>、<a class='prog-link' href='#prog-E02' data-prog='E02'>Maastricht</a>、<a class='prog-link' href='#prog-E03' data-prog='E03'>Sciences Po</a>、<a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a>、<a class='prog-link' href='#prog-A06' data-prog='A06'>Ritsumeikan</a> 研討課、<a class='prog-link' href='#prog-A10' data-prog='A10'>CUHK</a>、<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a> Honours、<a class='prog-link' href='#prog-P01' data-prog='P01'>Sydney</a>、<a class='prog-link' href='#prog-P02' data-prog='P02'>Monash</a>、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a>、<a class='prog-link' href='#prog-N15' data-prog='N15'>ASU Futures</a>（FIS 480 studio 或榮譽論文二選一）、<a class='prog-link' href='#prog-N17' data-prog='N17'>San José State</a>、<a class='prog-link' href='#prog-N18' data-prog='N18'>Temple</a>、<a class='prog-link' href='#prog-N19' data-prog='N19'>Pittsburgh</a>（BPhil 論文公開答辯）、<a class='prog-link' href='#prog-E08' data-prog='E08'>Leuphana</a>、<a class='prog-link' href='#prog-E09' data-prog='E09'>Pompeu Fabra</a>、<a class='prog-link' href='#prog-P06' data-prog='P06'>Bond</a>（和實習二選一）；<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a> 名義選修、實際上都修）。<a class='prog-link' href='#prog-N10' data-prog='N10'>ASU Global Studies</a> 沒有論文或專題課，只有線上版頁把 SGS 484 叫 capstone，沒算進來</td><td><a class='prog-link' href='#prog-N01' data-prog='N01'>UCSB</a>、<a class='prog-link' href='#prog-N03' data-prog='N03'>Berkeley</a>、<a class='prog-link' href='#prog-N04' data-prog='N04'>UNC</a>、<a class='prog-link' href='#prog-N05' data-prog='N05'>Madison</a>、<a class='prog-link' href='#prog-N14' data-prog='N14'>Laurier</a>、<a class='prog-link' href='#prog-U03' data-prog='U03'>Sussex</a>、<a class='prog-link' href='#prog-A07' data-prog='A07'>Yonsei</a>、<a class='prog-link' href='#prog-N16' data-prog='N16'>UIUC</a> 只有選修的論文或 Honours；<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a> 進階寫作三選一，其中一項是寫作課，可以不做專題</td></tr><tr><td><strong>職涯課排進課表</strong></td><td><a class='prog-link' href='#prog-U01' data-prog='U01'>Essex</a>（大一 Beyond the BA）、<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>（全院職涯準備課 2 門）、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a>（二年級 Global Careers）、<a class='prog-link' href='#prog-N10' data-prog='N10'>ASU Global Studies</a>（大一下 SGS 204 職涯發展課）、<a class='prog-link' href='#prog-N18' data-prog='N18'>Temple</a>（CLA 1002，1 學分）、<a class='prog-link' href='#prog-P06' data-prog='P06'>Bond</a>（Beyond <a class='prog-link' href='#prog-P06' data-prog='P06'>Bond</a>，全校必修 0 學分線上課程）、<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a>（全院 CLA 3002，大二；第十一段補）、<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a>（Career Compass I–IV，學院必修 0 學分；第十一段補）</td><td><a class='prog-link' href='#prog-N05' data-prog='N05'>Madison</a> INTL ST 275、<a class='prog-link' href='#prog-U03' data-prog='U03'>Sussex</a> D6001、<a class='prog-link' href='#prog-E01' data-prog='E01'>Leiden</a> 實習準備課（第十一段補）；<a class='prog-link' href='#prog-N16' data-prog='N16'>UIUC</a> GLBL 225 實習職涯課；<a class='prog-link' href='#prog-U01' data-prog='U01'>Essex</a> 大二、大三職涯課；<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>「成為國際發展專業者」；<a class='prog-link' href='#prog-A06' data-prog='A06'>Ritsumeikan</a> Career Design 1、2；<a class='prog-link' href='#prog-A03' data-prog='A03'>淡江</a>國際就業市場、駐外人員國考準備</td></tr><tr><td><strong>依職涯排好的修課路徑</strong></td><td>—</td><td><a class='prog-link' href='#prog-N01' data-prog='N01'>UCSB</a>（3 條路徑，各附技能、出路、課單）、<a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a>（4 個依職涯的修課模型）、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>（三個方向的建議修課圖）、<a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a>（8 項職涯能力自我檢核，依領域列資源）</td></tr><tr><td><strong>系上專屬的職涯人員</strong></td><td>—</td><td><a class='prog-link' href='#prog-N05' data-prog='N05'>Madison</a>（主修專職職涯顧問）、<a class='prog-link' href='#prog-U06' data-prog='U06'>Warwick</a>（專任就業與實習經理）、<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a>、<a class='prog-link' href='#prog-A07' data-prog='A07'>Yonsei</a>、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>（學院職涯中心）；<a class='prog-link' href='#prog-E02' data-prog='E02'>Maastricht</a>、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a> 每人配導師</td></tr><tr><td><strong>證書、微學位、加修</strong></td><td><a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>（一定要另修輔系、證書或第二主修）、<a class='prog-link' href='#prog-N17' data-prog='N17'>San José State</a>（一定要修副修）、<a class='prog-link' href='#prog-E08' data-prog='E08'>Leuphana</a>（一定要選 minor）、<a class='prog-link' href='#prog-N19' data-prog='N19'>Pittsburgh</a>（一定要搭另一個主修）</td><td><a class='prog-link' href='#prog-N16' data-prog='N16'>UIUC</a> 三種證書和副修、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a> 微學位 5 種、<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a> Concentration 證書、<a class='prog-link' href='#prog-E03' data-prog='E03'>Sciences Po</a> 主題認證、<a class='prog-link' href='#prog-U06' data-prog='U06'>Warwick</a> 專業學會認證和課外證書、<a class='prog-link' href='#prog-N05' data-prog='N05'>Madison</a> 證書學程、<a class='prog-link' href='#prog-A01' data-prog='A01'>臺師大</a>專業學分學程</td></tr><tr><td><strong>公布畢業生去向數據</strong></td><td>—</td><td><a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>（93.5% 六個月內有去向）、<a class='prog-link' href='#prog-E01' data-prog='E01'>Leiden</a>（84% 六個月內就業）、<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a>、<a class='prog-link' href='#prog-A06' data-prog='A06'>Ritsumeikan</a>、<a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a></td></tr></tbody></table></div>"
   }
  ],
  "showIci": true,
@@ -4157,50 +5029,50 @@ window.PROGRAM_DATA = {
    {
     "id": "T1",
     "name": "發展與永續",
-    "x": 0.0699,
-    "y": -0.1981
+    "x": 0.055,
+    "y": -0.0631
    },
    {
     "id": "T2",
     "name": "治理、安全與和平",
-    "x": -0.0051,
-    "y": -0.1122
+    "x": -0.0145,
+    "y": -0.0943
    },
    {
     "id": "T3",
     "name": "人權、正義與法律",
-    "x": -0.0054,
-    "y": -0.1549
+    "x": 0.0247,
+    "y": -0.1031
    },
    {
     "id": "T4",
     "name": "文化、社會與認同",
-    "x": 0.0396,
-    "y": -0.0928
+    "x": 0.0139,
+    "y": -0.1208
    },
    {
     "id": "T5",
     "name": "經濟與商業",
-    "x": -0.2656,
-    "y": -0.0346
+    "x": -0.242,
+    "y": -0.0149
    },
    {
     "id": "T6",
     "name": "地區研究",
-    "x": -0.4113,
-    "y": 0.1213
+    "x": -0.369,
+    "y": -0.0872
    },
    {
     "id": "T7",
     "name": "科技、資料與 AI",
-    "x": 0.1343,
-    "y": 0.9494
+    "x": 0.1004,
+    "y": 0.8812
    },
    {
     "id": "T8",
     "name": "創新與社會創業",
-    "x": 1.7519,
-    "y": -0.0317
+    "x": 1.8666,
+    "y": -0.1829
    }
   ],
   "schools": [
@@ -4230,8 +5102,8 @@ window.PROGRAM_DATA = {
      "T7": "DA軌＋AI微學程",
      "T8": "設計思維、國際創新管理等9門"
     },
-    "x": 0.4596,
-    "y": 0.2707,
+    "x": 0.4681,
+    "y": 0.3,
     "onMap": true,
     "source": "使用者確認",
     "sim": null
@@ -4262,8 +5134,8 @@ window.PROGRAM_DATA = {
      "T7": "建議路徑課單有 4 門科技與社會課",
      "T8": "沒有創新或創業課"
     },
-    "x": -0.2758,
-    "y": 0.256,
+    "x": -0.2631,
+    "y": 0.1416,
     "onMap": true,
     "source": "Claude 起草",
     "sim": 0.7255
@@ -4294,8 +5166,8 @@ window.PROGRAM_DATA = {
      "T7": "沒有",
      "T8": "沒有創新或創業課"
     },
-    "x": -0.2486,
-    "y": -0.2683,
+    "x": -0.2331,
+    "y": -0.2938,
     "onMap": true,
     "source": "Claude 起草",
     "sim": 0.7493
@@ -4326,8 +5198,8 @@ window.PROGRAM_DATA = {
      "T7": "社會與文化課單有 6 門科技媒體課",
      "T8": "沒有創新或創業課"
     },
-    "x": -0.1626,
-    "y": 0.0119,
+    "x": -0.1581,
+    "y": -0.0215,
     "onMap": true,
     "source": "Claude 起草",
     "sim": 0.8315
@@ -4358,8 +5230,8 @@ window.PROGRAM_DATA = {
      "T7": "沒有",
      "T8": "原文沒寫創新課群，只有 1 門"
     },
-    "x": -0.2486,
-    "y": -0.2683,
+    "x": -0.2331,
+    "y": -0.2938,
     "onMap": true,
     "source": "Claude 起草",
     "sim": 0.7493
@@ -4390,8 +5262,8 @@ window.PROGRAM_DATA = {
      "T7": "文化 option 選修有 4 門科技課",
      "T8": "原文沒寫創新課群，只有 1 門"
     },
-    "x": -0.1596,
-    "y": 0.026,
+    "x": -0.1552,
+    "y": 0.0214,
     "onMap": true,
     "source": "Claude 起草",
     "sim": 0.8421
@@ -4422,8 +5294,8 @@ window.PROGRAM_DATA = {
      "T7": "沒有",
      "T8": "沒有創新或創業課"
     },
-    "x": -0.086,
-    "y": -0.4048,
+    "x": -0.0857,
+    "y": -0.289,
     "onMap": true,
     "source": "Claude 起草",
     "sim": 0.8208
@@ -4454,8 +5326,8 @@ window.PROGRAM_DATA = {
      "T7": "選修有AI、科技與戰爭課",
      "T8": "沒有（只1門創意課）"
     },
-    "x": -0.0992,
-    "y": 0.0045,
+    "x": -0.0963,
+    "y": 0.05,
     "onMap": true,
     "source": "Claude 起草",
     "sim": 0.8603
@@ -4486,8 +5358,8 @@ window.PROGRAM_DATA = {
      "T7": "沒有",
      "T8": "海外方向有3門社會創業課"
     },
-    "x": 0.1184,
-    "y": -0.256,
+    "x": 0.1623,
+    "y": -0.3225,
     "onMap": true,
     "source": "Claude 起草",
     "sim": 0.78
@@ -4518,8 +5390,8 @@ window.PROGRAM_DATA = {
      "T7": "沒有（SGS 401統計屬方法）",
      "T8": "沒有"
     },
-    "x": -0.2486,
-    "y": -0.2683,
+    "x": -0.2331,
+    "y": -0.2938,
     "onMap": true,
     "source": "Claude 起草",
     "sim": 0.7493
@@ -4550,8 +5422,8 @@ window.PROGRAM_DATA = {
      "T7": "媒體方向進階核心有 3 門數位網路課",
      "T8": "沒有創新或創業課"
     },
-    "x": -0.2028,
-    "y": 0.0018,
+    "x": -0.1949,
+    "y": -0.024,
     "onMap": true,
     "source": "Claude 起草",
     "sim": 0.8259
@@ -4582,8 +5454,8 @@ window.PROGRAM_DATA = {
      "T7": "沒有",
      "T8": "系上辦社會創業與創新Option"
     },
-    "x": 1.0634,
-    "y": -0.3888,
+    "x": 1.1295,
+    "y": -0.4155,
     "onMap": true,
     "source": "Claude 起草",
     "sim": 0.8346
@@ -4614,11 +5486,139 @@ window.PROGRAM_DATA = {
      "T7": "學位本身：科技如何影響社會",
      "T8": "學位本身：創新、前瞻、設計"
     },
-    "x": 1.2493,
-    "y": 0.5456,
+    "x": 1.3187,
+    "y": 0.4627,
     "onMap": true,
     "source": "Claude 起草",
     "sim": 0.8609
+   },
+   {
+    "id": "N16",
+    "home": false,
+    "region": "北美",
+    "school": "University of Illinois Urbana-Champaign (UIUC)",
+    "name": "Global Studies（BALAS）",
+    "scores": {
+     "T1": 2,
+     "T2": 2,
+     "T3": 2,
+     "T4": 2,
+     "T5": 2,
+     "T6": 2,
+     "T7": 2,
+     "T8": 0
+    },
+    "basis": {
+     "T1": "環境永續、全球健康兩個主題區",
+     "T2": "治理衝突主題區",
+     "T3": "人權主題區",
+     "T4": "文化接觸主題區",
+     "T5": "財富與貧窮主題區",
+     "T6": "地區研究要選定一區",
+     "T7": "知識傳播資訊系統主題區",
+     "T8": "沒有"
+    },
+    "x": -0.1621,
+    "y": 0.2072,
+    "onMap": true,
+    "source": "Claude 起草",
+    "sim": 0.8671
+   },
+   {
+    "id": "N17",
+    "home": false,
+    "region": "北美",
+    "school": "San José State University (SJSU)",
+    "name": "Global Studies, BA",
+    "scores": {
+     "T1": 1,
+     "T2": 1,
+     "T3": 1,
+     "T4": 1,
+     "T5": 1,
+     "T6": 1,
+     "T7": 1,
+     "T8": 0
+    },
+    "basis": {
+     "T1": "全球永續領域必修2門",
+     "T2": "安全與科技領域必修2門",
+     "T3": "發展人權領域有JS人權課3門",
+     "T4": "文化社會領域必修2門",
+     "T5": "有BUS3、ECON、POLS經濟課5門",
+     "T6": "選修有ENGL地區文學4門",
+     "T7": "GLST 156、GIS、網路犯罪等課",
+     "T8": "沒有"
+    },
+    "x": -0.1621,
+    "y": 0.2072,
+    "onMap": true,
+    "source": "Claude 起草",
+    "sim": 0.8671
+   },
+   {
+    "id": "N18",
+    "home": false,
+    "region": "北美",
+    "school": "Temple University",
+    "name": "Global Studies",
+    "scores": {
+     "T1": 1,
+     "T2": 2,
+     "T3": 0,
+     "T4": 2,
+     "T5": 2,
+     "T6": 2,
+     "T7": 0,
+     "T8": 0
+    },
+    "basis": {
+     "T1": "經濟方向有發展、貧窮課4門以上",
+     "T2": "Global Security方向",
+     "T3": "沒有人權或法律課群",
+     "T4": "Global Cultures方向",
+     "T5": "Global Economy方向",
+     "T6": "拉美研究方向（LAS）",
+     "T7": "原文沒寫科技或資料課",
+     "T8": "沒有"
+    },
+    "x": -0.3412,
+    "y": -0.2826,
+    "onMap": true,
+    "source": "Claude 起草",
+    "sim": 0.6677
+   },
+   {
+    "id": "N19",
+    "home": false,
+    "region": "北美",
+    "school": "University of Pittsburgh",
+    "name": "International and Area Studies（IAS）, Global Studies Track（Honors College 和 Global Studies Center 合辦）",
+    "scores": {
+     "T1": 2,
+     "T2": 2,
+     "T3": 1,
+     "T4": 2,
+     "T5": 2,
+     "T6": 1,
+     "T7": 1,
+     "T8": 0
+    },
+    "basis": {
+     "T1": "生態方向、健康福祉方向",
+     "T2": "和平衝突安全、政治經濟方向",
+     "T3": "安全方向含人權國際法，法學院課3門以上",
+     "T4": "Cultural Dynamics方向",
+     "T5": "政治與經濟方向",
+     "T6": "方向課單有非洲、東亞等地區課多門",
+     "T7": "AI公益、網路衝突等課4門",
+     "T8": "沒有，只有一門研究所課"
+    },
+    "x": -0.148,
+    "y": 0.0347,
+    "onMap": true,
+    "source": "Claude 起草",
+    "sim": 0.8947
    },
    {
     "id": "U01",
@@ -4646,8 +5646,8 @@ window.PROGRAM_DATA = {
      "T7": "選修有CS202、LT412等AI課",
      "T8": "必修CS200社會企業"
     },
-    "x": 0.4222,
-    "y": 0.1907,
+    "x": 0.4716,
+    "y": 0.0979,
     "onMap": true,
     "source": "Claude 起草",
     "sim": 0.8922
@@ -4678,8 +5678,8 @@ window.PROGRAM_DATA = {
      "T7": "沒有",
      "T8": "一年級核心課名含Innovations"
     },
-    "x": 0.5325,
-    "y": -0.399,
+    "x": 0.5731,
+    "y": -0.3358,
     "onMap": true,
     "source": "Claude 起草",
     "sim": 0.8609
@@ -4710,8 +5710,8 @@ window.PROGRAM_DATA = {
      "T7": "沒有",
      "T8": "沒有：只有DI101、DI106兩門"
     },
-    "x": -0.0222,
-    "y": -0.4148,
+    "x": -0.052,
+    "y": -0.2899,
     "onMap": true,
     "source": "Claude 起草",
     "sim": 0.798
@@ -4742,8 +5742,8 @@ window.PROGRAM_DATA = {
      "T7": "必修：數位人文",
      "T8": "沒有"
     },
-    "x": -0.3956,
-    "y": 0.5423,
+    "x": -0.3857,
+    "y": 0.2898,
     "onMap": true,
     "source": "Claude 起草",
     "sim": 0.5678
@@ -4774,8 +5774,8 @@ window.PROGRAM_DATA = {
      "T7": "沒有",
      "T8": "沒有：課表無創新課"
     },
-    "x": -0.086,
-    "y": -0.4048,
+    "x": -0.0857,
+    "y": -0.289,
     "onMap": true,
     "source": "Claude 起草",
     "sim": 0.8208
@@ -4806,11 +5806,75 @@ window.PROGRAM_DATA = {
      "T7": "共同核心含數位議題",
      "T8": "沒有：原文無創新創業課"
     },
-    "x": -0.2028,
-    "y": 0.0018,
+    "x": -0.1949,
+    "y": -0.024,
     "onMap": true,
     "source": "Claude 起草",
     "sim": 0.8259
+   },
+   {
+    "id": "E08",
+    "home": false,
+    "region": "歐洲",
+    "school": "Leuphana University Lüneburg",
+    "name": "Global Environmental and Sustainability Studies／Sciences（Leuphana College 的 major）",
+    "scores": {
+     "T1": 2,
+     "T2": 1,
+     "T3": 1,
+     "T4": 0,
+     "T5": 1,
+     "T6": 0,
+     "T7": 1,
+     "T8": 0
+    },
+    "basis": {
+     "T1": "學位本身是環境與永續",
+     "T2": "永續治理必修＋環境政治選修2門",
+     "T3": "國際環境法、海洋人權法、倫理必修",
+     "T4": "沒有文化社會認同專門課",
+     "T5": "永續管理必修＋經濟、企業選修",
+     "T6": "沒有地區方向或課群",
+     "T7": "全體必修AI Literacy",
+     "T8": "沒有，只有1門永續創業選修"
+    },
+    "x": -0.0094,
+    "y": 0.3298,
+    "onMap": true,
+    "source": "Claude 起草",
+    "sim": 0.8111
+   },
+   {
+    "id": "E09",
+    "home": false,
+    "region": "歐洲",
+    "school": "Universitat Pompeu Fabra (UPF)",
+    "name": "Bachelor's Degree in Global Studies",
+    "scores": {
+     "T1": 1,
+     "T2": 1,
+     "T3": 1,
+     "T4": 1,
+     "T5": 1,
+     "T6": 1,
+     "T7": 1,
+     "T8": 1
+    },
+    "basis": {
+     "T1": "選修有生態、能源、永續等課",
+     "T2": "治理模組＋國際關係必修",
+     "T3": "選修有人權、國際公法等課",
+     "T4": "文化與全球化模組",
+     "T5": "國際經濟金融、政治經濟必修",
+     "T6": "歐洲、亞洲、美非三個地區模組",
+     "T7": "科學科技與全球化模組",
+     "T8": "創新領導模組有社會企業課"
+    },
+    "x": 0.4716,
+    "y": 0.0979,
+    "onMap": true,
+    "source": "Claude 起草",
+    "sim": 0.8922
    },
    {
     "id": "A01",
@@ -4838,8 +5902,8 @@ window.PROGRAM_DATA = {
      "T7": "沒有",
      "T8": "領域：國際企業與創新發展"
     },
-    "x": 0.2933,
-    "y": -0.2113,
+    "x": 0.3462,
+    "y": -0.3065,
     "onMap": true,
     "source": "Claude 起草",
     "sim": 0.7285
@@ -4870,8 +5934,8 @@ window.PROGRAM_DATA = {
      "T7": "AI應用課程群",
      "T8": "沒有：只有全球新創產業一門"
     },
-    "x": -0.2079,
-    "y": 0.3251,
+    "x": -0.1952,
+    "y": 0.3152,
     "onMap": true,
     "source": "Claude 起草",
     "sim": 0.7493
@@ -4902,8 +5966,8 @@ window.PROGRAM_DATA = {
      "T7": "MI208人工智慧、資料科學課多門",
      "T8": "沒有：設計創新課只有2門"
     },
-    "x": -0.2186,
-    "y": 0.0461,
+    "x": -0.2165,
+    "y": 0.0053,
     "onMap": true,
     "source": "Claude 起草",
     "sim": 0.8315
@@ -4934,8 +5998,8 @@ window.PROGRAM_DATA = {
      "T7": "沒有",
      "T8": "沒有：開講科目無創新課"
     },
-    "x": -0.2651,
-    "y": -0.2506,
+    "x": -0.2513,
+    "y": -0.295,
     "onMap": true,
     "source": "Claude 起草",
     "sim": 0.7108
@@ -4966,8 +6030,8 @@ window.PROGRAM_DATA = {
      "T7": "學科：資料科學與AI",
      "T8": "沒有：只BAIS1001一門創新課"
     },
-    "x": -0.3956,
-    "y": 0.5423,
+    "x": -0.3857,
+    "y": 0.2898,
     "onMap": true,
     "source": "Claude 起草",
     "sim": 0.5678
@@ -4998,8 +6062,8 @@ window.PROGRAM_DATA = {
      "T7": "可加修AI Concentration",
      "T8": "沒有：只SDC4002一門社會創新課"
     },
-    "x": -0.0998,
-    "y": 0.6096,
+    "x": -0.1089,
+    "y": 0.583,
     "onMap": true,
     "source": "Claude 起草",
     "sim": 0.8706
@@ -5030,8 +6094,8 @@ window.PROGRAM_DATA = {
      "T7": "微學位：國際研究資料科學",
      "T8": "沒有：課表無創新創業課"
     },
-    "x": -0.1197,
-    "y": 0.3362,
+    "x": -0.1273,
+    "y": 0.3669,
     "onMap": true,
     "source": "Claude 起草",
     "sim": 0.8947
@@ -5062,8 +6126,8 @@ window.PROGRAM_DATA = {
      "T7": "群組：量化方法",
      "T8": "沒有（只2門學院套裝課）"
     },
-    "x": -0.1885,
-    "y": 0.3605,
+    "x": -0.1999,
+    "y": 0.3044,
     "onMap": true,
     "source": "Claude 起草",
     "sim": 0.8429
@@ -5094,8 +6158,8 @@ window.PROGRAM_DATA = {
      "T7": "沒有",
      "T8": "沒有：主修清單無創新課"
     },
-    "x": -0.2965,
-    "y": -0.2157,
+    "x": -0.2909,
+    "y": -0.2849,
     "onMap": true,
     "source": "Claude 起草",
     "sim": 0.6745
@@ -5126,8 +6190,8 @@ window.PROGRAM_DATA = {
      "T7": "主題軌：健康環境科技",
      "T8": "沒有：只TR3202創業實習一門"
     },
-    "x": -0.1012,
-    "y": 0.2818,
+    "x": -0.1137,
+    "y": 0.2996,
     "onMap": true,
     "source": "Claude 起草",
     "sim": 0.9293
@@ -5158,8 +6222,8 @@ window.PROGRAM_DATA = {
      "T7": "沒有",
      "T8": "沒有：學程10門無創新課"
     },
-    "x": -0.37,
-    "y": -0.1486,
+    "x": -0.3501,
+    "y": -0.2988,
     "onMap": true,
     "source": "Claude 起草",
     "sim": 0.6121
@@ -5190,8 +6254,8 @@ window.PROGRAM_DATA = {
      "T7": "沒有",
      "T8": "沒有：無創新創業課"
     },
-    "x": 0.0639,
-    "y": -0.4765,
+    "x": 0.052,
+    "y": -0.3477,
     "onMap": true,
     "source": "Claude 起草",
     "sim": 0.803
@@ -5222,8 +6286,8 @@ window.PROGRAM_DATA = {
      "T7": "必修：數位衝擊",
      "T8": "副修Social Impact含社企創新"
     },
-    "x": 0.5067,
-    "y": -0.0053,
+    "x": 0.5655,
+    "y": -0.1137,
     "onMap": true,
     "source": "Claude 起草",
     "sim": 0.8549
@@ -5254,28 +6318,5010 @@ window.PROGRAM_DATA = {
      "T7": "沒有",
      "T8": "沒有：課表無創新創業課"
     },
-    "x": -0.3188,
-    "y": -0.2586,
+    "x": -0.287,
+    "y": -0.2645,
     "onMap": true,
     "source": "Claude 起草",
     "sim": 0.6156
+   },
+   {
+    "id": "P06",
+    "home": false,
+    "region": "澳紐",
+    "school": "Bond University",
+    "name": "Bachelor of Global Studies (Sustainability)（HS-20043）",
+    "scores": {
+     "T1": 2,
+     "T2": 2,
+     "T3": 0,
+     "T4": 1,
+     "T5": 2,
+     "T6": 0,
+     "T7": 2,
+     "T8": 0
+    },
+    "basis": {
+     "T1": "學位本身是永續",
+     "T2": "國際關係 major",
+     "T3": "原文沒寫人權法律專門課",
+     "T4": "必修世界語言、世界文學",
+     "T5": "全球商業 major",
+     "T6": "沒有地區方向；澳洲研究已停",
+     "T7": "數位媒體、資安 major",
+     "T8": "原文沒寫創新創業課"
+    },
+    "x": -0.055,
+    "y": 0.5255,
+    "onMap": true,
+    "source": "Claude 起草",
+    "sim": 0.8903
    }
   ],
   "explained": [
-   0.4228,
-   0.2415
+   0.4146,
+   0.2155
   ],
   "excluded": [],
   "similar": [
    "A12",
    "A08",
-   "U01"
+   "N19"
   ],
   "note": "S5 議題編碼（Claude 起草，未經使用者確認）。分數：2＝正式方向、1＝有課程群組或全體必修專門課、0＝沒有或原文沒寫。地圖座標由對應分析算出（對稱圖，學校和議題都用主座標），不是人定的。",
   "date": "2026-12-18"
  },
+ "fy": {
+  "funcs": {
+   "學術能力": "讀寫、研究、批判思考、學習方法",
+   "規劃課程": "選課、修業規劃、學習計畫",
+   "學程結構": "介紹學程、方向、畢業要求",
+   "講者": "邀校友、業界或外部講者分享",
+   "教師介紹": "系上教師介紹自己的研究、師生互相認識",
+   "職涯": "自我探索、職涯規劃、履歷求職、人脈"
+  },
+  "funcOrder": [
+   "學術能力",
+   "規劃課程",
+   "學程結構",
+   "講者",
+   "教師介紹",
+   "職涯"
+  ],
+  "reqOrder": [
+   "必修",
+   "二選一必修",
+   "建議",
+   "選修"
+  ],
+  "note": "S5 第十一段：新生研討課、學習方法、學術能力培養的課（A 類）和職涯課（B 類）。子代理蒐集、Claude 整理，未經使用者確認。六個功能只依課程說明或公開課綱填「有／沒寫」，「沒寫」不代表課上沒有。",
+  "date": "2026-12-19",
+  "schools": [
+   {
+    "id": "ICI",
+    "home": true,
+    "school": "政治大學 創新國際學院（ICI）",
+    "region": "ICI",
+    "A": {
+     "n": 2,
+     "top": "必修",
+     "own": true,
+     "levels": [
+      "學程"
+     ],
+     "funcs": [
+      "學術能力",
+      "規劃課程",
+      "學程結構",
+      "講者",
+      "教師介紹",
+      "職涯"
+     ]
+    },
+    "B": {
+     "n": 0,
+     "top": "沒有找到",
+     "own": false,
+     "levels": [],
+     "funcs": []
+    },
+    "career": {
+     "實習": "選修",
+     "海外或田野": "選修",
+     "總結專題或論文": "選修",
+     "職涯課排進課表": "沒有"
+    },
+    "careerReq": 0,
+    "missing": ""
+   },
+   {
+    "id": "N01",
+    "home": false,
+    "school": "UC Santa Barbara",
+    "region": "北美",
+    "A": {
+     "n": 0,
+     "top": "沒有找到",
+     "own": false,
+     "levels": [],
+     "funcs": []
+    },
+    "B": {
+     "n": 0,
+     "top": "沒有找到",
+     "own": false,
+     "levels": [],
+     "funcs": []
+    },
+    "career": {
+     "實習": "選修",
+     "海外或田野": "選修",
+     "總結專題或論文": "選修",
+     "職涯課排進課表": "原文沒寫"
+    },
+    "careerReq": 0,
+    "missing": "GLOBL 192 Research & Writing、GLOBL 196SJ 實習課存在，但說明未讀到或不在主修要求，不收"
+   },
+   {
+    "id": "N02",
+    "home": false,
+    "school": "UCLA",
+    "region": "北美",
+    "A": {
+     "n": 0,
+     "top": "沒有找到",
+     "own": false,
+     "levels": [],
+     "funcs": []
+    },
+    "B": {
+     "n": 1,
+     "top": "選修",
+     "own": false,
+     "levels": [
+      "學程"
+     ],
+     "funcs": [
+      "學術能力"
+     ]
+    },
+    "career": {
+     "實習": "選修",
+     "海外或田野": "必修",
+     "總結專題或論文": "必修",
+     "職涯課排進課表": "原文沒寫"
+    },
+    "careerReq": 2,
+    "missing": ""
+   },
+   {
+    "id": "N03",
+    "home": false,
+    "school": "UC Berkeley",
+    "region": "北美",
+    "A": {
+     "n": 1,
+     "top": "選修",
+     "own": false,
+     "levels": [
+      "學程"
+     ],
+     "funcs": [
+      "教師介紹"
+     ]
+    },
+    "B": {
+     "n": 0,
+     "top": "沒有找到",
+     "own": false,
+     "levels": [],
+     "funcs": []
+    },
+    "career": {
+     "實習": "選修",
+     "海外或田野": "選修",
+     "總結專題或論文": "選修",
+     "職涯課排進課表": "原文沒寫"
+    },
+    "careerReq": 0,
+    "missing": ""
+   },
+   {
+    "id": "N04",
+    "home": false,
+    "school": "UNC Chapel Hill",
+    "region": "北美",
+    "A": {
+     "n": 3,
+     "top": "必修",
+     "own": false,
+     "levels": [
+      "全校",
+      "學程"
+     ],
+     "funcs": [
+      "學術能力",
+      "教師介紹"
+     ]
+    },
+    "B": {
+     "n": 1,
+     "top": "選修",
+     "own": false,
+     "levels": [
+      "學程"
+     ],
+     "funcs": []
+    },
+    "career": {
+     "實習": "選修",
+     "海外或田野": "選修",
+     "總結專題或論文": "選修",
+     "職涯課排進課表": "原文沒寫"
+    },
+    "careerReq": 0,
+    "missing": ""
+   },
+   {
+    "id": "N05",
+    "home": false,
+    "school": "UW–Madison",
+    "region": "北美",
+    "A": {
+     "n": 1,
+     "top": "選修",
+     "own": false,
+     "levels": [
+      "全院"
+     ],
+     "funcs": []
+    },
+    "B": {
+     "n": 1,
+     "top": "選修",
+     "own": false,
+     "levels": [
+      "學程"
+     ],
+     "funcs": [
+      "講者",
+      "職涯"
+     ]
+    },
+    "career": {
+     "實習": "選修",
+     "海外或田野": "選修",
+     "總結專題或論文": "選修",
+     "職涯課排進課表": "選修"
+    },
+    "careerReq": 0,
+    "missing": ""
+   },
+   {
+    "id": "N06",
+    "home": false,
+    "school": "Indiana University Bloomington",
+    "region": "北美",
+    "A": {
+     "n": 0,
+     "top": "沒有找到",
+     "own": false,
+     "levels": [],
+     "funcs": []
+    },
+    "B": {
+     "n": 3,
+     "top": "必修",
+     "own": false,
+     "levels": [
+      "全院",
+      "學程"
+     ],
+     "funcs": [
+      "規劃課程",
+      "職涯"
+     ]
+    },
+    "career": {
+     "實習": "選修",
+     "海外或田野": "選修",
+     "總結專題或論文": "選修",
+     "職涯課排進課表": "必修"
+    },
+    "careerReq": 1,
+    "missing": ""
+   },
+   {
+    "id": "N08",
+    "home": false,
+    "school": "Yale University（Jackson School of Global Affairs）",
+    "region": "北美",
+    "A": {
+     "n": 0,
+     "top": "沒有找到",
+     "own": false,
+     "levels": [],
+     "funcs": []
+    },
+    "B": {
+     "n": 0,
+     "top": "沒有找到",
+     "own": false,
+     "levels": [],
+     "funcs": []
+    },
+    "career": {
+     "實習": "選修",
+     "海外或田野": "選修",
+     "總結專題或論文": "必修",
+     "職涯課排進課表": "沒有"
+    },
+    "careerReq": 1,
+    "missing": "Yale 全校有 First-Year Seminar 計畫，但主修頁沒提，不收"
+   },
+   {
+    "id": "N09",
+    "home": false,
+    "school": "University of Minnesota (Twin Cities)",
+    "region": "北美",
+    "A": {
+     "n": 1,
+     "top": "必修",
+     "own": false,
+     "levels": [
+      "全院"
+     ],
+     "funcs": [
+      "學術能力",
+      "教師介紹",
+      "職涯"
+     ]
+    },
+    "B": {
+     "n": 1,
+     "top": "必修",
+     "own": false,
+     "levels": [
+      "全院"
+     ],
+     "funcs": [
+      "職涯"
+     ]
+    },
+    "career": {
+     "實習": "必修",
+     "海外或田野": "必修",
+     "總結專題或論文": "必修",
+     "職涯課排進課表": "必修"
+    },
+    "careerReq": 4,
+    "missing": ""
+   },
+   {
+    "id": "N10",
+    "home": false,
+    "school": "Arizona State University",
+    "region": "北美",
+    "A": {
+     "n": 2,
+     "top": "必修",
+     "own": false,
+     "levels": [
+      "全院",
+      "學程"
+     ],
+     "funcs": [
+      "教師介紹"
+     ]
+    },
+    "B": {
+     "n": 2,
+     "top": "必修",
+     "own": true,
+     "levels": [
+      "學程"
+     ],
+     "funcs": [
+      "職涯"
+     ]
+    },
+    "career": {
+     "實習": "必修",
+     "海外或田野": "必修",
+     "總結專題或論文": "原文沒寫",
+     "職涯課排進課表": "必修"
+    },
+    "careerReq": 3,
+    "missing": ""
+   },
+   {
+    "id": "N13",
+    "home": false,
+    "school": "Carleton University",
+    "region": "北美",
+    "A": {
+     "n": 2,
+     "top": "必修",
+     "own": true,
+     "levels": [
+      "全校",
+      "學程"
+     ],
+     "funcs": [
+      "學術能力",
+      "學程結構"
+     ]
+    },
+    "B": {
+     "n": 0,
+     "top": "沒有找到",
+     "own": false,
+     "levels": [],
+     "funcs": []
+    },
+    "career": {
+     "實習": "選修",
+     "海外或田野": "選修",
+     "總結專題或論文": "選修",
+     "職涯課排進課表": "沒有"
+    },
+    "careerReq": 0,
+    "missing": ""
+   },
+   {
+    "id": "N14",
+    "home": false,
+    "school": "Wilfrid Laurier University",
+    "region": "北美",
+    "A": {
+     "n": 0,
+     "top": "沒有找到",
+     "own": false,
+     "levels": [],
+     "funcs": []
+    },
+    "B": {
+     "n": 1,
+     "top": "選修",
+     "own": false,
+     "levels": [
+      "學程"
+     ],
+     "funcs": []
+    },
+    "career": {
+     "實習": "選修",
+     "海外或田野": "選修",
+     "總結專題或論文": "選修",
+     "職涯課排進課表": "沒有"
+    },
+    "careerReq": 0,
+    "missing": ""
+   },
+   {
+    "id": "N15",
+    "home": false,
+    "school": "Arizona State University",
+    "region": "北美",
+    "A": {
+     "n": 1,
+     "top": "必修",
+     "own": false,
+     "levels": [
+      "全院"
+     ],
+     "funcs": [
+      "學術能力",
+      "學程結構",
+      "教師介紹"
+     ]
+    },
+    "B": {
+     "n": 0,
+     "top": "沒有找到",
+     "own": false,
+     "levels": [],
+     "funcs": []
+    },
+    "career": {
+     "實習": "選修",
+     "海外或田野": "選修",
+     "總結專題或論文": "必修",
+     "職涯課排進課表": "沒有"
+    },
+    "careerReq": 1,
+    "missing": ""
+   },
+   {
+    "id": "N16",
+    "home": false,
+    "school": "University of Illinois Urbana-Champaign (UIUC)",
+    "region": "北美",
+    "A": {
+     "n": 2,
+     "top": "必修",
+     "own": false,
+     "levels": [
+      "全院",
+      "學程"
+     ],
+     "funcs": [
+      "學術能力",
+      "規劃課程",
+      "教師介紹",
+      "職涯"
+     ]
+    },
+    "B": {
+     "n": 1,
+     "top": "選修",
+     "own": false,
+     "levels": [
+      "學程"
+     ],
+     "funcs": [
+      "職涯"
+     ]
+    },
+    "career": {
+     "實習": "選修",
+     "海外或田野": "必修",
+     "總結專題或論文": "選修",
+     "職涯課排進課表": "選修"
+    },
+    "careerReq": 1,
+    "missing": ""
+   },
+   {
+    "id": "N17",
+    "home": false,
+    "school": "San José State University (SJSU)",
+    "region": "北美",
+    "A": {
+     "n": 1,
+     "top": "選修",
+     "own": false,
+     "levels": [
+      "學程"
+     ],
+     "funcs": [
+      "學術能力"
+     ]
+    },
+    "B": {
+     "n": 0,
+     "top": "沒有找到",
+     "own": false,
+     "levels": [],
+     "funcs": []
+    },
+    "career": {
+     "實習": "選修",
+     "海外或田野": "必修",
+     "總結專題或論文": "必修",
+     "職涯課排進課表": "原文沒寫"
+    },
+    "careerReq": 2,
+    "missing": ""
+   },
+   {
+    "id": "N18",
+    "home": false,
+    "school": "Temple University",
+    "region": "北美",
+    "A": {
+     "n": 0,
+     "top": "沒有找到",
+     "own": false,
+     "levels": [],
+     "funcs": []
+    },
+    "B": {
+     "n": 1,
+     "top": "必修",
+     "own": false,
+     "levels": [
+      "全院"
+     ],
+     "funcs": [
+      "規劃課程",
+      "職涯"
+     ]
+    },
+    "career": {
+     "實習": "選修",
+     "海外或田野": "選修",
+     "總結專題或論文": "必修",
+     "職涯課排進課表": "必修"
+    },
+    "careerReq": 2,
+    "missing": ""
+   },
+   {
+    "id": "N19",
+    "home": false,
+    "school": "University of Pittsburgh",
+    "region": "北美",
+    "A": {
+     "n": 0,
+     "top": "沒有找到",
+     "own": false,
+     "levels": [],
+     "funcs": []
+    },
+    "B": {
+     "n": 0,
+     "top": "沒有找到",
+     "own": false,
+     "levels": [],
+     "funcs": []
+    },
+    "career": {
+     "實習": "選修",
+     "海外或田野": "必修",
+     "總結專題或論文": "必修",
+     "職涯課排進課表": "原文沒寫"
+    },
+    "careerReq": 2,
+    "missing": "International Career Toolkit 是每年春季的工作坊系列（履歷、求職信、面試、校友交流），不是學分課"
+   },
+   {
+    "id": "U01",
+    "home": false,
+    "school": "University of Essex",
+    "region": "英國",
+    "A": {
+     "n": 1,
+     "top": "必修",
+     "own": false,
+     "levels": [
+      "全院"
+     ],
+     "funcs": [
+      "學術能力"
+     ]
+    },
+    "B": {
+     "n": 3,
+     "top": "必修",
+     "own": false,
+     "levels": [
+      "全院"
+     ],
+     "funcs": [
+      "講者",
+      "職涯"
+     ]
+    },
+    "career": {
+     "實習": "選修",
+     "海外或田野": "選修",
+     "總結專題或論文": "必修",
+     "職涯課排進課表": "必修"
+    },
+    "careerReq": 2,
+    "missing": ""
+   },
+   {
+    "id": "U03",
+    "home": false,
+    "school": "University of Sussex",
+    "region": "英國",
+    "A": {
+     "n": 2,
+     "top": "選修",
+     "own": false,
+     "levels": [
+      "學程"
+     ],
+     "funcs": [
+      "學術能力"
+     ]
+    },
+    "B": {
+     "n": 1,
+     "top": "選修",
+     "own": false,
+     "levels": [
+      "全院"
+     ],
+     "funcs": [
+      "規劃課程",
+      "職涯"
+     ]
+    },
+    "career": {
+     "實習": "選修",
+     "海外或田野": "選修",
+     "總結專題或論文": "選修",
+     "職涯課排進課表": "選修"
+    },
+    "careerReq": 0,
+    "missing": ""
+   },
+   {
+    "id": "U06",
+    "home": false,
+    "school": "University of Warwick",
+    "region": "英國",
+    "A": {
+     "n": 2,
+     "top": "必修",
+     "own": true,
+     "levels": [
+      "學程"
+     ],
+     "funcs": [
+      "學術能力",
+      "學程結構"
+     ]
+    },
+    "B": {
+     "n": 0,
+     "top": "沒有找到",
+     "own": false,
+     "levels": [],
+     "funcs": []
+    },
+    "career": {
+     "實習": "選修",
+     "海外或田野": "選修",
+     "總結專題或論文": "必修",
+     "職涯課排進課表": "原文沒寫"
+    },
+    "careerReq": 1,
+    "missing": ""
+   },
+   {
+    "id": "E01",
+    "home": false,
+    "school": "Leiden University",
+    "region": "歐洲",
+    "A": {
+     "n": 1,
+     "top": "選修",
+     "own": false,
+     "levels": [
+      "學程"
+     ],
+     "funcs": [
+      "學術能力"
+     ]
+    },
+    "B": {
+     "n": 1,
+     "top": "選修",
+     "own": false,
+     "levels": [
+      "學程"
+     ],
+     "funcs": [
+      "學術能力",
+      "規劃課程",
+      "職涯"
+     ]
+    },
+    "career": {
+     "實習": "選修",
+     "海外或田野": "選修",
+     "總結專題或論文": "必修",
+     "職涯課排進課表": "選修"
+    },
+    "careerReq": 1,
+    "missing": ""
+   },
+   {
+    "id": "E02",
+    "home": false,
+    "school": "Maastricht University",
+    "region": "歐洲",
+    "A": {
+     "n": 2,
+     "top": "必修",
+     "own": true,
+     "levels": [
+      "學程"
+     ],
+     "funcs": [
+      "學術能力",
+      "規劃課程",
+      "學程結構",
+      "職涯"
+     ]
+    },
+    "B": {
+     "n": 0,
+     "top": "沒有找到",
+     "own": false,
+     "levels": [],
+     "funcs": []
+    },
+    "career": {
+     "實習": "沒有",
+     "海外或田野": "選修",
+     "總結專題或論文": "必修",
+     "職涯課排進課表": "原文沒寫"
+    },
+    "careerReq": 1,
+    "missing": ""
+   },
+   {
+    "id": "E03",
+    "home": false,
+    "school": "Sciences Po（Undergraduate College）",
+    "region": "歐洲",
+    "A": {
+     "n": 2,
+     "top": "必修",
+     "own": false,
+     "levels": [
+      "全校"
+     ],
+     "funcs": [
+      "學術能力"
+     ]
+    },
+    "B": {
+     "n": 0,
+     "top": "沒有找到",
+     "own": false,
+     "levels": [],
+     "funcs": []
+    },
+    "career": {
+     "實習": "必修",
+     "海外或田野": "必修",
+     "總結專題或論文": "必修",
+     "職涯課排進課表": "原文沒寫"
+    },
+    "careerReq": 3,
+    "missing": ""
+   },
+   {
+    "id": "E08",
+    "home": false,
+    "school": "Leuphana University Lüneburg",
+    "region": "歐洲",
+    "A": {
+     "n": 2,
+     "top": "必修",
+     "own": false,
+     "levels": [
+      "全校"
+     ],
+     "funcs": [
+      "學術能力",
+      "規劃課程",
+      "學程結構",
+      "講者",
+      "教師介紹"
+     ]
+    },
+    "B": {
+     "n": 0,
+     "top": "沒有找到",
+     "own": false,
+     "levels": [],
+     "funcs": []
+    },
+    "career": {
+     "實習": "沒有",
+     "海外或田野": "選修",
+     "總結專題或論文": "必修",
+     "職涯課排進課表": "原文沒寫"
+    },
+    "careerReq": 1,
+    "missing": ""
+   },
+   {
+    "id": "E09",
+    "home": false,
+    "school": "Universitat Pompeu Fabra (UPF)",
+    "region": "歐洲",
+    "A": {
+     "n": 2,
+     "top": "必修",
+     "own": true,
+     "levels": [
+      "學程",
+      "學程／全校"
+     ],
+     "funcs": [
+      "學術能力"
+     ]
+    },
+    "B": {
+     "n": 0,
+     "top": "沒有找到",
+     "own": false,
+     "levels": [],
+     "funcs": []
+    },
+    "career": {
+     "實習": "選修",
+     "海外或田野": "必修",
+     "總結專題或論文": "必修",
+     "職涯課排進課表": "原文沒寫"
+    },
+    "careerReq": 2,
+    "missing": ""
+   },
+   {
+    "id": "A01",
+    "home": false,
+    "school": "國立臺灣師範大學",
+    "region": "亞洲",
+    "A": {
+     "n": 3,
+     "top": "必修",
+     "own": false,
+     "levels": [
+      "全校",
+      "學程"
+     ],
+     "funcs": [
+      "學術能力"
+     ]
+    },
+    "B": {
+     "n": 0,
+     "top": "沒有找到",
+     "own": false,
+     "levels": [],
+     "funcs": []
+    },
+    "career": {
+     "實習": "選修",
+     "海外或田野": "原文沒寫",
+     "總結專題或論文": "沒有",
+     "職涯課排進課表": "沒有"
+    },
+    "careerReq": 0,
+    "missing": ""
+   },
+   {
+    "id": "A03",
+    "home": false,
+    "school": "淡江大學",
+    "region": "亞洲",
+    "A": {
+     "n": 2,
+     "top": "必修",
+     "own": false,
+     "levels": [
+      "全校",
+      "學程"
+     ],
+     "funcs": [
+      "學術能力",
+      "學程結構",
+      "講者",
+      "職涯"
+     ]
+    },
+    "B": {
+     "n": 2,
+     "top": "選修",
+     "own": false,
+     "levels": [
+      "學程"
+     ],
+     "funcs": [
+      "職涯"
+     ]
+    },
+    "career": {
+     "實習": "選修",
+     "海外或田野": "必修",
+     "總結專題或論文": "原文沒寫",
+     "職涯課排進課表": "選修"
+    },
+    "careerReq": 1,
+    "missing": ""
+   },
+   {
+    "id": "A04",
+    "home": false,
+    "school": "Waseda University（早稻田大學）",
+    "region": "亞洲",
+    "A": {
+     "n": 2,
+     "top": "必修",
+     "own": true,
+     "levels": [
+      "學程"
+     ],
+     "funcs": [
+      "學術能力"
+     ]
+    },
+    "B": {
+     "n": 0,
+     "top": "沒有找到",
+     "own": false,
+     "levels": [],
+     "funcs": []
+    },
+    "career": {
+     "實習": "選修",
+     "海外或田野": "選修",
+     "總結專題或論文": "選修",
+     "職涯課排進課表": "原文沒寫"
+    },
+    "careerReq": 0,
+    "missing": ""
+   },
+   {
+    "id": "A05",
+    "home": false,
+    "school": "Sophia University（上智大學）",
+    "region": "亞洲",
+    "A": {
+     "n": 1,
+     "top": "必修",
+     "own": true,
+     "levels": [
+      "學程"
+     ],
+     "funcs": [
+      "學術能力"
+     ]
+    },
+    "B": {
+     "n": 0,
+     "top": "沒有找到",
+     "own": false,
+     "levels": [],
+     "funcs": []
+    },
+    "career": {
+     "實習": "選修",
+     "海外或田野": "選修",
+     "總結專題或論文": "必修",
+     "職涯課排進課表": "原文沒寫"
+    },
+    "careerReq": 1,
+    "missing": ""
+   },
+   {
+    "id": "A06",
+    "home": false,
+    "school": "Ritsumeikan University（立命館大學）",
+    "region": "亞洲",
+    "A": {
+     "n": 3,
+     "top": "選修",
+     "own": false,
+     "levels": [
+      "全院"
+     ],
+     "funcs": [
+      "學術能力"
+     ]
+    },
+    "B": {
+     "n": 2,
+     "top": "選修",
+     "own": false,
+     "levels": [
+      "全院"
+     ],
+     "funcs": [
+      "規劃課程",
+      "講者",
+      "職涯"
+     ]
+    },
+    "career": {
+     "實習": "選修",
+     "海外或田野": "選修",
+     "總結專題或論文": "必修",
+     "職涯課排進課表": "選修"
+    },
+    "careerReq": 1,
+    "missing": ""
+   },
+   {
+    "id": "A07",
+    "home": false,
+    "school": "Yonsei University, Underwood International College (UIC)",
+    "region": "亞洲",
+    "A": {
+     "n": 3,
+     "top": "必修",
+     "own": false,
+     "levels": [
+      "全院"
+     ],
+     "funcs": [
+      "學術能力",
+      "規劃課程",
+      "學程結構",
+      "職涯"
+     ]
+    },
+    "B": {
+     "n": 0,
+     "top": "沒有找到",
+     "own": false,
+     "levels": [],
+     "funcs": []
+    },
+    "career": {
+     "實習": "選修",
+     "海外或田野": "選修",
+     "總結專題或論文": "選修",
+     "職涯課排進課表": "原文沒寫"
+    },
+    "careerReq": 0,
+    "missing": ""
+   },
+   {
+    "id": "A08",
+    "home": false,
+    "school": "Korea University, College of International Studies",
+    "region": "亞洲",
+    "A": {
+     "n": 3,
+     "top": "必修",
+     "own": false,
+     "levels": [
+      "全校"
+     ],
+     "funcs": [
+      "學術能力",
+      "規劃課程",
+      "教師介紹",
+      "職涯"
+     ]
+    },
+    "B": {
+     "n": 0,
+     "top": "沒有找到",
+     "own": false,
+     "levels": [],
+     "funcs": []
+    },
+    "career": {
+     "實習": "選修",
+     "海外或田野": "選修",
+     "總結專題或論文": "原文沒寫",
+     "職涯課排進課表": "原文沒寫"
+    },
+    "careerReq": 0,
+    "missing": ""
+   },
+   {
+    "id": "A10",
+    "home": false,
+    "school": "The Chinese University of Hong Kong (CUHK)",
+    "region": "亞洲",
+    "A": {
+     "n": 1,
+     "top": "必修",
+     "own": false,
+     "levels": [
+      "全校"
+     ],
+     "funcs": [
+      "學術能力"
+     ]
+    },
+    "B": {
+     "n": 0,
+     "top": "沒有找到",
+     "own": false,
+     "levels": [],
+     "funcs": []
+    },
+    "career": {
+     "實習": "必修",
+     "海外或田野": "必修",
+     "總結專題或論文": "必修",
+     "職涯課排進課表": "原文沒寫"
+    },
+    "careerReq": 3,
+    "missing": ""
+   },
+   {
+    "id": "A11",
+    "home": false,
+    "school": "City University of Hong Kong (CityUHK)",
+    "region": "亞洲",
+    "A": {
+     "n": 1,
+     "top": "必修",
+     "own": false,
+     "levels": [
+      "全校"
+     ],
+     "funcs": [
+      "學術能力"
+     ]
+    },
+    "B": {
+     "n": 1,
+     "top": "必修",
+     "own": true,
+     "levels": [
+      "學程"
+     ],
+     "funcs": [
+      "職涯"
+     ]
+    },
+    "career": {
+     "實習": "必修",
+     "海外或田野": "必修",
+     "總結專題或論文": "選修",
+     "職涯課排進課表": "原文沒寫"
+    },
+    "careerReq": 2,
+    "missing": ""
+   },
+   {
+    "id": "A12",
+    "home": false,
+    "school": "National University of Singapore (NUS)",
+    "region": "亞洲",
+    "A": {
+     "n": 1,
+     "top": "必修",
+     "own": false,
+     "levels": [
+      "全院"
+     ],
+     "funcs": [
+      "學術能力"
+     ]
+    },
+    "B": {
+     "n": 2,
+     "top": "必修",
+     "own": false,
+     "levels": [
+      "全校",
+      "全院"
+     ],
+     "funcs": [
+      "講者",
+      "職涯"
+     ]
+    },
+    "career": {
+     "實習": "選修",
+     "海外或田野": "原文沒寫",
+     "總結專題或論文": "必修",
+     "職涯課排進課表": "必修"
+    },
+    "careerReq": 2,
+    "missing": ""
+   },
+   {
+    "id": "P01",
+    "home": false,
+    "school": "University of Sydney",
+    "region": "澳紐",
+    "A": {
+     "n": 0,
+     "top": "沒有找到",
+     "own": false,
+     "levels": [],
+     "funcs": []
+    },
+    "B": {
+     "n": 0,
+     "top": "沒有找到",
+     "own": false,
+     "levels": [],
+     "funcs": []
+    },
+    "career": {
+     "實習": "選修",
+     "海外或田野": "原文沒寫",
+     "總結專題或論文": "必修",
+     "職涯課排進課表": "原文沒寫"
+    },
+    "careerReq": 1,
+    "missing": "看過 handbook 概覽與課表：必修 INTS1001 What is International Studies? 是內容導論（說明沒提學習方法），FASS3999／FASS3333 是跨領域與產業社區專題，不是職涯課；學校課程頁程式和瀏覽器都被斷線，INTS1001 用 Wayback 2025 版"
+   },
+   {
+    "id": "P02",
+    "home": false,
+    "school": "Monash University",
+    "region": "澳紐",
+    "A": {
+     "n": 0,
+     "top": "沒有找到",
+     "own": false,
+     "levels": [],
+     "funcs": []
+    },
+    "B": {
+     "n": 3,
+     "top": "二選一必修",
+     "own": true,
+     "levels": [
+      "學程"
+     ],
+     "funcs": [
+      "職涯"
+     ]
+    },
+    "career": {
+     "實習": "選修",
+     "海外或田野": "必修",
+     "總結專題或論文": "必修",
+     "職涯課排進課表": "原文沒寫"
+    },
+    "careerReq": 2,
+    "missing": ""
+   },
+   {
+    "id": "P03",
+    "home": false,
+    "school": "RMIT University",
+    "region": "澳紐",
+    "A": {
+     "n": 1,
+     "top": "必修",
+     "own": false,
+     "levels": [
+      "全校"
+     ],
+     "funcs": []
+    },
+    "B": {
+     "n": 1,
+     "top": "必修",
+     "own": true,
+     "levels": [
+      "學程"
+     ],
+     "funcs": [
+      "職涯"
+     ]
+    },
+    "career": {
+     "實習": "選修",
+     "海外或田野": "選修",
+     "總結專題或論文": "必修",
+     "職涯課排進課表": "必修"
+    },
+    "careerReq": 2,
+    "missing": ""
+   },
+   {
+    "id": "P05",
+    "home": false,
+    "school": "University of Auckland",
+    "region": "澳紐",
+    "A": {
+     "n": 1,
+     "top": "必修",
+     "own": false,
+     "levels": [
+      "全校"
+     ],
+     "funcs": [
+      "學術能力"
+     ]
+    },
+    "B": {
+     "n": 0,
+     "top": "沒有找到",
+     "own": false,
+     "levels": [],
+     "funcs": []
+    },
+    "career": {
+     "實習": "選修",
+     "海外或田野": "選修",
+     "總結專題或論文": "原文沒寫",
+     "職涯課排進課表": "原文沒寫"
+    },
+    "careerReq": 0,
+    "missing": ""
+   },
+   {
+    "id": "P06",
+    "home": false,
+    "school": "Bond University",
+    "region": "澳紐",
+    "A": {
+     "n": 1,
+     "top": "必修",
+     "own": false,
+     "levels": [
+      "全校"
+     ],
+     "funcs": [
+      "學術能力"
+     ]
+    },
+    "B": {
+     "n": 1,
+     "top": "必修",
+     "own": false,
+     "levels": [
+      "全校"
+     ],
+     "funcs": [
+      "職涯"
+     ]
+    },
+    "career": {
+     "實習": "必修",
+     "海外或田野": "原文沒寫",
+     "總結專題或論文": "必修",
+     "職涯課排進課表": "必修"
+    },
+    "careerReq": 3,
+    "missing": ""
+   }
+  ],
+  "courses": [
+   {
+    "id": "ICI",
+    "cat": "A",
+    "code": "ZU1001001",
+    "name": "全球研究導論 Introduction to Global Studies",
+    "level": "學程",
+    "req": "必修",
+    "credit": "3",
+    "term": "1上",
+    "mode": "講課＋圓桌論壇＋團隊合作",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "團隊合作、溝通協調、全學期反思學習日記"
+     },
+     "規劃課程": {
+      "v": "有",
+      "basis": "學生要擬四年課程地圖"
+     },
+     "學程結構": {
+      "v": "有",
+      "basis": "全景介紹 ICI 四年課程"
+     },
+     "講者": {
+      "v": "有",
+      "basis": "邀 ICI 校友、智庫和 NGO 專家分享"
+     },
+     "教師介紹": {
+      "v": "有",
+      "basis": "介紹 ICI 老師和他們開的課，作業含教師側寫"
+     },
+     "職涯": {
+      "v": "有",
+      "basis": "擬跨領域職涯藍圖、了解職涯可能性"
+     }
+    },
+    "summary": "內容導論課，但課綱明寫介紹 ICI 老師和課程、畫四年課程地圖和職涯藍圖、邀校友講者",
+    "note": "內容導論課，其他學校這類課照使用者範圍沒查；ICI 收進來是因為課綱明寫新生課的功能（比照 E09 的做法）",
+    "urls": [],
+    "srcLabel": "ICI 115-1 教學大綱"
+   },
+   {
+    "id": "ICI",
+    "cat": "A",
+    "code": "ZU1845001",
+    "name": "學術寫作的邏輯與研究設計 Designing and Understanding Research",
+    "level": "學程",
+    "req": "選修",
+    "credit": "3",
+    "term": "3、4 年級",
+    "mode": "講課＋課堂練習",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "學術寫作標準、建構論證、讀懂研究"
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "為獨立研究、畢業專題或研究所申請準備，練學術寫作和論證",
+    "note": "學院選修（不在科目表）；先修研究方法；不是新生課",
+    "urls": [],
+    "srcLabel": "ICI 115-1 教學大綱"
+   },
+   {
+    "id": "N02",
+    "cat": "B",
+    "code": "I A STD 195CE",
+    "name": "Community and Corporate Internships in International and Area Studies",
+    "level": "學程",
+    "req": "選修",
+    "credit": "4 units",
+    "term": "大三、大四",
+    "mode": "實地實習每週8–10小時＋雙週會議",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "每週寫作業、讀指定文獻、期末寫研究論文"
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "在企業、政府或非營利單位實習，每週交書面作業，雙週和研究生協調人開會，期末寫研究論文",
+    "note": "實習課，因有固定會議和寫作才記；可當 capstone 選項；原文沒寫職涯規劃內容。A 類沒找到：Cluster 48B、M1A 等是新生限定的內容型通識課，不收",
+    "urls": [
+     "https://www.international.ucla.edu/media/files/Global-Studies-Course-Descriptions-2026-wq-cdh.pdf"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "N03",
+    "cat": "A",
+    "code": "GLOBAL 24",
+    "name": "Freshman Seminar in Global Studies",
+    "level": "學程",
+    "req": "選修",
+    "credit": "1 unit",
+    "term": "大一",
+    "mode": "小班研討，每週1小時，限15人",
+    "funcs": {
+     "學術能力": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "有",
+      "basis": "新生和一位教師小班近距離討論"
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "全校新生研討課計畫的一部分，讓新生和教師在小班探討一個學術主題，主題每學期不同",
+    "note": "原文是 2025 年 Wayback 存檔；B 類沒找到（GLOBAL 197 實習只交報告論文，無研討）",
+    "urls": [
+     "http://web.archive.org/web/20250519042617/https://guide.berkeley.edu/courses/global/"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "N04",
+    "cat": "A",
+    "code": "（全校 First-Year Seminar／First-Year Launch）",
+    "name": "全校新生研討課（主題各異）",
+    "level": "全校",
+    "req": "必修",
+    "credit": "3–4",
+    "term": "大一",
+    "mode": "小班",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "學學者怎麼提問、找答案、評估知識"
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "有",
+      "basis": "及早和一位教師建立連結"
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "全校新生基礎要求之一，小班跟著教師深入學一個主題，練習自主探究",
+    "note": "主修修業範例把它排在大一",
+    "urls": [
+     "https://catalog.unc.edu/undergraduate/ideas-in-action/",
+     "https://catalog.unc.edu/undergraduate/programs-study/global-studies-major-ba/"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "N04",
+    "cat": "A",
+    "code": "GLBL 87H／88／89",
+    "name": "First Year Seminar（學程開的新生研討課：移民經驗、援助與貪腐、特別主題）",
+    "level": "學程",
+    "req": "選修",
+    "credit": "3",
+    "term": "大一",
+    "mode": "小班研討",
+    "funcs": {
+     "學術能力": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "Global Studies 自己開的新生研討課，主題是移民、外援與貪腐等，可抵全校新生研討要求",
+    "note": "課程說明只寫主題內容；功能同上一列的全校共通學習成果",
+    "urls": [
+     "https://catalog.unc.edu/courses/glbl/"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "N04",
+    "cat": "A",
+    "code": "IDST 101",
+    "name": "College Thriving",
+    "level": "全校",
+    "req": "必修",
+    "credit": "1",
+    "term": "大一",
+    "mode": "",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "有系統讀書、深度學習的方法"
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "幫新生善用研究型大學的機會和資源，學系統化讀書與深度學習，也照顧自己身心",
+    "note": "P/F；Honors 學生改修 HNRS 101",
+    "urls": [
+     "https://catalog.unc.edu/courses/idst/"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "N04",
+    "cat": "B",
+    "code": "GLBL 193",
+    "name": "Global Studies Internship",
+    "level": "學程",
+    "req": "選修",
+    "credit": "1",
+    "term": "",
+    "mode": "實習＋每週日誌",
+    "funcs": {
+     "學術能力": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "為實習給學分，每學期至少100小時，要寫每週日誌、交一頁心得給教師",
+    "note": "實習課，因有每週反思日誌才記；原文沒寫職涯規劃內容",
+    "urls": [
+     "https://catalog.unc.edu/courses/glbl/",
+     "https://web.archive.org/web/20251017171419/https://globalstudies.unc.edu/internships/internship-credit/"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "N05",
+    "cat": "A",
+    "code": "INTER-LS 106",
+    "name": "First-Year Seminar in the Social Sciences",
+    "level": "全院",
+    "req": "選修",
+    "credit": "3",
+    "term": "大一",
+    "mode": "",
+    "funcs": {
+     "學術能力": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "給新生的跨領域社會科學主題研討課，主題不固定",
+    "note": "只因列入主修選修清單才收；說明沒寫學習方法",
+    "urls": [
+     "https://guide.wisc.edu/courses/inter_ls/"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "N05",
+    "cat": "B",
+    "code": "INTL ST 275",
+    "name": "Lead with Languages: Putting Language Skills to Work",
+    "level": "學程",
+    "req": "選修",
+    "credit": "1",
+    "term": "大二以上",
+    "mode": "",
+    "funcs": {
+     "學術能力": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "有",
+      "basis": "同儕、校友和外部講者分享"
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "有",
+      "basis": "履歷、求職信、人脈、面試練習，探索職涯路徑"
+     }
+    },
+    "summary": "教學生把語言能力轉成求職優勢，練習履歷、求職信、人脈和面試，並聽多語背景校友分享",
+    "note": "L&S 另有 INTER-LS 210、215 職涯課，主修頁沒提；INTL ST 326 只給華府實習計畫轉學分，不收",
+    "urls": [
+     "https://guide.wisc.edu/courses/intl_st/"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "N06",
+    "cat": "B",
+    "code": "CASE CR1（指定課表，課程各異）",
+    "name": "CASE Career Readiness 1",
+    "level": "全院",
+    "req": "必修",
+    "credit": "1門",
+    "term": "",
+    "mode": "",
+    "funcs": {
+     "學術能力": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "規劃課程": {
+      "v": "有",
+      "basis": "訂出教育和職涯目標"
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "有",
+      "basis": "評估興趣強項、探索職涯路徑、運用資源"
+     }
+    },
+    "summary": "學院畢業要求，讓學生看懂文理教育培養的可轉移能力，評估自己、探索職涯並訂目標",
+    "note": "CR1 課表頁 curriculum.college.indiana.edu 需登入，沒抓到具體課名",
+    "urls": [
+     "https://bulletin.college.indiana.edu/curriculum/requirements.html"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "N06",
+    "cat": "B",
+    "code": "CASE CR2（指定課表，課程各異）",
+    "name": "CASE Career Readiness 2",
+    "level": "全院",
+    "req": "必修",
+    "credit": "1門",
+    "term": "",
+    "mode": "",
+    "funcs": {
+     "學術能力": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "有",
+      "basis": "建立人脈，寫履歷、求職信、作品集、練面試"
+     }
+    },
+    "summary": "學院畢業要求，學和同儕、校友、教師建立關係，用履歷、求職信、面試等呈現自己",
+    "note": "同一門課若同時在兩張課表，可一門抵兩項",
+    "urls": [
+     "https://bulletin.college.indiana.edu/curriculum/requirements.html"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "N06",
+    "cat": "B",
+    "code": "INTL-I 313",
+    "name": "Becoming an International Development Professional",
+    "level": "學程",
+    "req": "選修",
+    "credit": "1",
+    "term": "",
+    "mode": "",
+    "funcs": {
+     "學術能力": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "有",
+      "basis": "認識國際發展職涯路徑、所需技能、日常工作"
+     }
+    },
+    "summary": "介紹國際發展領域的機構、部門和職位，讓學生了解職涯路徑和必要能力",
+    "note": "S/F 計分",
+    "urls": [
+     "https://bulletin.college.indiana.edu/programs/4268/INTLBA1"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "N09",
+    "cat": "A",
+    "code": "CLA 1001、CLA 1002",
+    "name": "First-Year Experience",
+    "level": "全院",
+    "req": "必修",
+    "credit": "2（各1）",
+    "term": "大一秋、春",
+    "mode": "線上；每人配一位學長姐 Section Leader 一對一",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "學有效讀書習慣、目標設定"
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "有",
+      "basis": "和教師、職員、圖書館、寫作中心連結"
+     },
+     "職涯": {
+      "v": "有",
+      "basis": "職涯準備"
+     }
+    },
+    "summary": "文理學院新生必修線上課，學讀書習慣、訂目標、職涯準備，並認識同學和校園資源",
+    "note": "轉學生改修 CLA 3001；教師介紹一格依據較籠統（只寫「和教師連結」）",
+    "urls": [
+     "https://cla.umn.edu/undergraduate-students/academics/cla-first-year-courses",
+     "https://umtc.catalog.prod.coursedog.com/programs/136820217/requirements-5zPfg"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "N09",
+    "cat": "B",
+    "code": "CLA 3002",
+    "name": "Career Kickstarter: Finding Internships and Other Career-Related Experiences",
+    "level": "全院",
+    "req": "必修",
+    "credit": "1",
+    "term": "大二",
+    "mode": "",
+    "funcs": {
+     "學術能力": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "有",
+      "basis": "規劃實習、研究、海外等職涯相關經驗"
+     }
+    },
+    "summary": "接續新生課，帶學生找實習、研究、海外、社區學習等經驗，為畢業後鋪路",
+    "note": "",
+    "urls": [
+     "https://cla.umn.edu/undergraduate-students/academics/cla-3002-career-kickstarter",
+     "https://umtc.catalog.prod.coursedog.com/programs/136820217/requirements-5zPfg"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "N10",
+    "cat": "A",
+    "code": "LIA 101",
+    "name": "Student Success in The College of Liberal Arts and Sciences",
+    "level": "全院",
+    "req": "必修",
+    "credit": "1",
+    "term": "大一上",
+    "mode": "實體生修 LIA 101，線上生修 ASU 101-LA",
+    "funcs": {
+     "學術能力": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "介紹文理學院裡幫助學生成功的資源",
+    "note": "目錄說明只有一句，六項功能都沒寫",
+    "urls": [
+     "https://catalog.apps.asu.edu/catalog/courses/courselist?subject=LIA&catalogNbr=101&term=2271&campusOrOnlineSelection=A",
+     "https://degrees.apps.asu.edu/checksheet/2026/CLA/LASGSBA/null"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "N10",
+    "cat": "A",
+    "code": "SGS 191",
+    "name": "First-Year Seminar",
+    "level": "學程",
+    "req": "選修",
+    "credit": "1–3",
+    "term": "大一",
+    "mode": "小班，強調師生討論",
+    "funcs": {
+     "學術能力": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "有",
+      "basis": "小班強調師生討論互動"
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "學程開的新生研討課，小班、重師生討論",
+    "note": "不在主修要求內",
+    "urls": [
+     "https://eadvs-cscc-catalog-api.apps.asu.edu/catalog-microservices/api/v1/search/courses?refine=Y&subject=SGS&term=2271&campusOrOnlineSelection=A"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "N10",
+    "cat": "B",
+    "code": "SGS 204",
+    "name": "Professional Global Career Development",
+    "level": "學程",
+    "req": "必修",
+    "credit": "3",
+    "term": "大一下",
+    "mode": "",
+    "funcs": {
+     "學術能力": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "有",
+      "basis": "思考全球場域職涯，分國家、企業、國際組織三單元"
+     }
+    },
+    "summary": "帶學生認識在全球情境工作，分國家、跨國企業、國際組織三個單元思考職涯",
+    "note": "major map 同學期提醒開 Handshake 帳號",
+    "urls": [
+     "https://degrees.apps.asu.edu/checksheet/2026/CLA/LASGSBA/null",
+     "https://degrees.apps.asu.edu/major-map/ASU00/LASGSBA/null/ALL/2024"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "N10",
+    "cat": "B",
+    "code": "SGS 304",
+    "name": "Foundations of Cross-Cultural Awareness",
+    "level": "學程",
+    "req": "選修",
+    "credit": "1",
+    "term": "",
+    "mode": "",
+    "funcs": {
+     "學術能力": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "有",
+      "basis": "準備海外申請、把國際經驗用在長期職涯規劃"
+     }
+    },
+    "summary": "海外學習或實習前的跨文化準備，也教申請海外計畫、獎學金和運用國際經驗規劃職涯",
+    "note": "不在主修要求內；學程開的課所以記",
+    "urls": [
+     "https://eadvs-cscc-catalog-api.apps.asu.edu/catalog-microservices/api/v1/search/courses?refine=Y&subject=SGS&term=2271&campusOrOnlineSelection=A"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "N13",
+    "cat": "A",
+    "code": "GINS 1300",
+    "name": "International Experience Requirement Preparation",
+    "level": "學程",
+    "req": "必修",
+    "credit": "0",
+    "term": "大一",
+    "mode": "線上",
+    "funcs": {
+     "學術能力": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "有",
+      "basis": "介紹國際經驗要求和相關規定程序"
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "BGInS 新生必修，介紹畢業前要完成的國際經驗要求和相關政策、申請程序",
+    "note": "SAT/UNS 計分",
+    "urls": [
+     "https://calendar.carleton.ca/undergrad/courses/GINS/",
+     "https://calendar.carleton.ca/undergrad/undergradprograms/gins/"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "N13",
+    "cat": "A",
+    "code": "FYSM（主題各異）",
+    "name": "First Year Seminars（全校新生研討課）",
+    "level": "全校",
+    "req": "建議",
+    "credit": "0.5 或 1.0",
+    "term": "大一",
+    "mode": "小班，通常30人以下",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "花大量時間教大學研究和寫作基本功"
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "全校小班新生研討課，主題各異，都會花很多時間教研究和寫作基本功",
+    "note": "FYSM 1003 可抵部分專長方向的經濟學要求；B 類沒找到",
+    "urls": [
+     "https://carleton.ca/bgins/first-year-seminars/"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "N14",
+    "cat": "B",
+    "code": "GS391、GS392、GS394",
+    "name": "Orienting your Global Experience／Global Experience Placement／Telling Your Placement Stories",
+    "level": "學程",
+    "req": "選修",
+    "credit": "0.5＋0.5＋0.25",
+    "term": "大二以上；冬、春、秋",
+    "mode": "GS391 隔週上課；GS392 遠距（實習期間）；GS394 秋季六週",
+    "funcs": {
+     "學術能力": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "海外服務、實習計畫的行前課、期間課和返國課：談倫理文化問題、規劃實習、事後反思並公開發表",
+    "note": "實習課，因有行前與反思研討才記；原文沒寫職涯規劃。A 類沒找到（calendar 和系網沒有新生研討或學習方法課）",
+    "urls": [
+     "https://academic-calendar.wlu.ca/course.php?c=78721&cal=1&d=3214&s=1169&y=93",
+     "https://academic-calendar.wlu.ca/course.php?c=78722&cal=1&d=3214&s=1169&y=93",
+     "https://academic-calendar.wlu.ca/course.php?c=78723&cal=1&d=3214&s=1169&y=93"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "N15",
+    "cat": "A",
+    "code": "CGF 101",
+    "name": "First-Year Student: Introduction to ASU and Your Academic Community",
+    "level": "全院",
+    "req": "必修",
+    "credit": "1",
+    "term": "大一",
+    "mode": "",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "學業成功的工具、克服挑戰"
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "有",
+      "basis": "介紹主修的特色"
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "有",
+      "basis": "認識同學、教師、職員和導師"
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "全球未來學院新生課，介紹主修特色、學業成功工具和資源，並認識學院的師生網絡",
+    "note": "FIS 111 Welcome to the Future 是主題導論課，不收；B 類沒有課，只有 major map 每學期的職涯步驟",
+    "urls": [
+     "https://catalog.apps.asu.edu/catalog/courses/courselist?subject=CGF&catalogNbr=101&term=2271&campusOrOnlineSelection=A",
+     "https://degrees.apps.asu.edu/checksheet/2026/CGF/FIFISBA/null"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "N16",
+    "cat": "A",
+    "code": "LAS 101",
+    "name": "Design Your First Year Experience",
+    "level": "全院",
+    "req": "必修",
+    "credit": "1",
+    "term": "大一",
+    "mode": "",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "建立課內外學習的框架"
+     },
+     "規劃課程": {
+      "v": "有",
+      "basis": "訂學業目標、畫達成路徑圖"
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "有",
+      "basis": "設定專業發展目標"
+     }
+    },
+    "summary": "用設計思考帶新生認識學習環境和資源，訂學業、個人、專業目標並規劃達成路徑",
+    "note": "主修要求列在 Orientation and Professional Development",
+    "urls": [
+     "https://catalog.illinois.edu/courses-of-instruction/las/",
+     "https://catalog.illinois.edu/undergraduate/las/global-studies-balas/"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "N16",
+    "cat": "A",
+    "code": "GLBL 200",
+    "name": "Foundations of Research",
+    "level": "學程",
+    "req": "選修",
+    "credit": "3",
+    "term": "",
+    "mode": "",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "找資料、評估來源、寫文獻回顧"
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "有",
+      "basis": "客座教師分享自己的研究"
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "跨領域社會科學研究入門：找題目、找和評估資料、寫文獻回顧，並請教師分享研究",
+    "note": "偏研究入門與學術技能，不是統計或研究設計課；若方法課已編過可再確認",
+    "urls": [
+     "https://catalog.illinois.edu/courses-of-instruction/glbl/"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "N16",
+    "cat": "B",
+    "code": "GLBL 225",
+    "name": "Career Development: Internships",
+    "level": "學程",
+    "req": "選修",
+    "credit": "1",
+    "term": "",
+    "mode": "",
+    "funcs": {
+     "學術能力": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "有",
+      "basis": "申請資料、資訊訪談、模擬面試、人脈、職涯敘事"
+     }
+    },
+    "summary": "教學生找相關實習和服務學習，準備申請資料、模擬面試、經營人脈並寫出職涯敘事",
+    "note": "GLBL 296 Foundation Seminar 是議題研討，不收",
+    "urls": [
+     "https://catalog.illinois.edu/courses-of-instruction/glbl/"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "N17",
+    "cat": "A",
+    "code": "GLST 100W",
+    "name": "Writing Workshop",
+    "level": "學程",
+    "req": "選修",
+    "credit": "3",
+    "term": "大三以上",
+    "mode": "",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "研究與寫作技能"
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "培養研究和寫作能力的寫作工作坊，及格可滿足州立大學畢業寫作要求",
+    "note": "學位要求有 GWAR/WID 3 學分，但原文沒寫主修一定要修這門；說明寫 geographical research。B 類沒有；GLST 179 capstone 提到整合職涯志向，不算職涯課；GLST 1A 偶有客座教授，屬內容導論不收",
+    "urls": [
+     "https://catalog.sjsu.edu/preview_course_nopop.php?catoid=23&coid=202360",
+     "https://catalog.sjsu.edu/preview_program.php?catoid=23&poid=18851"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "N18",
+    "cat": "B",
+    "code": "CLA 1002",
+    "name": "Professional Development for Liberal Arts Majors",
+    "level": "全院",
+    "req": "必修",
+    "credit": "1",
+    "term": "大二（範例修業計畫）",
+    "mode": "研討課，含小組討論、練習和專題",
+    "funcs": {
+     "學術能力": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "規劃課程": {
+      "v": "有",
+      "basis": "了解哪些課程和證照有助求職"
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "有",
+      "basis": "找適合的產業職業、寫履歷、人脈和面試"
+     }
+    },
+    "summary": "幫文學院學生找出適合的產業和職業，了解該補哪些課，完成履歷並準備人脈和面試",
+    "note": "A 類沒收：GBST 2197 Research Skills 是研究設計入門，屬方法課",
+    "urls": [
+     "https://bulletin.temple.edu/courses/cla/",
+     "https://bulletin.temple.edu/undergraduate/liberal-arts/global-studies-ba/"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "U01",
+    "cat": "A",
+    "code": "CS111-4-AU",
+    "name": "Interdisciplinary Research and Problem-Solving: An Introduction",
+    "level": "全院",
+    "req": "必修",
+    "credit": "15",
+    "term": "一年級秋季",
+    "mode": "每週講課1小時＋研討1小時",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "用多學科理論方法處理複雜問題，練溝通合作與自我反思"
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "以氣候、移民等真實問題為例，學跨學科解題的思考框架，分組做專題並反思自己的學習",
+    "note": "學院（PHAIS）開、多個學程共用；學程規格書列為第一年 Compulsory。CS112 Ways of Knowing（知識體系、批判思考）偏內容課，沒收",
+    "urls": [
+     "https://www1.essex.ac.uk/modules/Default.aspx?coursecode=CS111&year=27"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "U01",
+    "cat": "B",
+    "code": "CS107-4-SP",
+    "name": "Beyond the BA: Skills for the Next Step",
+    "level": "全院",
+    "req": "必修",
+    "credit": "0",
+    "term": "一年級春季",
+    "mode": "5次50分鐘，工作坊＋小組聚會",
+    "funcs": {
+     "學術能力": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "有",
+      "basis": "反思自身技能興趣、認識就業市場、在校累積經驗、開始擬職涯行動計畫"
+     }
+    },
+    "summary": "大一職涯準備：認識工作世界變化、自我覺察與技能、畢業生出路、升學與職涯規劃，累積成職涯作品集",
+    "note": "PHAIS 學院所有大一必修；學程規格書第一年 Compulsory，0 學分。課綱有一節和 Essex Start-ups 合作（自我覺察與技能），是否算外部講者難判斷，記為沒寫",
+    "urls": [
+     "https://www1.essex.ac.uk/modules/Default.aspx?coursecode=CS107&year=27"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "U01",
+    "cat": "B",
+    "code": "CS207-5-AU",
+    "name": "Beyond the BA: Building Career and Employability Readiness",
+    "level": "全院",
+    "req": "選修",
+    "credit": "0",
+    "term": "二年級秋季",
+    "mode": "6次50分鐘，工作坊、雇主場次、小組聚會",
+    "funcs": {
+     "學術能力": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "有",
+      "basis": "有雇主場次和校友座談"
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "有",
+      "basis": "就業市場、履歷求職信、面試題型、職涯行動計畫"
+     }
+    },
+    "summary": "大二職涯課：反思就業技能、認識畢業生就業市場、和雇主互動、寫履歷求職信、練面試、擬職涯計畫",
+    "note": "模組頁寫 PHAIS 大二必修（修 CS200 者除外）；本學程規格書把它放在「CS207 and/or International Option(s)」選修元件，所以記選修",
+    "urls": [
+     "https://www1.essex.ac.uk/modules/Default.aspx?coursecode=CS207&year=27"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "U01",
+    "cat": "B",
+    "code": "CS307-6-AU",
+    "name": "Beyond the BA: Preparing for Life as a Graduate",
+    "level": "全院",
+    "req": "選修",
+    "credit": "0",
+    "term": "三年級秋季",
+    "mode": "6次50分鐘，工作坊、實作、小組聚會",
+    "funcs": {
+     "學術能力": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "有",
+      "basis": "目標寫和雇主直接接觸；要參加徵才博覽會"
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "有",
+      "basis": "畢業生履歷、求職信、讀書計畫、面試練習、升學與學術職涯"
+     }
+    },
+    "summary": "畢業班職涯課：完成整套求職資料（履歷、求職信、個人陳述），練面試，反思職涯決定，也談升學",
+    "note": "模組頁寫 PHAIS 畢業班必修；本學程規格書放在「CS307-6-AU and/or International option」選修元件，記選修",
+    "urls": [
+     "https://www1.essex.ac.uk/modules/Default.aspx?coursecode=CS307&year=27"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "U03",
+    "cat": "A",
+    "code": "Q1135",
+    "name": "Academic Communication for International Relations and Development 1",
+    "level": "學程",
+    "req": "選修",
+    "credit": "15",
+    "term": "Level 4，秋季（學程頁列在選修清單）",
+    "mode": "原文沒寫（搜尋摘要寫全為研討課，存檔頁未見）",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "批判閱讀、論文寫作、研討課發言、提升自主學習"
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "給母語非英語學生的學術溝通課：以本領域主題練批判閱讀、寫論文、在研討課發言，培養自主學習",
+    "note": "模組頁寫只開給本學程；程度約 CEFR B2",
+    "urls": [
+     "https://www.sussex.ac.uk/study/modules/undergraduate/2026/102208-academic-communication-for-international-relations-and-development-1"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "U03",
+    "cat": "A",
+    "code": "Q1136",
+    "name": "Academic Communication for International Relations and Development 2",
+    "level": "學程",
+    "req": "選修",
+    "credit": "15",
+    "term": "Level 4，春季（學程頁列在選修清單）",
+    "mode": "原文沒抓到",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "搜尋摘要：批判閱讀、論文寫作、字彙"
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "第1部分的續篇，主題換成安全、發展、不平等，繼續練閱讀寫作（依搜尋摘要）",
+    "note": "模組頁抓取回 404，內容只來自搜尋結果摘要，已列入手動清單",
+    "urls": [
+     "https://www.sussex.ac.uk/study/modules/undergraduate/2026/109215-academic-communication-for-international-relations-and-development-2"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "U03",
+    "cat": "B",
+    "code": "D6001",
+    "name": "Global Work Experience",
+    "level": "全院",
+    "req": "選修",
+    "credit": "30",
+    "term": "三年級秋季",
+    "mode": "5次工作坊（前4週每週3小時＋結束工作坊）＋至少50小時工作經驗；暑假前一對一",
+    "funcs": {
+     "學術能力": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "規劃課程": {
+      "v": "有",
+      "basis": "學習成果含評估自己的職涯與學業規劃目標"
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "有",
+      "basis": "CV 360 活動與一對一面談、就業技能工作坊、職涯作品集"
+     }
+    },
+    "summary": "實習加課堂：先上就業技能工作坊，再做至少50小時相關工作，最後交職涯作品集和反思論文",
+    "note": "學生要自己找實習單位。另有 Practitioner and Activist Skills for Global Justice（二年級選修，倡議與政策實務技能）偏實務技能、不是職涯規劃，沒收；Global Challenges and Innovations（一年級必修）是內容課，沒收",
+    "urls": [
+     "https://www.sussex.ac.uk/study/modules/undergraduate/2026/108806-global-work-experience"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "U06",
+    "cat": "A",
+    "code": "GD124",
+    "name": "Interdisciplinary Approaches to Global Sustainable Development",
+    "level": "學程",
+    "req": "選修",
+    "credit": "15",
+    "term": "一年級第一學期",
+    "mode": "原文沒寫（評量100%作業）",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "支援研究技能、練跨領域知識建構與向非專業者溝通"
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "有",
+      "basis": "說明以「為什麼我的學位是文理學士 BASc」開場，談跨領域學位設計"
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "用科學與人文案例，學跨領域如何處理永續議題，反思自己的學科位置並練溝通",
+    "note": "主要是方法取向的導論；因為明寫解釋學位設計且有研究技能支援才收，難判斷",
+    "urls": [
+     "https://courses.warwick.ac.uk/modules/2026/GD124-15"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "U06",
+    "cat": "A",
+    "code": "GD107",
+    "name": "Global Sustainable Development Project",
+    "level": "學程",
+    "req": "必修",
+    "credit": "15",
+    "term": "一年級第二學期",
+    "mode": "工作坊、線上活動、田野調查、反思日誌",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "練提研究問題、設計研究策略、評估證據、田野研究"
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "以永續交通為案例的一年級專題課，部分課堂專教研究技能，帶學生做田野與資料分析",
+    "note": "偏專題（研究與實務入門），難判斷。B 類：沒有職涯學分課；系上有專任 Employability and Placement Manager、非學分的 Certificate of Professional Communication，都不是課，只記在這裡",
+    "urls": [
+     "https://courses.warwick.ac.uk/modules/2026/GD107-15"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "E01",
+    "cat": "A",
+    "code": "（無課號）",
+    "name": "International Studies Introduction Days＋mentor groups",
+    "level": "學程",
+    "req": "選修",
+    "credit": "0",
+    "term": "一年級開學前（兩天）",
+    "mode": "大會＋學長姐帶的導生小組（mentor group）",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "新聞寫大會給新生進入學術的入門介紹"
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "開學前兩天的學程迎新：全體大會後分進由學長姐帶的導生小組，彼此認識、熟悉環境",
+    "note": "出處是2023年學程新聞，不是課程說明；搜尋摘要提到學程頁寫導生小組一年級定期聚會、談讀書技巧與時間管理，但那一頁沒找到、沒存。Introduction to International Studies 是內容導論、Humanities in a Digital World 偏內容，都沒收",
+    "urls": [
+     "https://www.universiteitleiden.nl/en/internationalstudies/news/2023/09/international-studies-welcomes-students"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "E01",
+    "cat": "B",
+    "code": "5182KI04Y",
+    "name": "Organisational Theory and Workplace Preparation",
+    "level": "學程",
+    "req": "選修",
+    "credit": "5",
+    "term": "二年級第二學期",
+    "mode": "講課＋internship labs（互動工作坊）",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "以兩種理論視角分析組織，團隊合寫個案研究"
+     },
+     "規劃課程": {
+      "v": "有",
+      "basis": "實習實驗室教怎麼把實習排進選修空間、寫實習計畫"
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "有",
+      "basis": "教找實習、寫實習計畫與小研究提案、應對職場；說明對選雇主、求職有用"
+     }
+    },
+    "summary": "理論結合實務：學分析組織結構與文化，合寫個案，同時在實習實驗室準備第三年選修空間的實習",
+    "note": "2026-27 學程結構頁（studiegids_structure）有列這門課；課程說明取自 2025-26 存檔版（2026-27 課程頁是 JS 動態，打不開）。只開給 International Studies 和 Urban Studies",
+    "urls": [
+     "https://studiegids-archief.leidenuniv.nl/courses/133637/organisational-theory-and-workplace-preparation"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "E02",
+    "cat": "A",
+    "code": "GLO1131、GLO1231、GLO1431、GLO1531、GLO2131、GLO2231、GLO2431、GLO2531、GLO3131、GLO3231",
+    "name": "Academic & Professional Skills I–X",
+    "level": "學程",
+    "req": "必修",
+    "credit": "每門1.5（IX 為2、X 為3），共17",
+    "term": "第1–5學期，每學期兩門",
+    "mode": "原文沒寫（學程整體為 PBL 小班）",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "EER 寫每個主題都整合學術與專業技能訓練"
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "前五個學期每期兩門的技能課，和內容課、研究方法實作、專題並行；個別課程說明沒找到",
+    "note": "課程目錄 curriculum.maastrichtuniversity.nl 無法連線（網域解析失敗），列入手動清單；六個功能只能依學程文件判斷。第6學期 21st Century Learning 寫要回顧學習經驗、設計個人發展計畫，但主體是和外部單位合作的應用專題，沒收",
+    "urls": [
+     "https://www.maastrichtuniversity.nl/sites/default/files/2026-08/bsc_gs_eer_2026-2027%20-%20final.pdf"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "E02",
+    "cat": "A",
+    "code": "（無課號）",
+    "name": "Mentoring track（個人導師）",
+    "level": "學程",
+    "req": "必修",
+    "credit": "0",
+    "term": "全學程（9月至6月定期）",
+    "mode": "一對一定期會談，另有 Student Care Officer",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "協助適應大學環境、管理課業量與學習歷程"
+     },
+     "規劃課程": {
+      "v": "有",
+      "basis": "討論為職涯目標做的修課選擇（語言／技能軌、田野、論文題目）"
+     },
+     "學程結構": {
+      "v": "有",
+      "basis": "EER 寫學院提供入學介紹並說明學程內外可能的修業路徑"
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "有",
+      "basis": "導師把學業當成職涯的一步來輔導，必要時轉介職涯諮詢"
+     }
+    },
+    "summary": "學程為每位學生配一位導師，定期談學習、修課選擇與職涯方向",
+    "note": "不是學分課，是學程規章寫明的導師制度（EER 第6章）",
+    "urls": [
+     "https://www.maastrichtuniversity.nl/sites/default/files/2026-08/bsc_gs_eer_2026-2027%20-%20final.pdf"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "E03",
+    "cat": "A",
+    "code": "BMET 12A00",
+    "name": "Academic Writing（Le Havre 校區的課號）",
+    "level": "全校",
+    "req": "必修",
+    "credit": "1",
+    "term": "一年級秋季",
+    "mode": "小班 Conférence，12小時，通過／不通過",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "學術寫作格式、摘要與改寫、論證架構、準備筆試、批判思考"
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "一年級學術寫作工作坊：以第一學期各科讀物為材料，練各種學術文體、摘要改寫和論證寫作",
+    "note": "大學部結構圖把 Academic Writing 列為一年級共同課；各校區課號不同，這裡用 Le Havre 為例。校區課表上該區塊標籤寫 Optional，和結構圖不一致，難判斷",
+    "urls": [
+     "https://syllabus.sciencespo.fr/en/cours/202610/36532/"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "E03",
+    "cat": "A",
+    "code": "（原文沒寫課號）",
+    "name": "Capstone Project 方法工作坊（Methodological workshops）",
+    "level": "全校",
+    "req": "選修",
+    "credit": "原文沒寫",
+    "term": "二年級",
+    "mode": "工作坊",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "支援寫 Capstone Project（反思長文）的方法工作坊"
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "二年級配合公民學習計畫的 Capstone 長文，開方法工作坊協助寫作；細節原文沒寫",
+    "note": "只在學士班頁提到一句。B 類：Sciences Po Careers 的10–15人職涯工作坊（履歷、面試、職涯規劃）是非學分活動，沒收；Civic Learning Programme（公民實習、參與專案）內容是公民參與不是職涯，沒收；春季課表另有 ECLE 12A00 Engagement Day（2小時），沒有課程說明",
+    "urls": [
+     "https://www.sciencespo.fr/college/en/academics/bachelor/"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "E08",
+    "cat": "A",
+    "code": "（無課號）",
+    "name": "Leuphana Semester（第一學期共同入門學期）",
+    "level": "全校",
+    "req": "必修",
+    "credit": "30（含主修入門兩門各5）",
+    "term": "一年級第1學期",
+    "mode": "講課、練習課、研討、專題；期初 Opening Week、期末 Conference Week",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "定位為中學到大學的轉銜，學學術工作基本功、批判思考、科學理論與方法；Transformation 練習課教提問與處理文獻"
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "全校新生同修的第一學期：共同模組 AI Literacy、Methods、Transformation 加主修入門，打學術基本功",
+    "note": "Methods 模組主要是研究方法；主修入門 Environmental Sciences: Introduction to the Subject Area 是內容導論（模組說明沒找到），都不單獨列。B 類：沒有職涯課，只有學校 Career Service",
+    "urls": [
+     "https://www.leuphana.de/en/college/study-program/leuphana-semester.html"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "E08",
+    "cat": "A",
+    "code": "（無課號）",
+    "name": "Opening Week（含 Introduction to the Majors）",
+    "level": "全校",
+    "req": "必修",
+    "credit": "0（含在 Leuphana Semester 30 學分）",
+    "term": "一年級第1學期開學第一週（7天）",
+    "mode": "大會、專題小組、論壇、各主修說明會",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "在專家指導下做第一份學術專題"
+     },
+     "規劃課程": {
+      "v": "有",
+      "basis": "主修說明會後有 myStudy 課表諮詢"
+     },
+     "學程結構": {
+      "v": "有",
+      "basis": "介紹 Leuphana 學士制度與共同模組；本主修說明會由學程主任主持"
+     },
+     "講者": {
+      "v": "有",
+      "basis": "知名來賓、主題演講、和政界學界人士對談"
+     },
+     "教師介紹": {
+      "v": "有",
+      "basis": "開學頭兩天認識本學程教授和自己的導生小組"
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "開學週：認識導生、專題組與本學程教授，聽學制與模組介紹，和約1500名新生做跨領域專題",
+    "note": "日期依2026年版（10月1–9日）",
+    "urls": [
+     "https://www.leuphana.de/en/college/first-semester/opening-week/program.html"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "E09",
+    "cat": "A",
+    "code": "23236",
+    "name": "Introduction to Global Studies",
+    "level": "學程",
+    "req": "必修",
+    "credit": "6",
+    "term": "一年級第一學期",
+    "mode": "講課＋4次研討（研討必出席）",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "明寫介紹修完學位需要的工具與技能；練團隊、批判思考、口頭報告、寫作與找資料"
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "學程導論課，同時培養團隊、批判思考、報告寫作能力；成績含全校大學入門課活動和個人學習檔案",
+    "note": "屬內容導論課，但課程說明明寫也教完成學位所需的工具與技能，依指示收錄並註明；評分寫要完成「Course of Introduction to the University」活動（全校課，細節沒查到）",
+    "urls": [
+     "https://gestioacademica.upf.edu/doa/consultaPublica/look[conpub]BuscarPubGuiaDocAs?entradaPublica=true&idiomaPais=en.GB&_centro=335&_estudio=3354&_anoAcademico=2026"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "E09",
+    "cat": "A",
+    "code": "（無課號）",
+    "name": "Global Studies 新生說明會（Presentació）＋全校 La Benvinguda 迎新週",
+    "level": "學程／全校",
+    "req": "選修",
+    "credit": "0",
+    "term": "一年級開學（說明會1小時）",
+    "mode": "說明會",
+    "funcs": {
+     "學術能力": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "開學時本學程一小時新生說明會；全校另有 La Benvinguda 迎新活動週；說明會投影片沒拿到",
+    "note": "人文學院另一學程（Humanitats）有學習方法課 MEDEA Metodologia d'Estudis，Global Studies 沒有。2025-26 說明會投影片連結回 404，列入手動清單。B 類：沒有職涯課；和 RMIT 雙學位的學生在 RMIT 修 Working and Managing in Global Careers 等，只限雙學位生",
+    "urls": [
+     "https://www.upf.edu/web/humanitats/first-year-bachelors-degree-humanities-global-studies"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "A01",
+    "cat": "A",
+    "code": "",
+    "name": "中文閱讀與思辨（Chinese Reading and Thinking）",
+    "level": "全校",
+    "req": "必修",
+    "credit": "2",
+    "term": "大一起（要點說大一依學系時段選課）",
+    "mode": "",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "校方要點說此課用來提升思辨與表達能力"
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "校定基本能力課，培養閱讀與思辨；學士班必修2學分，學生自行選課",
+    "note": "只有修課要點，沒抓課綱；英文版修業規定也列此課，全英語學程學生是否另有替代班別原文沒寫",
+    "urls": [
+     "https://www.aa.ntnu.edu.tw/uploads/asset/data/66cfea91843f758f9a8f3a93/%E5%9C%8B%E7%AB%8B%E8%87%BA%E7%81%A3%E5%B8%AB%E7%AF%84%E5%A4%A7%E5%AD%B8%E4%B8%AD%E6%96%87%E6%80%9D%E8%BE%A8%E8%88%87%E8%A1%A8%E9%81%94%E8%AA%B2%E7%A8%8B%E4%BF%AE%E7%BF%92%E8%A6%81%E9%BB%9E.pdf",
+     "https://www.pgs.ntnu.edu.tw/wp-content/uploads/全球研究全英語學士學位學程修業規定"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "A01",
+    "cat": "A",
+    "code": "",
+    "name": "中文寫作與表達（Chinese Writing and Expression）",
+    "level": "全校",
+    "req": "必修",
+    "credit": "2",
+    "term": "大一起",
+    "mode": "",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "校方要點說此課用來提升思辨與表達能力"
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "校定基本能力課，培養中文寫作與表達；學士班必修2學分",
+    "note": "同上；只有修課要點",
+    "urls": [
+     "https://www.aa.ntnu.edu.tw/uploads/asset/data/66cfea91843f758f9a8f3a93/%E5%9C%8B%E7%AB%8B%E8%87%BA%E7%81%A3%E5%B8%AB%E7%AF%84%E5%A4%A7%E5%AD%B8%E4%B8%AD%E6%96%87%E6%80%9D%E8%BE%A8%E8%88%87%E8%A1%A8%E9%81%94%E8%AA%B2%E7%A8%8B%E4%BF%AE%E7%BF%92%E8%A6%81%E9%BB%9E.pdf",
+     "https://www.pgs.ntnu.edu.tw/wp-content/uploads/全球研究全英語學士學位學程修業規定"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "A01",
+    "cat": "A",
+    "code": "GBU0033",
+    "name": "英文專題寫作（Writing for Academic Success）",
+    "level": "學程",
+    "req": "選修",
+    "credit": "3",
+    "term": "",
+    "mode": "",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "課名即學術寫作（只有課名）"
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "學程領域專業選修中的學術寫作課；原文只列課名學分",
+    "note": "課程說明沒找到（臺師大課程查詢系統未查）。另：通識「大學入門」只是跨域探索類選修、未列為必修，沒收；必修「社會科學研究導論」偏研究方法，沒收",
+    "urls": [
+     "https://www.pgs.ntnu.edu.tw/wp-content/uploads/全球研究全英語學士學位學程修業規定"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "A03",
+    "cat": "A",
+    "code": "",
+    "name": "大學學習（Learning in University）",
+    "level": "全校",
+    "req": "必修",
+    "credit": "1",
+    "term": "大一上",
+    "mode": "大一導師授課；講述、小組討論、線上學習、參訪、校內外演講（98學年規劃）",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "單元含學習風格與策略"
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "有",
+      "basis": "單元含認識大學與本系"
+     },
+     "講者": {
+      "v": "有",
+      "basis": "授課含校內外演講"
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "有",
+      "basis": "單元含大學生涯規劃"
+     }
+    },
+    "summary": "新生適應課，由大一導師帶，認識大學與學系、校內資源、學習策略、生活適應與生涯規劃",
+    "note": "內容依淡江時報（98學年開課報導、114學年導師研習報導），不是現行課綱；114學年起改通過／不通過、不開放重補修。課程簡報 PDF（mail.tku.edu.tw）404",
+    "urls": [
+     "https://tkutimes.az.tku.edu.tw/fpdf/20309.pdf",
+     "https://tkutimes.az.tku.edu.tw/fpdf/59381.pdf"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "A03",
+    "cat": "A",
+    "code": "",
+    "name": "學術專業寫作（Academic Writing）",
+    "level": "學程",
+    "req": "選修",
+    "credit": "2",
+    "term": "",
+    "mode": "",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "課名即學術寫作（只有課名）"
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "學系選修的學術寫作課；原文只列課名學分",
+    "note": "課程地圖另列「生成式AI與學術寫作」2學分選修、「AI與簡報技巧」，可能是改名版本，原文沒說明；課程說明沒找到",
+    "urls": [
+     "https://www.gpe.tku.edu.tw/"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "A03",
+    "cat": "B",
+    "code": "",
+    "name": "國際就業市場",
+    "level": "學程",
+    "req": "選修",
+    "credit": "2",
+    "term": "",
+    "mode": "",
+    "funcs": {
+     "學術能力": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "有",
+      "basis": "課名指向國際就業（只有課名）"
+     }
+    },
+    "summary": "學系選修，課名看是國際就業市場介紹；原文只列課名學分",
+    "note": "課程說明沒找到（網路搜尋找不到課綱；淡江課程查詢系統未查）",
+    "urls": [
+     "https://www.gpe.tku.edu.tw/File/Userfiles/0000000023/files/A6%e6%b7%a1%e6%b1%9f%e5%a4%a7%e5%ad%b8%e5%90%84%e5%ad%b8%e7%b3%bb%e8%aa%b2%e7%a8%8b%e5%9c%b0%e5%9c%96(115%e5%ad%b8%e5%b9%b4%e5%ba%a6%e5%85%a5%e5%ad%b8)_%e6%94%bf%e7%b6%93%e7%b3%bb_1150817.pdf"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "A03",
+    "cat": "B",
+    "code": "",
+    "name": "駐外人員國家考試準備指引（Preparation Guidelines for National Examinations of Stationed-Abroad Personnel）",
+    "level": "學程",
+    "req": "選修",
+    "credit": "2",
+    "term": "",
+    "mode": "",
+    "funcs": {
+     "學術能力": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "有",
+      "basis": "課名為駐外人員國考準備（只有課名）"
+     }
+    },
+    "summary": "學系選修，準備外交等駐外人員國考；原文只列課名學分",
+    "note": "課程說明沒找到",
+    "urls": [
+     "https://www.gpe.tku.edu.tw/"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "A04",
+    "cat": "A",
+    "code": "",
+    "name": "First Year Seminar B（基礎演習B）",
+    "level": "學程",
+    "req": "必修",
+    "credit": "4（2學分×2門）",
+    "term": "第1–2學期",
+    "mode": "小班研討（研討類課最多20人）",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "官網說新生研討開設高等教育必備的科目"
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "英語授課新生研討，主題依教師不同；學部規定原則上必修兩門，第1、2學期修",
+    "note": "Guidebook 寫「非強制但除特殊情況都要修」，所以填必修；各班主題由教師自訂（2026 春秋共約30班），課綱未查（早稻田課綱系統要用查詢表單）",
+    "urls": [
+     "https://waseda.box.com/s/ff6kdfn3l0ojb8iy5avlgwm6ffx810ky",
+     "https://www.waseda.jp/fire/sils/en/about/overview/"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "A04",
+    "cat": "A",
+    "code": "",
+    "name": "First Year Seminar A（基礎演習A）",
+    "level": "學程",
+    "req": "必修",
+    "credit": "2",
+    "term": "第1年",
+    "mode": "日語授課",
+    "funcs": {
+     "學術能力": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "日語授課的新生研討；官網說日語母語學生須另修一門日語課",
+    "note": "只適用日語母語（SP1）學生；SP2 Guidebook 沒列。功能原文都沒寫，只知道是新生研討",
+    "urls": [
+     "https://www.waseda.jp/fire/sils/en/about/curriculum/",
+     "https://www.waseda.jp/fire/sils/en/about/overview/"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "A05",
+    "cat": "A",
+    "code": "BGS10400（GST150）",
+    "name": "グローバル・スタディーズ基礎演習（Freshman Seminar）",
+    "level": "學程",
+    "req": "必修",
+    "credit": "2",
+    "term": "1年秋",
+    "mode": "小班約10人研討；班別事先指定，約18位教師分班",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "學習大學的讀、想、找資料、討論、寫作方法"
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "約10人小班，熟悉和高中不同的大學學習方法，確認興趣、找題目、學蒐集知識的技巧，作為二年級後自主研究的基礎",
+    "note": "線索中的 Academic Skills for Global Studies 是英語授課 SPSF 課程的課，不屬於本學程（日語學程），沒收。另：必修「グローバル・スタディーズ入門」「地域研究入門」是多位教師輪講（コーディネータ＋輪講），屬內容導論，沒收",
+    "urls": [
+     "https://www.sophia.ac.jp/eng/academics/ug/ug_gs/ug_gs_globalstudies",
+     "https://piloti.sophia.ac.jp/assets/uploads/2026/03/c887e8dec1348492ddf4c44bab667a2a.pdf"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "A06",
+    "cat": "A",
+    "code": "WRT 1001/1002",
+    "name": "College Writing 1 & 2",
+    "level": "全院",
+    "req": "選修",
+    "credit": "各2",
+    "term": "1–4年",
+    "mode": "講課",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "大學程度學術寫作、引用改寫與修稿"
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "練習規劃與撰寫論文和報告，學會引用、改寫、修改，打好大學學術寫作基礎",
+    "note": "Foundation Courses 群（7門16學分）畢業至少修12學分，等於大部分要修；兩門合一列",
+    "urls": [
+     "https://en.ritsumei.ac.jp/gla/curriculum/pdf/ru-course-list.pdf",
+     "https://en.ritsumei.ac.jp/gla/common/pdf/academic-regulations.pdf"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "A06",
+    "cat": "A",
+    "code": "GLA 1101/1102",
+    "name": "Critical Thinking 1 & 2",
+    "level": "全院",
+    "req": "選修",
+    "credit": "各2",
+    "term": "1–4年",
+    "mode": "講課、討論、報告、分組",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "學習分析評估論證、辨識謬誤、建構論點"
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "學習辨識與評估各類論證和謬誤，練習提出論點與反駁",
+    "note": "同上，Foundation 群至少12學分；兩門合一列",
+    "urls": [
+     "https://en.ritsumei.ac.jp/gla/curriculum/pdf/ru-course-list.pdf"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "A06",
+    "cat": "A",
+    "code": "GLA 1201/1202",
+    "name": "Foundations in Research Skills 1 & 2",
+    "level": "全院",
+    "req": "選修",
+    "credit": "各2",
+    "term": "1–4年",
+    "mode": "講課、分組、實作",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "學用圖書館、找資料、評估來源、引註"
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "學會用圖書館和線上線下資源找資料、評估來源、整理書目與引註",
+    "note": "同上；屬資料素養，不是統計或研究設計",
+    "urls": [
+     "https://en.ritsumei.ac.jp/gla/curriculum/pdf/ru-course-list.pdf"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "A06",
+    "cat": "B",
+    "code": "GLA 1001",
+    "name": "Career Design 1",
+    "level": "全院",
+    "req": "選修",
+    "credit": "2",
+    "term": "第1–4學期",
+    "mode": "講課、tutorial、工作坊、業界合作",
+    "funcs": {
+     "學術能力": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "規劃課程": {
+      "v": "有",
+      "basis": "幫早期學生規劃學業與學生生活"
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "有",
+      "basis": "反思興趣能力、探索職涯、認識日本與海外就業市場"
+     }
+    },
+    "summary": "給低年級的職涯課：訂職涯目標、規劃學業，認識日本與海外就業市場及學業與職涯的關係",
+    "note": "列在 Others 類（選修）；教學方式列業界合作（industry collaboration），未明說邀講者，所以講者填沒寫",
+    "urls": [
+     "https://en.ritsumei.ac.jp/gla/curriculum/pdf/ru-course-list.pdf"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "A06",
+    "cat": "B",
+    "code": "GLA 2001",
+    "name": "Career Design 2",
+    "level": "全院",
+    "req": "選修",
+    "credit": "2",
+    "term": "第5–8學期",
+    "mode": "講課、tutorial、工作坊、與各界典範人物討論",
+    "funcs": {
+     "學術能力": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "有",
+      "basis": "與社會各領域的 role models 討論"
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "有",
+      "basis": "畢業規劃、求職技巧、面試、建立人脈"
+     }
+    },
+    "summary": "給高年級的職涯課：規劃畢業後去向，學日本與海外求職、面試和建立人脈",
+    "note": "建議先修 Career Design 1",
+    "urls": [
+     "https://en.ritsumei.ac.jp/gla/curriculum/pdf/ru-course-list.pdf"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "A07",
+    "cat": "A",
+    "code": "UCR1007",
+    "name": "Yonsei RC 101",
+    "level": "全院",
+    "req": "必修",
+    "credit": "1",
+    "term": "大一",
+    "mode": "由 UIC 專任學業導師帶領；寫作與討論",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "提升讀書與學習技巧"
+     },
+     "規劃課程": {
+      "v": "有",
+      "basis": "學會掌握自己的學業進度"
+     },
+     "學程結構": {
+      "v": "有",
+      "basis": "了解延世的學業要求、規定與程序"
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "有",
+      "basis": "探索主修與職涯路徑"
+     }
+    },
+    "summary": "UIC 新生住宿學院課，由學業導師帶，反思過去與未來、培養學習習慣，認識學校規定並探索主修與職涯",
+    "note": "大學要覽 Underwood Division 共同課程表列 Yonsei RC101 ×1；學分在要覽課表是1。說明頁沒寫必修，必修依要覽學分表判斷",
+    "urls": [
+     "https://uic.yonsei.ac.kr/main/academic.php?mid=m03_04",
+     "https://uic.yonsei.ac.kr/downloadfile.php?mid=m02_07_10&cmid=m02_07_10&uid=14084&ucnt=1"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "A07",
+    "cat": "A",
+    "code": "UIC1101",
+    "name": "Freshman Writing Intensive Seminar（Writing Tutorial）",
+    "level": "全院",
+    "req": "必修",
+    "credit": "3",
+    "term": "大一第2學期",
+    "mode": "小班、大量寫作、教師持續回饋",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "密集訓練說明文寫作、閱讀詮釋與論證"
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "小班密集寫作課，透過一個學術主題練說明文寫作、閱讀與論證；主題依教師而異",
+    "note": "",
+    "urls": [
+     "https://uic.yonsei.ac.kr/undergraduate.php?mid=m02_04",
+     "https://uic.yonsei.ac.kr/downloadfile.php?mid=m02_06_01&rid=3"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "A07",
+    "cat": "A",
+    "code": "",
+    "name": "Critical Reasoning",
+    "level": "全院",
+    "req": "必修",
+    "credit": "3",
+    "term": "1–2年",
+    "mode": "小班",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "訓練邏輯分析、規範判斷與道德推理"
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "共同課程中的推理課，從邏輯、知識論、方法論等領域選課，培養嚴謹分析能力",
+    "note": "IS 畢業要求表列 Critical Reasoning 3學分；課號原文抽取沒對上，空白",
+    "urls": [
+     "https://uic.yonsei.ac.kr/undergraduate.php?mid=m02_04",
+     "https://uic.yonsei.ac.kr/downloadfile.php?mid=m02_06_01&rid=3"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "A08",
+    "cat": "A",
+    "code": "GEKS007/GEKS008",
+    "name": "[Career · Entrepreneurship] Freshman Seminar I & II",
+    "level": "全校",
+    "req": "必修",
+    "credit": "各1",
+    "term": "大一第1、2學期",
+    "mode": "全校線上整合講座＋學業導師小組＋系上活動",
+    "funcs": {
+     "學術能力": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "規劃課程": {
+      "v": "有",
+      "basis": "DIS頁：和導師討論學習願景"
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "有",
+      "basis": "每位新生分到一位教師當導師，促進師生互動"
+     },
+     "職涯": {
+      "v": "有",
+      "basis": "校方歸在職涯・創業類；DIS頁說談職涯起步"
+     }
+    },
+    "summary": "全校新生必修研討，幫新生適應大學、發展潛能；國際學部把它做成教師導師制，學生與導師討論學業與職涯",
+    "note": "兩門合一列；同時有 A、B 性質，列 A；學術能力原文只說適應大學與發展潛能，填沒寫",
+    "urls": [
+     "https://univ.korea.edu/uc_en/course/require-freshman-intro.do",
+     "https://int.korea.edu/kuis/under/curri_special.do",
+     "https://int.korea.edu/kuis/under/curri_bachelor.do"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "A08",
+    "cat": "A",
+    "code": "GELI007",
+    "name": "Exploration of the Academic World I（Foreigner Class）",
+    "level": "全校",
+    "req": "必修",
+    "credit": "3",
+    "term": "大一",
+    "mode": "討論與發表（問題導向）",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "跨領域主題探究、學術表達、獨立解決問題"
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "外籍生班的全校必修通識，用討論發表探究人文社會自然的跨領域主題，培養跨域思考與學術表達",
+    "note": "以能力培養為主（跨域思考、學術表達），所以收；也有主題內容成分",
+    "urls": [
+     "https://univ.korea.edu/uc_en/course/require-exploration-foreigner-intro.do",
+     "https://int.korea.edu/kuis/under/curri_bachelor.do"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "A08",
+    "cat": "A",
+    "code": "GEWR002",
+    "name": "College Writing（Foreigners Class）",
+    "level": "全校",
+    "req": "必修",
+    "credit": "3",
+    "term": "大一",
+    "mode": "",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "課名即大學寫作（頁面只列課程資訊）"
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "2020年起入學的外籍生必修的大學寫作課；說明頁只列課號學分",
+    "note": "另有必修 Academic English I（IFLS800，2學分）屬語言課，沒收",
+    "urls": [
+     "https://univ.korea.edu/uc_en/course/require-writing-foreigner-intro.do",
+     "https://int.korea.edu/kuis/under/curri_bachelor.do"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "A10",
+    "cat": "A",
+    "code": "ELTU1001",
+    "name": "Foundation English for University Studies",
+    "level": "全校",
+    "req": "必修",
+    "credit": "3",
+    "term": "大一第1學期",
+    "mode": "",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "學術說明文寫作、查資料、引用、摘要改寫、簡報"
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "大一英文基礎課，帶學生規劃完成一篇說明文並做簡報，學引用、摘要和查資料；英文程度達標可免修",
+    "note": "屬大學英文必修（未達 HKDSE 5 級者預排）；學程本身沒有新生研討或職涯課（看過學程頁、課程表、實習頁、career-prospects 頁）",
+    "urls": [
+     "https://eltu.cuhk.edu.hk/files/university-core-requirements/university_core_requirement_ssf.pdf"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "A11",
+    "cat": "A",
+    "code": "GE1401",
+    "name": "University English",
+    "level": "全校",
+    "req": "必修",
+    "credit": "3",
+    "term": "",
+    "mode": "",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "論證寫作、批判思考、多稿互評"
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "大學英文寫作課，練論證文章與資訊圖表，透過多次修稿與同儕互評培養獨立寫作",
+    "note": "全校必修 GE1601 Whole-Person Development（1學分，大一必修）內容是國民教育、領導、公民、身心健康，六項功能都沒寫，沒收",
+    "urls": [
+     "https://www.cityu.edu.hk/catalogue/ug/202627/course/GE1401.htm",
+     "https://www.cityu.edu.hk/catalogue/ug/202627/Major/BSS1_IRGA-1.htm"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "A11",
+    "cat": "B",
+    "code": "PIA3800",
+    "name": "Professional Internship",
+    "level": "學程",
+    "req": "必修",
+    "credit": "3",
+    "term": "暑期",
+    "mode": "實習訓練工作坊＋實習",
+    "funcs": {
+     "學術能力": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "有",
+      "basis": "培養求職與職涯發展的態度技能，含實習訓練工作坊"
+     }
+    },
+    "summary": "必修實習課，含實習前訓練工作坊，在政府、NGO、企業、媒體實習，認識成功職涯的要素",
+    "note": "實習課，因有固定訓練工作坊而收",
+    "urls": [
+     "https://www.cityu.edu.hk/catalogue/ug/202627/course/PIA3800.htm",
+     "https://www.cityu.edu.hk/catalogue/ug/202627/Major/BSS1_IRGA-1.htm"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "A12",
+    "cat": "B",
+    "code": "HS1401A–HS1404A",
+    "name": "Career Compass I–IV",
+    "level": "全院",
+    "req": "必修",
+    "credit": "0",
+    "term": "每學年一門（1–4年，各跨全學年）",
+    "mode": "自行完成職涯任務、工作坊與活動；指派職涯顧問",
+    "funcs": {
+     "學術能力": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "有",
+      "basis": "II 含參訪、講座（seminars）與職涯輔導"
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "有",
+      "basis": "職涯規劃、興趣評量、實習準備、履歷面試"
+     }
+    },
+    "summary": "人文與科學學院四年職涯系列，零學分必修不能退選：認識工作世界、探索興趣、準備實習、求職履歷面試",
+    "note": "四門合一列；不計學分、不進成績單，CS/CU",
+    "urls": [
+     "https://fass.nus.edu.sg/career-compass-series/overview-of-courses/"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "A12",
+    "cat": "B",
+    "code": "CFG1002",
+    "name": "Career Catalyst",
+    "level": "全校",
+    "req": "建議",
+    "credit": "2",
+    "term": "大一",
+    "mode": "三次實體課（無錄影）＋Canvas",
+    "funcs": {
+     "學術能力": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "有",
+      "basis": "全校職涯課；可完成 Career Compass I 大部分任務"
+     }
+    },
+    "summary": "全校職涯就緒課，CHS 學生大一可選，第二學期對未修者預排；是 Career Compass 推薦活動",
+    "note": "學院會預排，但屬自由選修（unrestricted elective），填建議；FAQ 沒有課程內容說明",
+    "urls": [
+     "https://fass.nus.edu.sg/career-compass-series/overview-of-courses/",
+     "https://nus.edu.sg/cfg/docs/default-source/students/career-ready/cfg1002-faq-ay2627.pdf"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "A12",
+    "cat": "A",
+    "code": "",
+    "name": "CHS Common Curriculum：Writing 支柱",
+    "level": "全院",
+    "req": "必修",
+    "credit": "",
+    "term": "大一至大二（建議）",
+    "mode": "",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "共同課程目的含打好讀寫與批判思考基礎"
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "人文與科學學院共同核心六門之一的寫作課；頁面沒列課號與說明",
+    "note": "課號、學分、課程說明原文沒寫（只到支柱名稱）；另 GL3550 實習只寫反思報告，沒固定研討，沒收",
+    "urls": [
+     "https://chs.nus.edu.sg/programmes/common-curriculum/"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "P02",
+    "cat": "B",
+    "code": "ATS2997/ATS3997",
+    "name": "Global learning project",
+    "level": "學程",
+    "req": "二選一必修",
+    "credit": "",
+    "term": "2或3年",
+    "mode": "導讀、反思練習、團隊專題",
+    "funcs": {
+     "學術能力": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "有",
+      "basis": "反思海外學習經驗，學會展示給雇主看"
+     }
+    },
+    "summary": "給正在或剛完成海外學習的學生，反思交換經驗對個人與就業的影響，並學會向雇主等對象呈現收穫",
+    "note": "海外學習後的反思課，因有就業力內容列 B；ATS2997 單元頁 404，只抓到 ATS3997；學分頁面沒抽出，空白",
+    "urls": [
+     "https://handbook.monash.edu/current/units/ATS3997",
+     "https://handbook.monash.edu/current/courses/A2001"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "P02",
+    "cat": "B",
+    "code": "ATS3935",
+    "name": "Professional Practice",
+    "level": "學程",
+    "req": "選修",
+    "credit": "",
+    "term": "",
+    "mode": "職場實習＋反思",
+    "funcs": {
+     "學術能力": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "有",
+      "basis": "反思職場經驗、專業認同與未來職涯"
+     }
+    },
+    "summary": "職場實習課，搭配反思職場運作、專業關係與自我專業認同，連結文科所學與工作世界",
+    "note": "Part B 全球流動18學分可用海外學習或實習課擇修；實習課因有固定反思內容而收",
+    "urls": [
+     "https://handbook.monash.edu/current/units/ATS3935",
+     "https://handbook.monash.edu/current/courses/A2001"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "P02",
+    "cat": "B",
+    "code": "ATS3129",
+    "name": "Arts internship",
+    "level": "學程",
+    "req": "選修",
+    "credit": "12",
+    "term": "",
+    "mode": "較長職場實習＋反思",
+    "funcs": {
+     "學術能力": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "有",
+      "basis": "思考職涯路徑與工作世界變化"
+     }
+    },
+    "summary": "較長的職場實習，反思職場並思考科技社會變化對文科畢業生職涯的影響",
+    "note": "同上，Part B 擇修",
+    "urls": [
+     "https://handbook.monash.edu/current/units/ATS3129",
+     "https://handbook.monash.edu/current/courses/A2001"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "P03",
+    "cat": "B",
+    "code": "SOCU1031",
+    "name": "Global Careers",
+    "level": "學程",
+    "req": "必修",
+    "credit": "12",
+    "term": "第2年",
+    "mode": "線上講課影片＋每週2小時實體 tutorial",
+    "funcs": {
+     "學術能力": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "有",
+      "basis": "職涯發展理論、反思職涯志向、規劃職涯路徑"
+     }
+    },
+    "summary": "介紹工作世界與職涯發展理論，透過活動和自我反思探索所學在不同職場的用處，規劃職涯",
+    "note": "線上內容含業界觀點（industry perspectives），未明說邀講者，講者填沒寫",
+    "urls": [
+     "https://handbook.rmit.edu.au/ords/r/rmit/catalogue/course?p6_code=006411",
+     "https://www.rmit.edu.au/study-with-us/levels-of-study/undergraduate-study/bachelor-degrees/bachelor-of-international-studies-bp332/bp332p25auscy"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "P03",
+    "cat": "A",
+    "code": "",
+    "name": "新生必修 onboarding 模組（compulsory onboarding modules）",
+    "level": "全校",
+    "req": "必修",
+    "credit": "0",
+    "term": "第一學期",
+    "mode": "",
+    "funcs": {
+     "學術能力": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "學程計畫寫新生第一學期要完成一系列必修入學模組；內容原文沒寫",
+    "note": "只有一句話，模組名稱與內容沒查到；功能全填沒寫",
+    "urls": [
+     "https://www.rmit.edu.au/study-with-us/levels-of-study/undergraduate-study/bachelor-degrees/bachelor-of-international-studies-bp332/bp332p25auscy"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "P05",
+    "cat": "A",
+    "code": "ACADINT A01",
+    "name": "Academic Integrity Course",
+    "level": "全校",
+    "req": "必修",
+    "credit": "0",
+    "term": "第一學期（建議）",
+    "mode": "線上自學，六個模組加測驗",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "學引用、合作倫理、著作權與研究誠信"
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "新生自動選入的線上學術誠信課，六模組情境題，全對才過；畢業前必須完成",
+    "note": "學程本身沒找到新生研討或職涯課；GLOBAL 102 Introduction to Global Studies 課綱要登入，沒看到（記手動清單）；GLOBAL 300 是總整課",
+    "urls": [
+     "https://www.auckland.ac.nz/en/students/forms-policies-and-guidelines/student-policies-and-guidelines/academic-integrity-copyright/academic-integrity-course.html"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "P06",
+    "cat": "A",
+    "code": "CORE11-011",
+    "name": "Critical Thinking and Communication",
+    "level": "全校",
+    "req": "必修",
+    "credit": "10（Bond 學分）",
+    "term": "第1學期",
+    "mode": "",
+    "funcs": {
+     "學術能力": {
+      "v": "有",
+      "basis": "評估論證、找與評估資料、寫學術論文與口頭報告"
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "沒寫",
+      "basis": ""
+     }
+    },
+    "summary": "全校核心課，學評估論證、辨識假設、整理證據，練習寫學術論文和口頭報告",
+    "note": "核心課前三學期每學期一門；另兩門 CORE11-012、013 是誠信公民與協作內容，沒收",
+    "urls": [
+     "https://bond.edu.au/subject/core11-011-critical-thinking-and-communication",
+     "https://bond.edu.au/sites/default/files/2026-09/B%20Global%20Studies%20%28Sustainability%29%20271%2B_Final.pdf"
+    ],
+    "srcLabel": ""
+   },
+   {
+    "id": "P06",
+    "cat": "B",
+    "code": "",
+    "name": "Beyond Bond: Professional Development & Community Engagement",
+    "level": "全校",
+    "req": "必修",
+    "credit": "0",
+    "term": "整個學程（每學期有要求）",
+    "mode": "線上自學微證書、儀表板、團隊個別輔導",
+    "funcs": {
+     "學術能力": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "規劃課程": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "學程結構": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "講者": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "教師介紹": {
+      "v": "沒寫",
+      "basis": ""
+     },
+     "職涯": {
+      "v": "有",
+      "basis": "專業發展、反思經驗、建立專業作品集"
+     }
+    },
+    "summary": "全校大學部線上專業發展計畫，學生記錄並反思課內外經驗，連結未來職涯，完成專業作品集",
+    "note": "0學分但列在學程結構必修",
+    "urls": [
+     "https://bond.edu.au/current-students/opportunities/beyond-bond",
+     "https://bond.edu.au/sites/default/files/2026-09/B%20Global%20Studies%20%28Sustainability%29%20271%2B_Final.pdf"
+    ],
+    "srcLabel": ""
+   }
+  ]
+ },
  "ici": {
   "title": "三、和 ICI 三軌的對照",
-  "html": "<p>ICI 的資料來自 S1 的課程資料表（115 學年學士班科目表、兩個微學程）。ICI 的結構是：</p>\n<ul><li>必修 21 學分（含研究方法）。</li><li>群A 十選六（18 學分）。</li><li>群B 15 學分，從 SS（永續與社會）、GG（全球治理）、DA（資料分析）三軌挑兩軌修。</li><li><strong>同一軌群A 6 學分＋群B 9 學分，就取得該軌專業</strong>；沒有取得任何一軌不能畢業；取得兩軌時，選一軌登在學位證書上。</li><li>另有兩個全英語微學程（AI 創新應用、全球治理下的永續轉型）。</li></ul>\n<h3>ICI 和其他學程有類似做法的地方</h3>\n<div class='tbl-wrap'><table><thead><tr><th>ICI 的做法</th><th>其他學程類似的</th></tr></thead><tbody><tr><td>依議題分方向（SS、GG）</td><td>「議題，要選一個」那 7 校；SS 接近各校的「發展、永續」類，GG 接近「政治、治理」類，這兩類是 32 校裡最常出現的兩類</td></tr><tr><td>一定要取得一軌才能畢業</td><td><a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a>（必選一個主題軌）、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>（2023 起至少完成一個 concentration）、<a class='prog-link' href='#prog-N05' data-prog='N05'>Madison</a>（必選一個 option）</td></tr><tr><td>方向登在學位證書上</td><td><a class='prog-link' href='#prog-A11' data-prog='A11'>CityU</a>（stream 標在畢業資格上）、<a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a>（依主修授不同學位名稱）、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>（concentration 證書）</td></tr><tr><td>標兩軌的課兩軌都算（D-10）</td><td><a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>（同一門課可以同時算進不同 concentration）</td></tr><tr><td>研究方法必修</td><td>18 校有方法必修（見第一節）</td></tr><tr><td>微學程（AI、永續轉型）</td><td><a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a> 微學位、<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a> Concentration 證書、<a class='prog-link' href='#prog-A01' data-prog='A01'>臺師大</a>專業學分學程</td></tr><tr><td>課名有 Capstone 的課（例如移民工研究實作、社會創新設計實作、兩門 AI 實作）</td><td>在 ICI 是學院選修或微學程課；其他學程的 capstone 多數是必修（見第二節）</td></tr></tbody></table></div>\n<h3>有幾個地方 ICI 和其他學程不一樣</h3>\n<ul><li><strong>把方法設成一軌（DA）</strong>：32 校沒有一個把資料分析設成和議題並列的正式方向；比較接近的是 <a class='prog-link' href='#prog-A10' data-prog='A10'>CUHK</a> 的量化方法群組、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a> 的資料科學微學位、<a class='prog-link' href='#prog-A07' data-prog='A07'>Yonsei</a> 的 AI Concentration（見第一節）。</li><li><strong>不分地區</strong>：32 校裡有 12 校的方向包含地區（議題＋地區 8 校、只按地區 1 校、學科＋地區 2 校、<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a> 1 校），常常還要求語言對應地區；ICI 三軌都按議題或方法分。</li><li><strong>群B 是「三軌選兩軌」</strong>：其他學程多數是選一個方向；要求修兩個方向的只有 <a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a>（三個支柱都要修）、<a class='prog-link' href='#prog-N10' data-prog='N10'>ASU Global Studies</a>（兩個 track 都要修）、<a class='prog-link' href='#prog-U06' data-prog='U06'>Warwick</a>（三選二），以及 <a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a>（議題、地區各一，一主一副）。</li></ul>\n<h3>S1 資料表裡沒看到、這 32 個學程常見的做法</h3>\n<p>S1 的資料表只整理科目表和微學程，不代表 ICI 實際上沒有這些做法。</p>\n<ul><li>必修實習或海外經驗（第二節列的 10 多校）</li><li>必修的總結專題或論文</li><li>職涯課排進課表（<a class='prog-link' href='#prog-U01' data-prog='U01'>Essex</a>、<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a>、<a class='prog-link' href='#prog-N10' data-prog='N10'>ASU Global Studies</a>）</li><li>依職涯排好的修課路徑或修課模型（<a class='prog-link' href='#prog-N01' data-prog='N01'>UCSB</a>、<a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a>、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>）。ICI 網站的「配方卡」和職涯頁做的是類似的事，但它不是學程的正式規定</li><li>替真實對象做的專案（<a class='prog-link' href='#prog-N08' data-prog='N08'>Yale</a>、<a class='prog-link' href='#prog-E01' data-prog='E01'>Leiden</a>、<a class='prog-link' href='#prog-E02' data-prog='E02'>Maastricht</a>、<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a>、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a>）</li><li>語言要求（32 校中 25 校有；<a class='prog-link' href='#prog-A01' data-prog='A01'>臺師大</a>、<a class='prog-link' href='#prog-A03' data-prog='A03'>淡江</a>只有校定英文，也算在內；<a class='prog-link' href='#prog-N10' data-prog='N10'>ASU Global Studies</a> 有、<a class='prog-link' href='#prog-N15' data-prog='N15'>ASU Futures</a> 2026 年版沒有）</li></ul>"
+  "html": "<p>ICI 的資料來自 S1 的課程資料表（115 學年學士班科目表、兩個微學程）。ICI 的結構是：</p>\n<ul><li>必修 21 學分（含研究方法）。</li><li>群A 十選六（18 學分）。</li><li>群B 15 學分，從 SS（永續與社會）、GG（全球治理）、DA（資料分析）三軌挑兩軌修。</li><li><strong>同一軌群A 6 學分＋群B 9 學分，就取得該軌專業</strong>；沒有取得任何一軌不能畢業；取得兩軌時，選一軌登在學位證書上。</li><li>另有兩個全英語微學程（AI 創新應用、全球治理下的永續轉型）。</li></ul>\n<h3>ICI 和其他學程有類似做法的地方</h3>\n<div class='tbl-wrap'><table><thead><tr><th>ICI 的做法</th><th>其他學程類似的</th></tr></thead><tbody><tr><td>依議題分方向（SS、GG）</td><td>「議題，要選一個」那 9 校；SS 接近各校的「發展、永續」類，GG 接近「政治、治理」類，這兩類是 39 校裡最常出現的兩類</td></tr><tr><td>一定要取得一軌才能畢業</td><td><a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a>（必選一個主題軌）、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>（2023 起至少完成一個 concentration）、<a class='prog-link' href='#prog-N05' data-prog='N05'>Madison</a>（必選一個 option）、<a class='prog-link' href='#prog-N18' data-prog='N18'>Temple</a>、<a class='prog-link' href='#prog-N19' data-prog='N19'>Pittsburgh</a></td></tr><tr><td>方向登在學位證書上</td><td><a class='prog-link' href='#prog-A11' data-prog='A11'>CityU</a>（stream 標在畢業資格上）、<a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a>（依主修授不同學位名稱）、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>（concentration 證書）</td></tr><tr><td>標兩軌的課兩軌都算（D-10）</td><td><a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>（同一門課可以同時算進不同 concentration）</td></tr><tr><td>研究方法必修</td><td>22 校有方法必修（見第一節）</td></tr><tr><td>微學程（AI、永續轉型）</td><td><a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a> 微學位、<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a> Concentration 證書、<a class='prog-link' href='#prog-A01' data-prog='A01'>臺師大</a>專業學分學程</td></tr><tr><td>課名有 Capstone 的課（例如移民工研究實作、社會創新設計實作、兩門 AI 實作）</td><td>在 ICI 是學院選修或微學程課；其他學程的 capstone 多數是必修（見第二節）</td></tr></tbody></table></div>\n<h3>有幾個地方 ICI 和其他學程不一樣</h3>\n<ul><li><strong>把方法設成一軌（DA）</strong>：39 校沒有一個把資料分析設成和議題並列的正式方向；比較接近的是 <a class='prog-link' href='#prog-A10' data-prog='A10'>CUHK</a> 的量化方法群組、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a> 的資料科學微學位、<a class='prog-link' href='#prog-A07' data-prog='A07'>Yonsei</a> 的 AI Concentration、<a class='prog-link' href='#prog-N16' data-prog='N16'>UIUC</a> 的知識傳播與資訊系統主題區（見第一節）。</li><li><strong>不分地區</strong>：39 校裡有 14 校的方向包含地區（議題＋地區 9 校、只按地區 1 校、學科＋地區 2 校、<a class='prog-link' href='#prog-A04' data-prog='A04'>Waseda</a> 1 校、<a class='prog-link' href='#prog-N18' data-prog='N18'>Temple</a> 的拉丁美洲研究方向 1 校；<a class='prog-link' href='#prog-E09' data-prog='E09'>Pompeu Fabra</a> 有地區模組但不要求選，沒算），常常還要求語言對應地區；ICI 三軌都按議題或方法分。</li><li><strong>群B 是「三軌選兩軌」</strong>：其他學程多數是選一個方向；要求修兩個以上方向的只有 <a class='prog-link' href='#prog-N02' data-prog='N02'>UCLA</a>（三個支柱都要修）、<a class='prog-link' href='#prog-N10' data-prog='N10'>ASU Global Studies</a>（兩個 track 都要修）、<a class='prog-link' href='#prog-N17' data-prog='N17'>San José State</a>（四個領域都要修）、<a class='prog-link' href='#prog-U06' data-prog='U06'>Warwick</a>（三選二），以及 <a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a>（議題、地區各一，一主一副）。</li></ul>\n<h3>S1 資料表裡沒看到、這 39 個學程常見的做法</h3>\n<p>S1 的資料表只整理科目表和微學程，不代表 ICI 實際上沒有這些做法。</p>\n<ul><li>必修實習或海外經驗（第二節列的 10 多校）</li><li>必修的總結專題或論文</li><li>職涯課排進課表（<a class='prog-link' href='#prog-U01' data-prog='U01'>Essex</a>、<a class='prog-link' href='#prog-N06' data-prog='N06'>Indiana</a>、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a>、<a class='prog-link' href='#prog-N10' data-prog='N10'>ASU Global Studies</a>、<a class='prog-link' href='#prog-N18' data-prog='N18'>Temple</a>、<a class='prog-link' href='#prog-P06' data-prog='P06'>Bond</a>、<a class='prog-link' href='#prog-N09' data-prog='N09'>Minnesota</a>、<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a>；各校職涯課內容見 `職涯分析.md`）</li><li>依職涯排好的修課路徑或修課模型（<a class='prog-link' href='#prog-N01' data-prog='N01'>UCSB</a>、<a class='prog-link' href='#prog-A05' data-prog='A05'>Sophia</a>、<a class='prog-link' href='#prog-A08' data-prog='A08'>Korea U</a>）。ICI 網站的「配方卡」和職涯頁做的是類似的事，但它不是學程的正式規定</li><li>替真實對象做的專案（<a class='prog-link' href='#prog-N08' data-prog='N08'>Yale</a>、<a class='prog-link' href='#prog-E01' data-prog='E01'>Leiden</a>、<a class='prog-link' href='#prog-E02' data-prog='E02'>Maastricht</a>、<a class='prog-link' href='#prog-A12' data-prog='A12'>NUS</a>、<a class='prog-link' href='#prog-P03' data-prog='P03'>RMIT</a>、<a class='prog-link' href='#prog-E08' data-prog='E08'>Leuphana</a>）</li><li>語言要求（39 校中 29 校有；<a class='prog-link' href='#prog-A01' data-prog='A01'>臺師大</a>、<a class='prog-link' href='#prog-A03' data-prog='A03'>淡江</a>只有校定英文，也算在內；<a class='prog-link' href='#prog-N10' data-prog='N10'>ASU Global Studies</a> 有、<a class='prog-link' href='#prog-N15' data-prog='N15'>ASU Futures</a> 2026 年版沒有；第十段新加的 <a class='prog-link' href='#prog-N16' data-prog='N16'>UIUC</a>、<a class='prog-link' href='#prog-N18' data-prog='N18'>Temple</a>、<a class='prog-link' href='#prog-N19' data-prog='N19'>Pittsburgh</a>、<a class='prog-link' href='#prog-E09' data-prog='E09'>Pompeu Fabra</a> 有，<a class='prog-link' href='#prog-N17' data-prog='N17'>San José State</a>、<a class='prog-link' href='#prog-E08' data-prog='E08'>Leuphana</a>、<a class='prog-link' href='#prog-P06' data-prog='P06'>Bond</a> 沒有）</li></ul>"
  }
 };

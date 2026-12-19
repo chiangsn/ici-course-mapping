@@ -283,6 +283,94 @@ def read_viz(path, programs):
             "note": meta.get("說明"), "date": meta.get("建立日期"), "home": home[0] if home else None}
 
 
+HIDE_WORDS = ("學生報告",)   # 第二十六段：內部來源說明，網頁上不能出現（學生報告原文只留本機）
+
+
+def scrub(text):
+    """把含 HIDE_WORDS 的句子整句拿掉（句子用「。」分）。"""
+    if not isinstance(text, str) or not any(w in text for w in HIDE_WORDS):
+        return text
+    parts = re.split(r"(?<=。)", text)
+    return "".join(x for x in parts if not any(w in x for w in HIDE_WORDS)).strip()
+
+
+FUNCS = ["學術能力", "規劃課程", "學程結構", "講者", "教師介紹", "職涯"]
+ICI_SRC_LABEL = "ICI 115-1 教學大綱"
+
+
+def read_fy(path, programs, viz):
+    """S5 第十一段的新生與職涯課（第二十六段）：課程（A 類新生和學術能力課、B 類職涯課）和每校摘要。"""
+    if not path.exists():
+        return None
+    src = json.loads(path.read_text(encoding="utf-8"))
+    meta = src.get("meta", {})
+    if list((meta.get("六個功能") or {}).keys()) != FUNCS:
+        fail(f"新生與職涯課 meta 的六個功能不對：{list((meta.get('六個功能') or {}).keys())}")
+    codes = [p["id"] for p in programs] + ([viz["home"]["id"]] if viz and viz.get("home") else [])
+    schools = src.get("學校", [])
+    sids = [x.get("編號") for x in schools]
+    if len(sids) != len(set(sids)) or set(sids) != set(codes):
+        fail("新生與職涯課的學校和學程表對不上：少了 " + "、".join(sorted(set(codes) - set(sids))) + "；多了 " + "、".join(sorted(set(sids) - set(codes))))
+    courses, skipped = [], []
+    for c in src.get("課程", []):
+        if c.get("編號") not in sids:
+            fail(f"新生與職涯課有一門課的學校編號不在學校表：{c.get('編號')}")
+        if c.get("類別") not in ("A", "B"):
+            fail(f"{c.get('編號')} {c.get('課名')} 的類別看不懂：{c.get('類別')!r}")
+        f = c.get("功能") or {}
+        if sorted(f) != sorted(FUNCS) or any(f[k].get("值") not in ("有", "沒寫") for k in FUNCS):
+            fail(f"{c.get('編號')} {c.get('課名')} 的六個功能不對（只能「有／沒寫」）")
+        # S5 的出處網址清單有兩種殘留（2026-12-19）：單獨的「;」分隔符號、網址後面的全形括號註記被拆成兩段。
+        # 網址只取全形括號前面；ICI 以外不是網址的碎片略過，記下來最後一次提醒。
+        urls = []
+        for u in (c.get("出處網址") or []):
+            u = (u or "").strip()
+            if re.match(r"https?://", u):
+                urls.append(u.split("（")[0].strip())
+            elif c.get("編號") == "ICI" and u:
+                urls.append(u)
+            elif u:
+                skipped.append(f"{c.get('編號')} {u}")
+        if not urls:
+            fail(f"{c.get('編號')} {c.get('課名')} 沒有出處網址")
+        web = [u for u in urls if re.match(r"https?://", u)]
+        local = [u for u in urls if not re.match(r"https?://", u)]
+        courses.append({"id": c["編號"], "cat": c["類別"], "code": c.get("課號") or "", "name": c.get("課名") or "",
+                        "level": c.get("層級") or "", "req": c.get("修別") or "", "credit": c.get("學分") or "",
+                        "term": c.get("年級學期") or "", "mode": c.get("上課方式") or "",
+                        "funcs": {k: {"v": f[k]["值"], "basis": scrub(f[k].get("依據") or "")} for k in FUNCS},
+                        "summary": scrub(c.get("摘要") or ""), "note": scrub(c.get("備註") or ""),
+                        # ICI 的出處是本機檔案：不放路徑、不做連結，只顯示「ICI 115-1 教學大綱」
+                        "urls": web, "srcLabel": ICI_SRC_LABEL if local else ""})
+    if skipped:
+        print(f"注意：新生與職涯課的出處網址有 {len(skipped)} 個不是網址的碎片，略過（" + "、".join(sorted(set(skipped))) + "）")
+    out = []
+    for x in schools:
+        a, b = x.get("A類") or {}, x.get("B類") or {}
+        cl = x.get("職涯連結") or {}
+        if sorted(cl) != sorted(["實習", "海外或田野", "總結專題或論文", "職涯課排進課表"]):
+            fail(f"{x['編號']} 的職涯連結四格不對：{list(cl)}")
+        if x.get("職涯連結必修數") != sum(1 for v in cl.values() if v == "必修"):
+            fail(f"{x['編號']} 的職涯連結必修數和四格對不上")
+        def cat(c_):
+            return {"n": c_.get("門數", 0), "top": c_.get("最高修別") or "沒有找到", "own": bool(c_.get("學程自己開的必修")),
+                    "levels": c_.get("層級") or [], "funcs": c_.get("功能涵蓋") or []}
+        out.append({"id": x["編號"], "home": bool(x.get("是本院")), "school": x.get("學校"), "region": x.get("地區"),
+                    "A": cat(a), "B": cat(b), "career": cl, "careerReq": x["職涯連結必修數"], "missing": scrub(x.get("沒找到說明") or "")})
+    # A 圖的四格和這份的四格要一致（S5 同一份編碼）
+    if viz:
+        vc = {p["id"]: p["viz"]["cells"] for p in programs}
+        if viz.get("home"):
+            vc[viz["home"]["id"]] = viz["home"]["viz"]["cells"]
+        for x in out:
+            for k, v in x["career"].items():
+                if vc[x["id"]][k]["v"] != v:
+                    fail(f"{x['id']} 的「{k}」新生與職涯課寫 {v}，視覺化編碼寫 {vc[x['id']][k]['v']}")
+    out.sort(key=lambda x: (not x["home"], codes.index(x["id"])))
+    return {"funcs": meta["六個功能"], "funcOrder": FUNCS, "reqOrder": meta.get("修別排序") or [], "note": meta.get("說明"),
+            "date": meta.get("建立日期"), "schools": out, "courses": courses}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(DEFAULT_OUT))
@@ -318,21 +406,30 @@ def main():
     summary = [{"title": sec[k][0], "html": md_to_html(sec[k][1], link)} for k in ("一", "二")]
     viz = read_viz(SRC_DIR / "視覺化編碼.json", programs)
     issues = read_issues(SRC_DIR / "議題編碼.json", programs, viz)
+    fy = read_fy(SRC_DIR / "新生與職涯課.json", programs, viz)
+    for p in programs:
+        p["fields"] = [[k, scrub(v)] for k, v in p["fields"] if scrub(v)]
     data = {
         "sourceDate": max(p["date"] for p in programs),
         "regions": [r for r, _ in Counter(p["region"] for p in programs).most_common()],
-        "methods": methods, "programs": programs, "summary": summary, "showIci": show_ici, "viz": viz, "issues": issues,
+        "methods": methods, "programs": programs, "summary": summary, "showIci": show_ici, "viz": viz, "issues": issues, "fy": fy,
     }
     if show_ici:
         if "三" not in sec:
             fail("比較.md 找不到第三節（和 ICI 三軌的對照）")
         data["ici"] = {"title": sec["三"][0], "html": md_to_html(sec["三"][1], link)}
 
+    blob = json.dumps(data, ensure_ascii=False)
+    for w in HIDE_WORDS:
+        if w in blob:
+            fail(f"資料檔裡還有「{w}」：{blob[max(0, blob.index(w) - 60):blob.index(w) + 40]}")
+    if "教學大綱_原始" in blob:
+        fail("資料檔裡出現 ICI 教學大綱的本機路徑")
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("// 這個檔案由 tools/build_programs.py 從 S5_programs/ 自動產生，請不要手改。\n"
                    "window.PROGRAM_DATA = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
-    print(f"完成：{len(programs)} 個學程、{len(methods)} 種分法、視覺化編碼{'有' if viz else '沒有'}（矩陣 {len(viz['columns']) if viz else 0} 欄）、議題編碼{'有 ' + str(len(issues['schools'])) + ' 所' if issues else '沒有'}，「和 ICI 三軌的對照」{'有' if show_ici else '沒有'}寫進資料檔 → {out}")
+    print(f"完成：{len(programs)} 個學程、{len(methods)} 種分法、視覺化編碼{'有' if viz else '沒有'}（矩陣 {len(viz['columns']) if viz else 0} 欄）、議題編碼{'有 ' + str(len(issues['schools'])) + ' 所' if issues else '沒有'}、新生與職涯課{'有 ' + str(len(fy['schools'])) + ' 所 ' + str(len(fy['courses'])) + ' 門' if fy else '沒有'}，「和 ICI 三軌的對照」{'有' if show_ici else '沒有'}寫進資料檔 → {out}")
 
 
 if __name__ == "__main__":

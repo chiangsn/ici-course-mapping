@@ -160,6 +160,15 @@
   function scoreLines(iss, s) {
     return iss.topics.map(function (t) { return esc(t.name) + "：" + s.scores[t.id]; }).join("<br>");
   }
+  function segCross(p1, p2, p3, p4) {
+    function o(a, b, c) { return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); }
+    return o(p1, p2, p3) * o(p1, p2, p4) < 0 && o(p3, p4, p1) * o(p3, p4, p2) < 0;
+  }
+  function segHitsBox(p, q, b) {
+    var n = Math.max(2, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / 3));
+    for (var i = 0; i <= n; i++) { var x = p[0] + (q[0] - p[0]) * i / n, y = p[1] + (q[1] - p[1]) * i / n; if (x > b[0] + 1 && x < b[2] - 1 && y > b[1] + 1 && y < b[3] - 1) return true; }
+    return false;
+  }
   function segDist(x1, y1, x2, y2, x, y) {
     var dx = x2 - x1, dy = y2 - y1, L2 = dx * dx + dy * dy, t = L2 ? Math.max(0, Math.min(1, ((x - x1) * dx + (y - y1) * dy) / L2)) : 0;
     return Math.hypot(x1 + t * dx - x, y1 + t * dy - y);
@@ -262,13 +271,21 @@
           var bxs = xyFor(list, tx, ty); if (!bxs) continue;
           if (!bxs.every(function (b) { return b[0] >= 2 && b[2] <= W - 2 && b[1] >= 2 && b[3] <= H - 22 && free(b); })) continue;
           // 成本＝引線總長＋每穿過一個學校的點加 60（引線盡量短、不穿過點）
-          var cost = 0;
+          // 再加：穿過 ICI 星號加 400、兩條引線交叉加 400（第二十六段）
+          var cost = 0, ends = [];
           list.forEach(function (o, k) {
             var bb = bxs[k], ex_ = Math.max(bb[0], Math.min(o.x, bb[2])), ey_ = Math.max(bb[1], Math.min(o.y, bb[3]));
+            ends.push([ex_, ey_]);
             cost += Math.hypot(ex_ - o.x, ey_ - o.y);
-            nodes.forEach(function (n) { if (segDist(o.x, o.y, ex_, ey_, n.x, n.y) < R + 1) cost += 60; });
+            nodes.forEach(function (n) { if (segDist(o.x, o.y, ex_, ey_, n.x, n.y) < (n.s.home ? 20 : R + 1)) cost += n.s.home ? 400 : 60; });
           });
-          if (!best || cost < best.cost) best = { cost: cost, list: list.slice(), bxs: bxs };
+          for (var i4 = 0; i4 < list.length; i4++) for (var j4 = i4 + 1; j4 < list.length; j4++)
+            if (segCross([list[i4].x, list[i4].y], ends[i4], [list[j4].x, list[j4].y], ends[j4])) cost += 400;
+          // 引線穿過別的標籤牌（或別的議題菱形旁）也加 400，不然看不出線連到哪一張
+          for (var i5 = 0; i5 < list.length; i5++) for (var j5 = 0; j5 < list.length; j5++)
+            if (i5 !== j5 && segHitsBox([list[i5].x, list[i5].y], ends[i5], bxs[j5])) cost += 400;
+          if (best && cost >= best.cost) continue;
+          if (!best || cost < best.cost) best = { cost: cost, list: list.slice(), bxs: bxs, fn: xyFor, tx: tx, ty: ty };
         }
       }
       var byY = crowded.slice().sort(function (a, b) { return a.y - b.y; }), byX = crowded.slice().sort(function (a, b) { return a.x - b.x; });
@@ -276,6 +293,11 @@
       // 一欄：放在擠的那團左邊就靠右對齊，右邊就靠左對齊
       tryLayout(byY, function (list, tx, ty) {
         var right = tx > mx; return list.map(function (o, k) { var x0_ = right ? tx : tx + maxW - o.w; return [x0_, ty + k * (BH + GAP), x0_ + o.w, ty + k * (BH + GAP) + BH]; });
+      });
+      // 兩欄（上下照菱形的上下順序，每列左右照菱形的左右順序）
+      var half = Math.ceil(crowded.length / 2);
+      tryLayout((function () { var r = []; for (var q = 0; q < byY.length; q += 2) r = r.concat(byY.slice(q, q + 2).sort(function (a, b) { return a.x - b.x; })); return r; })(), function (list, tx, ty) {
+        var colW = maxW + GAP; return list.map(function (o, k) { var row = Math.floor(k / 2), col = k % 2, x0_ = tx + col * colW + (col ? 0 : maxW - o.w); return [x0_, ty + row * (BH + GAP), x0_ + o.w, ty + row * (BH + GAP) + BH]; });
       });
       // 一列
       tryLayout(byX, function (list, tx, ty) {
@@ -286,6 +308,26 @@
         var extra = BH + 16, rowW = byX.reduce(function (s_, o) { return s_ + o.w + GAP; }, -GAP), x_ = Math.max(4, (W - rowW) / 2);
         H += extra; svg.setAttribute("viewBox", "0 0 " + W + " " + H); g.querySelector(".mapbg").setAttribute("height", H);
         best = { list: byX, bxs: byX.map(function (o) { var b = [x_, H - extra - 4, x_ + o.w, H - extra - 4 + BH]; x_ += o.w + GAP; return b; }) };
+      }
+      // 引線還有交叉（菱形左右差很多時會發生）：對調那兩張標籤牌的位置，直到不交叉（第二十六段）
+      if (best.fn) {
+        var endOf = function (o, b) { return [Math.max(b[0], Math.min(o.x, b[2])), Math.max(b[1], Math.min(o.y, b[3]))]; };
+        var crossN = function (list, bxs) {
+          var n = 0;
+          for (var i2 = 0; i2 < list.length; i2++) for (var j2 = i2 + 1; j2 < list.length; j2++)
+            if (segCross([list[i2].x, list[i2].y], endOf(list[i2], bxs[i2]), [list[j2].x, list[j2].y], endOf(list[j2], bxs[j2]))) n++;
+          return n;
+        };
+        var cur = crossN(best.list, best.bxs);
+        for (var round = 0; round < 20 && cur > 0; round++) {
+          var improved = false;
+          for (var i3 = 0; i3 < best.list.length && !improved; i3++) for (var j3 = i3 + 1; j3 < best.list.length && !improved; j3++) {
+            var l2 = best.list.slice(), tmp = l2[i3]; l2[i3] = l2[j3]; l2[j3] = tmp;
+            var b2 = best.fn(l2, best.tx, best.ty);
+            if (b2.every(function (b) { return free(b); })) { var c2 = crossN(l2, b2); if (c2 < cur) { best.list = l2; best.bxs = b2; cur = c2; improved = true; } }
+          }
+          if (!improved) break;
+        }
       }
       best.list.forEach(function (o, k) { o.bx = best.bxs[k]; boxes.push(o.bx); });
     }
